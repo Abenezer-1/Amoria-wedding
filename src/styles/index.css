@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f8f6f2;
+    color: #1c1917;
+  }
+}
+
+.font-royal-display {
+  font-family: 'Cormorant Garamond', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Noto Serif Ethiopic', cursive;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-editorial-body {
+  font-family: 'Lora', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-modern-sans {
+  font-family: 'Montserrat', 'Noto Sans Ethiopic', -apple-system, sans-serif;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.5);
+}

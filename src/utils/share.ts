@@ -1,0 +1,93 @@
+import type { Locale } from '@/i18n/translations';
+
+export function getPublicInvitationUrl(slug: string): string {
+  const configuredBase = import.meta.env.VITE_APP_URL as string | undefined;
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : configuredBase || 'https://yourdomain.com';
+
+  return `${origin.replace(/\/$/, '')}/w/${slug}`;
+}
+
+export function buildWhatsAppShareMessage(
+  groomName: string,
+  brideName: string,
+  invitationUrl: string,
+  locale: Locale = 'am'
+): string {
+  if (locale === 'am') {
+    return (
+      `የ${groomName} እና የ${brideName}ን የሰርግ በዓል አብረውን እንዲያከብሩ በደስታ ተጋብዘዋል!\n\n` +
+      `በዚህ ልዩ ቀናችን ከእኛ ጋር እንዲሆኑልን ከልብ እንፈልጋለን።\n\n` +
+      `የጥሪ ካርድዎን እዚህ ይመልከቱ:\n${invitationUrl}`
+    );
+  }
+  return (
+    `You're warmly invited to celebrate the wedding of ${groomName} and ${brideName}!\n\n` +
+    `We would love to have you with us on our special day.\n\n` +
+    `View your invitation here:\n${invitationUrl}`
+  );
+}
+
+export function getWhatsAppShareUrl(
+  groomName: string,
+  brideName: string,
+  invitationUrl: string,
+  locale: Locale = 'am'
+): string {
+  const text = buildWhatsAppShareMessage(groomName, brideName, invitationUrl, locale);
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function shareInvitationNativeOrCopy(params: {
+  title: string;
+  groomName: string;
+  brideName: string;
+  url: string;
+  locale?: Locale;
+}): Promise<'shared' | 'copied' | 'failed'> {
+  const text = buildWhatsAppShareMessage(
+    params.groomName,
+    params.brideName,
+    params.url,
+    params.locale ?? 'am'
+  );
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: params.title,
+        text,
+        url: params.url,
+      });
+      return 'shared';
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return 'shared';
+      }
+    }
+  }
+  const copied = await copyToClipboard(params.url);
+  return copied ? 'copied' : 'failed';
+}

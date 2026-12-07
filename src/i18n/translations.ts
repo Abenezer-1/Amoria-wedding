@@ -1,0 +1,1120 @@
+export type Locale = 'am' | 'en';
+
+export const DEFAULT_LOCALE: Locale = 'am';
+
+export interface TranslationDictionary {
+  common: {
+    brandName: string;
+    languageName: string;
+    switchToLanguage: string;
+    loading: string;
+    verifyingSession: string;
+    cancel: string;
+    confirm: string;
+    processing: string;
+    delete: string;
+    save: string;
+    edit: string;
+    preview: string;
+    close: string;
+    previous: string;
+    next: string;
+    backToHome: string;
+    pageNotFoundTitle: string;
+    pageNotFoundSubtitle: string;
+    error404: string;
+    on: string;
+    off: string;
+  };
+  home: {
+    adminStudio: string;
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    openAdminDashboard: string;
+    themesEyebrow: string;
+    themesTitle: string;
+    footerText: string;
+    themes: Record<
+      'classic-royal' | 'modern-minimalist' | 'romantic-floral' | 'luxury-dark',
+      { name: string; tagline: string; description: string }
+    >;
+    features: {
+      title: string;
+      desc: string;
+    }[];
+  };
+  invitation: {
+    youAreInvited: string;
+    openInvitation: string;
+    includesMusic: string;
+    rsvpNow: string;
+    exploreDetails: string;
+    withJoyBlessings: string;
+    ourInvitation: string;
+    theGroom: string;
+    theBride: string;
+    ourLoveStory: string;
+    saveTheDate: string;
+    countingDown: string;
+    celebrationArrived: string;
+    celebrationArrivedDesc: (groom: string, bride: string) => string;
+    calculatedIn: (tz: string) => string;
+    countdownUnits: {
+      months: string;
+      days: string;
+      hours: string;
+      minutes: string;
+      seconds: string;
+    };
+    capturedMoments: string;
+    photoGallery: string;
+    orderOfEvents: string;
+    weddingSchedule: string;
+    eventLabel: (n: number) => string;
+    openInGoogleMaps: string;
+    venuesDirections: string;
+    locationMap: string;
+    getDirections: string;
+    kindlyRespond: string;
+    rsvpHeading: string;
+    rsvpIntro: (groom: string, bride: string) => string;
+    guestNameLabel: string;
+    guestNamePlaceholder: string;
+    willYouAttend: string;
+    joyfullyAttending: string;
+    regretfullyUnable: string;
+    numberOfAttendees: string;
+    guestSingular: string;
+    guestPlural: string;
+    wishesLabel: string;
+    wishesPlaceholder: string;
+    confirmRsvp: string;
+    sendingRsvp: string;
+    rsvpThankYou: string;
+    rsvpSavedLive: string;
+    rsvpSavedPreview: string;
+    submitAnotherResponse: string;
+    previewRsvpNotice: string;
+    defaultThankYou: string;
+    replayEnvelope: string;
+    nowPlaying: string;
+    paused: string;
+    defaultMusicTitle: string;
+    notAvailableTitle: string;
+    notAvailableBody: string;
+    rsvpGenericError: string;
+  };
+  admin: {
+    studioLabel: string;
+    navDashboard: string;
+    navCreateWedding: string;
+    navRsvps: string;
+    signedInAs: string;
+    administratorFallback: string;
+    signOut: string;
+    signedOutToast: string;
+    newButton: string;
+    loginTitle: string;
+    loginSubtitle: string;
+    emailLabel: string;
+    passwordLabel: string;
+    signInButton: string;
+    signingIn: string;
+    noPublicSignupNote: string;
+    dashboardTitle: string;
+    dashboardSubtitle: string;
+    createNewWedding: string;
+    statTotalWeddings: string;
+    statPublished: string;
+    statDrafts: string;
+    statArchived: string;
+    statTotalViews: string;
+    searchWeddingsPlaceholder: string;
+    allStatuses: string;
+    statusPublished: string;
+    statusDraft: string;
+    statusArchived: string;
+    sortCreatedDate: string;
+    sortWeddingDate: string;
+    sortCoupleName: string;
+    sortAsc: string;
+    sortDesc: string;
+    emptyWeddingsTitle: string;
+    emptyFilteredTitle: string;
+    emptyWeddingsDesc: string;
+    emptyFilteredDesc: string;
+    colCouple: string;
+    colWeddingDate: string;
+    colStatus: string;
+    colUrl: string;
+    colStats: string;
+    colCreated: string;
+    colActions: string;
+    viewsLabel: string;
+    rsvpsLabel: string;
+    publishAction: string;
+    unpublishAction: string;
+    pageOf: (current: number, total: number, count: number) => string;
+    deleteWeddingTitle: string;
+    deleteWeddingDesc: (groom: string, bride: string, slug: string) => string;
+    deleteWeddingConfirm: string;
+    previewBanner: (slug: string) => string;
+    backToDashboard: string;
+    publishNow: string;
+    rsvpPageTitle: string;
+    rsvpPageSubtitle: string;
+    exportCsv: string;
+    selectWedding: string;
+    noWeddingsAvailable: string;
+    searchGuestPlaceholder: string;
+    statTotalResponses: string;
+    statAttending: string;
+    statNotAttending: string;
+    statExpectedAttendees: string;
+    noRsvpsYet: string;
+    noRsvpsDesc: string;
+    colGuestName: string;
+    colGuestCount: string;
+    colMessage: string;
+    colSubmitted: string;
+    deleteRsvpTitle: string;
+    deleteRsvpDesc: (name: string) => string;
+    shareTitle: string;
+    shareDraftWarning: (status: string) => string;
+    publicUrlLabel: string;
+    copy: string;
+    copied: string;
+    whatsappPreviewLabel: string;
+    shareOnWhatsapp: string;
+    nativeShare: string;
+    openPublicPage: string;
+  };
+  wizard: {
+    createTitle: string;
+    editTitle: string;
+    createSubtitle: string;
+    steps: {
+      couple: string;
+      datetime: string;
+      locations: string;
+      photos: string;
+      music: string;
+      design: string;
+      settings: string;
+    };
+    livePreview: string;
+    livePreviewTitle: string;
+    livePreviewSubtitle: string;
+    closePreview: string;
+    saveAsDraft: string;
+    saving: string;
+    publishInvitation: string;
+    saveKeepPublished: string;
+    publishing: string;
+    coupleSectionTitle: string;
+    coupleSectionDesc: string;
+    groomName: string;
+    brideName: string;
+    groomDesc: string;
+    brideDesc: string;
+    weddingTitle: string;
+    familyNames: string;
+    introMessage: string;
+    invitationMessage: string;
+    loveStory: string;
+    quoteText: string;
+    quoteAuthor: string;
+    closingMessage: string;
+    thankYouSignature: string;
+    dateTimeSectionTitle: string;
+    dateTimeSectionDesc: string;
+    weddingDate: string;
+    ceremonyStartTime: string;
+    receptionTime: string;
+    weddingTimezone: string;
+    timezoneHint: string;
+    dateDisplayFormat: string;
+    datePreviewPrefix: string;
+    enableCountdown: string;
+    enableCountdownDesc: string;
+    locationsSectionTitle: string;
+    locationsSectionDesc: string;
+    addLocation: string;
+    noLocationsTitle: string;
+    noLocationsDesc: string;
+    addCeremonyLocation: string;
+    eventIndex: (n: number) => string;
+    eventName: string;
+    venueName: string;
+    fullAddress: string;
+    eventDate: string;
+    startTime: string;
+    googleMapsUrl: string;
+    latitude: string;
+    longitude: string;
+    photosSectionTitle: string;
+    photosSectionDesc: string;
+    photoCategory: string;
+    uploadPhotos: string;
+    uploadingPhotos: string;
+    pasteImageUrl: string;
+    addUrl: string;
+    noPhotosTitle: string;
+    noPhotosDesc: string;
+    primaryCoverBadge: string;
+    photoCaptionPlaceholder: string;
+    featured: string;
+    setPrimary: string;
+    photoCategories: Record<'cover' | 'couple' | 'groom' | 'bride' | 'gallery', string>;
+    musicSectionTitle: string;
+    musicSectionDesc: string;
+    enableMusic: string;
+    enableMusicDesc: string;
+    uploadAudioTitle: string;
+    uploadAudioDesc: string;
+    uploadMp3: string;
+    uploadingAudio: string;
+    trackTitle: string;
+    audioUrl: string;
+    audioPreview: string;
+    predefinedTracksTitle: string;
+    defaultVolume: string;
+    loopMusic: string;
+    loopMusicDesc: string;
+    loopLabel: string;
+    onceLabel: string;
+    designSectionTitle: string;
+    designSectionDesc: string;
+    colorCustomization: string;
+    resetDefaults: string;
+    colorLabels: {
+      primaryColor: string;
+      secondaryColor: string;
+      backgroundColor: string;
+      surfaceColor: string;
+      textColor: string;
+    };
+    fontCombination: string;
+    buttonStyle: string;
+    decorativeElements: string;
+    settingsSectionTitle: string;
+    settingsSectionDesc: string;
+    slugLabel: string;
+    autoGenerateSlug: string;
+    checkAvailability: string;
+    checkingSlug: string;
+    slugAvailable: string;
+    slugTaken: string;
+    publicUrlPrefix: string;
+    invitationModules: string;
+    moduleLabels: {
+      countdown_enabled: string;
+      gallery_enabled: string;
+      rsvp_enabled: string;
+      map_enabled: string;
+      music_enabled: string;
+    };
+    invitationStatus: string;
+    statusOptions: {
+      draft: string;
+      published: string;
+      archived: string;
+    };
+    expirationDate: string;
+    expirationHint: string;
+    seoSectionTitle: string;
+    seoTitle: string;
+    socialImageUrl: string;
+    seoDescription: string;
+  };
+}
+
+export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
+  am: {
+    common: {
+      brandName: 'AMORIA',
+      languageName: 'አማርኛ',
+      switchToLanguage: 'English',
+      loading: 'በመጫን ላይ...',
+      verifyingSession: 'የአስተዳዳሪ ክፍለ ጊዜ በማረጋገጥ ላይ...',
+      cancel: 'ሰርዝ',
+      confirm: 'አረጋግጥ',
+      processing: 'በሂደት ላይ...',
+      delete: 'አጥፋ',
+      save: 'አስቀምጥ',
+      edit: 'አርትዕ',
+      preview: 'ቅድመ እይታ',
+      close: 'ዝጋ',
+      previous: 'ቀዳሚ',
+      next: 'ቀጣይ',
+      backToHome: 'ወደ መነሻ ተመለስ',
+      pageNotFoundTitle: 'ገጹ አልተገኘም',
+      pageNotFoundSubtitle: 'የፈለጉት ገጽ የለም ወይም ተዘዋውሯል።',
+      error404: '404 ስህተት',
+      on: 'በርቷል',
+      off: 'ጠፍቷል',
+    },
+    home: {
+      adminStudio: 'የአስተዳዳሪ ስቱዲዮ',
+      heroBadge: 'የብዙ ሰርጎች ዲጂታል ጥሪ መድረክ',
+      heroTitle: 'የማይረሱ የሰርግ ዲጂታል ጥሪዎችን በቀላሉ ይፍጠሩ',
+      heroSubtitle:
+        'ያልተገደቡ የጥንዶች ሰርጎችን ከአንድ ማዕከላዊ ስቱዲዮ ያስተዳድሩ። እያንዳንዱ የታተመ ሰርግ የራሱ ልዩ ንድፍ፣ የፖስታ መክፈቻ፣ የቀን መቁጠሪያ፣ የፎቶ ማዕከል፣ ካርታ፣ ሙዚቃ እና የእንግዶች መልስ (RSVP) ይኖረዋል።',
+      openAdminDashboard: 'የአስተዳዳሪ ዳሽቦርድ ክፈት',
+      themesEyebrow: 'የተመረጡ ንድፎች',
+      themesTitle: 'አራት ልዩ የጥሪ ገጽታዎች',
+      footerText: 'AMORIA የብዙ ሰርጎች ዲጂታል ጥሪ መድረክ',
+      themes: {
+        'classic-royal': {
+          name: 'ክላሲክ ሮያል ሰርግ',
+          tagline: 'ክሬም፣ ወርቃማ ቀለም እና ክብር ያለው ውበት',
+          description: 'ክሬምና ወርቃማ ቀለሞች ከሚያማምሩ ፊደላትና የአበባ ቅርጾች ጋር።',
+        },
+        'modern-minimalist': {
+          name: 'ዘመናዊ ሚኒማሊስት',
+          tagline: 'ነጭ፣ ቤዥ እና ንጹህ ዘመናዊ አቀራረብ',
+          description: 'ንጹህ ቀለሞች፣ ሰፊ ክፍተት እና ፎቶዎችን ጎላ አድርጎ የሚያሳይ ንድፍ።',
+        },
+        'romantic-floral': {
+          name: 'ሮማንቲክ ፍሎራል',
+          tagline: 'ለስላሳ ሮዝ፣ አይቮሪ እና የአበባ ውበት',
+          description: 'ለስላሳ ሮዝ እና የአበባ ማስጌጫዎች ከሚያምር የእጅ ጽሑፍ ስልት ጋር።',
+        },
+        'luxury-dark': {
+          name: 'ሉክሰሪ ዳርክ',
+          tagline: 'ጥቁር፣ በርገንዲ እና የሚያብረቀርቅ ወርቅ',
+          description: 'ጥቁርና ደማቅ በርገንዲ መደብ ከወርቃማ ጽሑፎችና ሲኒማቲክ ውበት ጋር።',
+        },
+      },
+      features: [
+        {
+          title: 'አራት ልዩ የጥሪ ገጽታዎች',
+          desc: 'ክላሲክ ሮያል፣ ዘመናዊ ሚኒማሊስት፣ ሮማንቲክ ፍሎራል እና ሉክሰሪ ዳርክ — እንደ ፍላጎትዎ የሚስተካከሉ።',
+        },
+        {
+          title: 'ትክክለኛ የሰዓት መቁጠሪያ',
+          desc: 'ወራት፣ ቀናት፣ ሰዓታት፣ ደቂቃዎች እና ሰከንዶችን ከAfrica/Addis_Ababa እና ዓለም አቀፍ ሰዓቶች ጋር ያሰላል።',
+        },
+        {
+          title: 'የተመቻቸ የፎቶ ማዕከል',
+          desc: 'ከመጫን በፊት ፎቶዎችን የሚያመቻች፣ ማሶነሪ አቀማመጥ እና የሙሉ ስክሪን እይታ ያለው።',
+        },
+        {
+          title: 'የጀርባ ሙዚቃ መቆጣጠሪያ',
+          desc: 'እንግዶች ጥሪውን ሲከፍቱ በሰላም የሚጀምር፣ የማቆምና የድምጽ መቆጣጠሪያ ያለው።',
+        },
+        {
+          title: 'ልዩ የጋራ ማጋሪያ አድራሻ',
+          desc: 'እያንዳንዱ ሰርግ ለWhatsApp እና ለሞባይል የተመቻቸ የራሱ /w/slug አድራሻ ያገኛል።',
+        },
+        {
+          title: 'ጠንካራ የመረጃ ጥበቃ (RLS)',
+          desc: 'እያንዳንዱ ሰርግ የተለየ ጥበቃ ያለው ሲሆን የእንግዶች RSVP መልሶች በሚስጥር ይጠበቃሉ።',
+        },
+      ],
+    },
+    invitation: {
+      youAreInvited: 'ተጋብዘዋል',
+      openInvitation: 'ጥሪውን ይክፈቱ',
+      includesMusic: 'የጀርባ ሙዚቃን ያካትታል',
+      rsvpNow: 'መልስ ይስጡ (RSVP)',
+      exploreDetails: 'ዝርዝሩን ይመልከቱ',
+      withJoyBlessings: 'በደስታና በበረከት',
+      ourInvitation: 'የሰርግ ጥሪያችን',
+      theGroom: 'ሙሽራው',
+      theBride: 'ሙሽሪት',
+      ourLoveStory: 'የፍቅር ታሪካችን',
+      saveTheDate: 'ቀኑን ይያዙ',
+      countingDown: 'እስከ ታላቁ ቀን ድረስ',
+      celebrationArrived: 'የደስታው ቀን ደርሷል!',
+      celebrationArrivedDesc: (groom, bride) =>
+        `የ${groom} እና የ${bride} የሰርግ በዓል ተጀምሯል። የዚህ ደስታ ተካፋይ ስለሆኑ እናመሰግናለን።`,
+      calculatedIn: (tz) => `በ${tz.replace(/_/g, ' ')} የሰዓት አቆጣጠር የተሰላ`,
+      countdownUnits: {
+        months: 'ወራት',
+        days: 'ቀናት',
+        hours: 'ሰዓታት',
+        minutes: 'ደቂቃዎች',
+        seconds: 'ሰከንዶች',
+      },
+      capturedMoments: 'የተነሱ ትዝታዎች',
+      photoGallery: 'የፎቶ ማዕከላችን',
+      orderOfEvents: 'የፕሮግራም ቅደም ተከተል',
+      weddingSchedule: 'የሰርግ መርሐ ግብር',
+      eventLabel: (n) => `ዝግጅት ${n}`,
+      openInGoogleMaps: 'በGoogle Maps ይክፈቱ',
+      venuesDirections: 'ቦታዎች እና አቅጣጫ',
+      locationMap: 'ቦታ እና ካርታ',
+      getDirections: 'አቅጣጫ ያግኙ',
+      kindlyRespond: 'መልስዎን ያሳውቁን',
+      rsvpHeading: 'የመገኘት ማረጋገጫ (RSVP)',
+      rsvpIntro: (groom, bride) =>
+        `ከ${groom} እና ${bride} ጋር በሰርጋቸው ቀን መገኘት መቻልዎን እባክዎ ያሳውቁን።`,
+      guestNameLabel: 'የእንግዳ ስም *',
+      guestNamePlaceholder: 'ሙሉ ስምዎን ያስገቡ',
+      willYouAttend: 'በሰርጉ ላይ ይገኛሉ? *',
+      joyfullyAttending: 'በደስታ እገኛለሁ',
+      regretfullyUnable: 'በይቅርታ መገኘት አልችልም',
+      numberOfAttendees: 'የተገኚዎች ብዛት',
+      guestSingular: 'እንግዳ',
+      guestPlural: 'እንግዶች',
+      wishesLabel: 'ለሙሽሮቹ መልካም ምኞት ወይም ማስታወሻ (አማራጭ)',
+      wishesPlaceholder: 'ምርቃትዎን፣ መልካም ምኞትዎን ወይም ማስታወሻዎን ያጋሩ...',
+      confirmRsvp: 'መልስዎን ያረጋግጡ',
+      sendingRsvp: 'በመላክ ላይ...',
+      rsvpThankYou: 'ለመልስዎ እናመሰግናለን!',
+      rsvpSavedLive:
+        'መልስዎ በተሳካ ሁኔታ ተመዝግቧል። በደስታችን ቀን አብረን ለማክበር በጉጉት እንጠብቃለን።',
+      rsvpSavedPreview:
+        'የቅድመ እይታ ሁኔታ፡ በዋናው ገጽ ላይ ይህ መልስ በደህንነት ወደ ዳታቤዝ ይላካል።',
+      submitAnotherResponse: 'ሌላ መልስ ያስገቡ',
+      previewRsvpNotice: 'የቅድመ እይታ ሁኔታ፡ መልሶች እዚህ አይመዘገቡም።',
+      defaultThankYou: 'በፍቅር እና በምስጋና',
+      replayEnvelope: 'የመክፈቻውን ትዕይንት እንደገና ይመልከቱ',
+      nowPlaying: 'በመጫወት ላይ',
+      paused: 'ቆሟል',
+      defaultMusicTitle: 'የሰርግ ሙዚቃ',
+      notAvailableTitle: 'ጥሪው አልተገኘም',
+      notAvailableBody:
+        'ይህ የሰርግ ጥሪ ሊገኝ አልቻለም፣ ገና አልታተመም ወይም የጊዜ ገደቡ አልፏል።',
+      rsvpGenericError: 'መልስዎን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
+    },
+    admin: {
+      studioLabel: 'የአስተዳዳሪ ስቱዲዮ',
+      navDashboard: 'ዳሽቦርድ',
+      navCreateWedding: 'አዲስ ሰርግ ፍጠር',
+      navRsvps: 'የRSVP መልሶች',
+      signedInAs: 'የገቡት በ',
+      administratorFallback: 'አስተዳዳሪ',
+      signOut: 'ውጣ',
+      signedOutToast: 'በተሳካ ሁኔታ ወጥተዋል።',
+      newButton: 'አዲስ',
+      loginTitle: 'AMORIA ስቱዲዮ',
+      loginSubtitle: 'ብዙ ሰርጎችን ለማስተዳደር የአስተዳዳሪ መግቢያ',
+      emailLabel: 'የአስተዳዳሪ ኢሜይል',
+      passwordLabel: 'የይለፍ ቃል',
+      signInButton: 'ወደ ዳሽቦርድ ግባ',
+      signingIn: 'በመግባት ላይ...',
+      noPublicSignupNote:
+        'የሕዝብ አስተዳዳሪ ምዝገባ ተዘግቷል። አዲስ አስተዳዳሪዎች በSupabase Authentication በኩል ብቻ መፈጠር አለባቸው።',
+      dashboardTitle: 'የሰርግ ጥሪዎች',
+      dashboardSubtitle: 'ያልተገደቡ የሰርግ ጥሪዎችን ይፍጠሩ፣ ያስውቡ፣ ይመልከቱ እና ያትሙ።',
+      createNewWedding: 'አዲስ ሰርግ ፍጠር',
+      statTotalWeddings: 'ጠቅላላ ሰርጎች',
+      statPublished: 'የታተሙ',
+      statDrafts: 'ረቂቆች',
+      statArchived: 'የተቀመጡ',
+      statTotalViews: 'ጠቅላላ እይታዎች',
+      searchWeddingsPlaceholder: 'በጥንዶች ስም፣ ርዕስ ወይም slug ይፈልጉ...',
+      allStatuses: 'ሁሉም ሁኔታዎች',
+      statusPublished: 'የታተመ',
+      statusDraft: 'ረቂቅ',
+      statusArchived: 'የተቀመጠ',
+      sortCreatedDate: 'ቅደም ተከተል፡ የተፈጠረበት ቀን',
+      sortWeddingDate: 'ቅደም ተከተል፡ የሰርግ ቀን',
+      sortCoupleName: 'ቅደም ተከተል፡ የጥንዶች ስም',
+      sortAsc: 'ወደ ላይ ↑',
+      sortDesc: 'ወደ ታች ↓',
+      emptyWeddingsTitle: 'እስካሁን ምንም የሰርግ ጥሪ የለም',
+      emptyFilteredTitle: 'ከፍለጋዎ ጋር የሚዛመድ ሰርግ አልተገኘም',
+      emptyWeddingsDesc:
+        'የመጀመሪያውን ዲጂታል የሰርግ ጥሪ ለመንደፍ "አዲስ ሰርግ ፍጠር" የሚለውን ይጫኑ።',
+      emptyFilteredDesc: 'ፍለጋዎን ወይም የሁኔታ ማጣሪያዎን ይቀይሩ።',
+      colCouple: 'ጥንዶች',
+      colWeddingDate: 'የሰርግ ቀን',
+      colStatus: 'ሁኔታ',
+      colUrl: 'የጥሪ አድራሻ',
+      colStats: 'መረጃ',
+      colCreated: 'ተፈጥሯል',
+      colActions: 'ተግባራት',
+      viewsLabel: 'እይታዎች',
+      rsvpsLabel: 'RSVP',
+      publishAction: 'አትም',
+      unpublishAction: 'ከህትመት አውርድ',
+      pageOf: (current, total, count) => `ገጽ ${current} ከ ${total} (${count} ሰርጎች)`,
+      deleteWeddingTitle: 'የሰርግ ጥሪን ሰርዝ',
+      deleteWeddingDesc: (groom, bride, slug) =>
+        `"${groom} እና ${bride}" (/w/${slug}) የተባለውን የሰርግ ጥሪ ከዝግጅቶቹ፣ ፎቶዎቹ እና የRSVP መልሶቹ ጋር እስከመጨረሻው መሰረዝ ይፈልጋሉ? ይህ ሊመለስ አይችልም።`,
+      deleteWeddingConfirm: 'ሰርጉን ሰርዝ',
+      previewBanner: (slug) => `የአስተዳዳሪ ቅድመ እይታ • /w/${slug}`,
+      backToDashboard: 'ዳሽቦርድ',
+      publishNow: 'አሁን አትም',
+      rsvpPageTitle: 'የRSVP እንግዶች መልሶች',
+      rsvpPageSubtitle: 'ለእያንዳንዱ ሰርግ የተለየ የግል የእንግዶች መገኘት መዝገብ እና CSV ማውረጃ።',
+      exportCsv: 'CSV አውርድ',
+      selectWedding: 'ሰርግ ይምረጡ',
+      noWeddingsAvailable: 'ምንም ሰርግ የለም',
+      searchGuestPlaceholder: 'በእንግዳ ስም ወይም መልዕክት ይፈልጉ...',
+      statTotalResponses: 'ጠቅላላ መልሶች',
+      statAttending: 'የሚገኙ',
+      statNotAttending: 'የማይገኙ',
+      statExpectedAttendees: 'የሚጠበቁ እንግዶች',
+      noRsvpsYet: 'ለዚህ ሰርግ እስካሁን ምንም የRSVP መልስ የለም',
+      noRsvpsDesc: 'እንግዶች በጥሪው ገጽ ላይ መልስ ሲልኩ እዚህ በግል ይታያሉ።',
+      colGuestName: 'የእንግዳ ስም',
+      colGuestCount: 'እንግዶች',
+      colMessage: 'መልዕክት / ማስታወሻ',
+      colSubmitted: 'የተላከበት ቀን',
+      deleteRsvpTitle: 'የRSVP መልስ ሰርዝ',
+      deleteRsvpDesc: (name) => `የ"${name}" የRSVP መልስ ይሰረዝ?`,
+      shareTitle: 'የሰርግ ጥሪን አጋራ',
+      shareDraftWarning: (status) =>
+        `ማሳሰቢያ፡ ይህ ሰርግ አሁን "${status}" ሁኔታ ላይ ነው። እንግዶች እንዲያዩት እባክዎ ያትሙት።`,
+      publicUrlLabel: 'የጥሪ ህዝባዊ አድራሻ',
+      copy: 'ቅዳ',
+      copied: 'ተቀድቷል',
+      whatsappPreviewLabel: 'የWhatsApp መልዕክት ቅድመ እይታ',
+      shareOnWhatsapp: 'WhatsApp',
+      nativeShare: 'አጋራ',
+      openPublicPage: 'ገጹን ክፈት',
+    },
+    wizard: {
+      createTitle: 'አዲስ ሰርግ ፍጠር',
+      editTitle: 'የሰርግ ጥሪን አርትዕ',
+      createSubtitle: 'ብጁ የሰርግ ጥሪ ለመፍጠር ከታች ያሉትን ክፍሎች ይሙሉ።',
+      steps: {
+        couple: 'የጥንዶች መረጃ',
+        datetime: 'ቀን እና ሰዓት',
+        locations: 'ቦታዎች',
+        photos: 'ፎቶዎች',
+        music: 'ሙዚቃ',
+        design: 'ንድፍ',
+        settings: 'ቅንብሮች እና SEO',
+      },
+      livePreview: 'ቀጥታ ቅድመ እይታ',
+      livePreviewTitle: 'የጥሪ ቀጥታ ቅድመ እይታ',
+      livePreviewSubtitle: 'ከማስቀመጥዎ በፊት አሁን ያሉትን መረጃዎች ያሳያል',
+      closePreview: 'ቅድመ እይታ ዝጋ',
+      saveAsDraft: 'እንደ ረቂቅ አስቀምጥ',
+      saving: 'በማስቀመጥ ላይ...',
+      publishInvitation: 'ጥሪውን አትም',
+      saveKeepPublished: 'አስቀምጥ እና እንደታተመ አቆይ',
+      publishing: 'በማተም ላይ...',
+      coupleSectionTitle: 'የጥንዶች መረጃ',
+      coupleSectionDesc: 'የሙሽሮቹን ስም፣ የመግቢያ መልዕክቶች እና ታሪካቸውን ያስገቡ።',
+      groomName: 'የሙሽራው ሙሉ ስም *',
+      brideName: 'የሙሽሪት ሙሉ ስም *',
+      groomDesc: 'ስለ ሙሽራው አጭር መግለጫ (አማራጭ)',
+      brideDesc: 'ስለ ሙሽሪት አጭር መግለጫ (አማራጭ)',
+      weddingTitle: 'የሰርግ ርዕስ *',
+      familyNames: 'የቤተሰብ ስሞች (አማራጭ)',
+      introMessage: 'የመግቢያ መልዕክት',
+      invitationMessage: 'ዋና የጥሪ መልዕክት *',
+      loveStory: 'የጥንዶቹ የፍቅር ታሪክ (አማራጭ)',
+      quoteText: 'የመጽሐፍ ቅዱስ ጥቅስ ወይም አባባል (አማራጭ)',
+      quoteAuthor: 'የጥቅሱ ምንጭ / ደራሲ',
+      closingMessage: 'የመዝጊያ መልዕክት',
+      thankYouSignature: 'የምስጋና ፊርማ',
+      dateTimeSectionTitle: 'የሰርግ ቀን እና ሰዓት',
+      dateTimeSectionDesc: 'የሰርጉን ቀን፣ ሰዓት (Africa/Addis_Ababa ጨምሮ) እና የቀጥታ መቁጠሪያ ያቀናብሩ።',
+      weddingDate: 'የሰርግ ቀን *',
+      ceremonyStartTime: 'የሥነ ሥርዓት መጀመሪያ ሰዓት *',
+      receptionTime: 'የግብዣ ሰዓት (አማራጭ)',
+      weddingTimezone: 'የሰርግ የሰዓት ክልል (Timezone) *',
+      timezoneHint: 'የቀጥታ መቁጠሪያው ቀሪ ወራት፣ ቀናት፣ ሰዓታት፣ ደቂቃዎች እና ሰከንዶችን በዚህ ሰዓት ክልል ያሰላል።',
+      dateDisplayFormat: 'የቀን አቀራረብ ቅርጸት',
+      datePreviewPrefix: 'ቅድመ እይታ፡',
+      enableCountdown: 'የቀጥታ የሰርግ መቁጠሪያን አንቃ',
+      enableCountdownDesc: 'ወራት፣ ቀናት፣ ሰዓታት፣ ደቂቃዎች እና ሰከንዶችን በየሰከንዱ ያሳያል።',
+      locationsSectionTitle: 'የሰርግ ቦታዎች እና ዝግጅቶች',
+      locationsSectionDesc: 'የሥነ ሥርዓት እና የግብዣ አዳራሾችን ከGoogle Maps አቅጣጫ ጋር ያክሉ።',
+      addLocation: 'ቦታ ጨምር',
+      noLocationsTitle: 'እስካሁን ምንም ቦታ አልተጨመረም',
+      noLocationsDesc: 'እንግዶች ትክክለኛ የGoogle Maps አቅጣጫ እንዲያገኙ የሰርግ ቦታዎችን ያክሉ።',
+      addCeremonyLocation: 'የሥነ ሥርዓት ቦታ ጨምር',
+      eventIndex: (n) => `ዝግጅት #${n}`,
+      eventName: 'የዝግጅት ስም *',
+      venueName: 'የአዳራሽ / ቦታ ስም *',
+      fullAddress: 'ሙሉ አድራሻ *',
+      eventDate: 'የዝግጅቱ ቀን *',
+      startTime: 'መጀመሪያ ሰዓት *',
+      googleMapsUrl: 'የGoogle Maps አድራሻ (URL)',
+      latitude: 'ላቲቲዩድ (አማራጭ)',
+      longitude: 'ሎንጊቲዩድ (አማራጭ)',
+      photosSectionTitle: 'የጥንዶች እና የማዕከል ፎቶዎች',
+      photosSectionDesc: 'የሽፋን፣ የሙሽራው፣ የሙሽሪት እና የማዕከል ፎቶዎችን ይጫኑ። ፎቶዎች በራስ-ሰር ይመቻቻሉ።',
+      photoCategory: 'የፎቶ ምድብ',
+      uploadPhotos: 'ፎቶዎችን ጫን',
+      uploadingPhotos: 'በማመቻቸት እና በመጫን ላይ...',
+      pasteImageUrl: 'ወይም የውጭ የምስል አድራሻ (https://...) ያስገቡ',
+      addUrl: 'URL ጨምር',
+      noPhotosTitle: 'እስካሁን ምንም ፎቶ አልተጫነም',
+      noPhotosDesc: 'ከላይ ምድብ ይምረጡ እና አንድ ወይም ብዙ ፎቶዎችን ይጫኑ።',
+      primaryCoverBadge: 'ዋና / የሽፋን ፎቶ',
+      photoCaptionPlaceholder: 'የፎቶ መግለጫ (አማራጭ)',
+      featured: 'ዋና ፎቶ',
+      setPrimary: 'ዋና አድርግ',
+      photoCategories: {
+        cover: 'የሽፋን ፎቶ',
+        couple: 'የጥንዶች ፎቶ',
+        groom: 'የሙሽራው ፎቶ',
+        bride: 'የሙሽሪት ፎቶ',
+        gallery: 'የማዕከል ፎቶ',
+      },
+      musicSectionTitle: 'የጀርባ ሙዚቃ',
+      musicSectionDesc:
+        'ፈቃድ ያለው MP3 ይጫኑ፣ ከተዘጋጁ ሙዚቃዎች ይምረጡ ወይም URL ያስገቡ። እንግዶች "ጥሪውን ይክፈቱ" ሲሉ ሙዚቃው ይጀምራል።',
+      enableMusic: 'የጀርባ ሙዚቃን አንቃ',
+      enableMusicDesc: 'የማጫወቻ፣ የማቆሚያ እና የድምጽ መዝጊያ መቆጣጠሪያ ያሳያል።',
+      uploadAudioTitle: 'የድምጽ ፋይል ጫን (MP3)',
+      uploadAudioDesc: 'ከፍተኛው 20 MB። ሙዚቃውን የመጠቀም ፈቃድ እንዳለዎት ያረጋግጡ።',
+      uploadMp3: 'MP3 ጫን',
+      uploadingAudio: 'በመጫን ላይ...',
+      trackTitle: 'የሙዚቃው ርዕስ',
+      audioUrl: 'የድምጽ አድራሻ (URL)',
+      audioPreview: 'የድምጽ ቅድመ ማዳመጫ',
+      predefinedTracksTitle: 'ወይም ከተዘጋጁ ነጻ ሙዚቃዎች ይምረጡ',
+      defaultVolume: 'መደበኛ የድምጽ መጠን',
+      loopMusic: 'ሙዚቃውን ደጋግም',
+      loopMusicDesc: 'ሲያልቅ በራስ-ሰር እንደገና ያጫውታል።',
+      loopLabel: 'ይደጋገም',
+      onceLabel: 'አንድ ጊዜ',
+      designSectionTitle: 'የጥሪ ንድፍ እና ገጽታ',
+      designSectionDesc: 'የተመረጠ የሰርግ ገጽታ ይምረጡ እና ቀለሞችን፣ ፊደላትን እና ማስጌጫዎችን ያስተካክሉ።',
+      colorCustomization: 'የቀለም ማስተካከያ',
+      resetDefaults: 'ወደ መደበኛ ቀለሞች መልስ',
+      colorLabels: {
+        primaryColor: 'ዋና ቀለም',
+        secondaryColor: 'ሁለተኛ ቀለም',
+        backgroundColor: 'የገጽ መደብ',
+        surfaceColor: 'የካርድ መደብ',
+        textColor: 'የጽሑፍ ቀለም',
+      },
+      fontCombination: 'የፊደል ቅንጅት',
+      buttonStyle: 'የቁልፍ ቅርጽ',
+      decorativeElements: 'የውበት ማስጌጫዎች',
+      settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
+      settingsSectionDesc: 'ልዩ ህዝባዊ አድራሻውን፣ የሚታዩ ክፍሎችን፣ የጊዜ ገደብ እና የSEO መረጃዎችን ያቀናብሩ።',
+      slugLabel: 'ልዩ የጥሪ URL Slug *',
+      autoGenerateSlug: 'ከስሞች በራስ-ሰር ፍጠር',
+      checkAvailability: 'መኖሩን አረጋግጥ',
+      checkingSlug: 'በማረጋገጥ ላይ...',
+      slugAvailable: 'ይህ URL slug ክፍት ነው!',
+      slugTaken: 'ይህ slug አስቀድሞ ተይዟል። እባክዎ ሌላ ይምረጡ።',
+      publicUrlPrefix: 'ህዝባዊ አድራሻ፡',
+      invitationModules: 'የጥሪው ክፍሎች',
+      moduleLabels: {
+        countdown_enabled: 'የሰርግ መቁጠሪያ',
+        gallery_enabled: 'የፎቶ ማዕከል',
+        rsvp_enabled: 'የእንግዶች RSVP ቅጽ',
+        map_enabled: 'የካርታ ክፍል',
+        music_enabled: 'የጀርባ ሙዚቃ',
+      },
+      invitationStatus: 'የጥሪው ሁኔታ',
+      statusOptions: {
+        draft: 'ረቂቅ (የግል)',
+        published: 'የታተመ (ለህዝብ ክፍት)',
+        archived: 'የተቀመጠ (የተደበቀ)',
+      },
+      expirationDate: 'የማብቂያ ቀን (አማራጭ)',
+      expirationHint: 'ገደብ ከሌለው ባዶ ይተዉት።',
+      seoSectionTitle: 'SEO እና የማጋሪያ መረጃ',
+      seoTitle: 'SEO / የማጋሪያ ርዕስ',
+      socialImageUrl: 'የማጋሪያ ምስል URL (አማራጭ)',
+      seoDescription: 'SEO / WhatsApp መግለጫ',
+    },
+  },
+  en: {
+    common: {
+      brandName: 'AMORIA',
+      languageName: 'English',
+      switchToLanguage: 'አማርኛ',
+      loading: 'Loading...',
+      verifyingSession: 'Verifying administrator session...',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
+      processing: 'Processing...',
+      delete: 'Delete',
+      save: 'Save',
+      edit: 'Edit',
+      preview: 'Preview',
+      close: 'Close',
+      previous: 'Previous',
+      next: 'Next',
+      backToHome: 'Return Home',
+      pageNotFoundTitle: 'Page Not Found',
+      pageNotFoundSubtitle: 'The page you are looking for does not exist or has been moved.',
+      error404: '404 Error',
+      on: 'On',
+      off: 'Off',
+    },
+    home: {
+      adminStudio: 'Admin Studio',
+      heroBadge: 'Multi-Wedding Digital Invitation Platform',
+      heroTitle: 'Craft Unforgettable Wedding Invitations at Scale',
+      heroSubtitle:
+        'Manage unlimited couples from one secure studio. Every published wedding receives its own bespoke design, interactive envelope opening, live countdown, photo gallery, maps, music, and private RSVP tracking.',
+      openAdminDashboard: 'Open Admin Dashboard',
+      themesEyebrow: 'Curated Aesthetics',
+      themesTitle: 'Four Signature Invitation Themes',
+      footerText: 'AMORIA Multi-Wedding Digital Invitation Platform',
+      themes: {
+        'classic-royal': {
+          name: 'Classic Royal Wedding',
+          tagline: 'Cream, brushed gold & heirloom elegance',
+          description:
+            'Cream and brushed gold palette with timeless serif typography, ornamental frames, and delicate floral flourishes.',
+        },
+        'modern-minimalist': {
+          name: 'Modern Minimalist',
+          tagline: 'Warm alabaster, clean lines & editorial poise',
+          description:
+            'White and warm beige tones with crisp architectural typography, generous whitespace, and photography-first layout.',
+        },
+        'romantic-floral': {
+          name: 'Romantic Floral',
+          tagline: 'Blush rose, ivory & botanical grace',
+          description:
+            'Soft blush pink and ivory hues accented with botanical rose illustrations and lyrical calligraphy.',
+        },
+        'luxury-dark': {
+          name: 'Luxury Dark',
+          tagline: 'Deep burgundy, obsidian & champagne gold',
+          description:
+            'Velvety burgundy and obsidian dark backdrop illuminated by luminous gold typography and cinematic contrast.',
+        },
+      },
+      features: [
+        {
+          title: 'Four Signature Themes',
+          desc: 'Classic Royal, Modern Minimalist, Romantic Floral, and Luxury Dark — customizable per couple.',
+        },
+        {
+          title: 'Timezone-Exact Countdown',
+          desc: 'Live months, days, hours, minutes, and seconds accurate across Africa/Addis_Ababa and global timezones.',
+        },
+        {
+          title: 'Optimized Photo Galleries',
+          desc: 'Client-side image optimization, masonry layouts, and smooth touch-ready lightbox viewing.',
+        },
+        {
+          title: 'Gesture-Safe Background Audio',
+          desc: 'Starts effortlessly when guests open the envelope card, with graceful fallback and mute controls.',
+        },
+        {
+          title: 'Unique Shareable URLs',
+          desc: 'Every couple receives a dedicated /w/couple-slug link ready for WhatsApp and mobile browsers.',
+        },
+        {
+          title: 'Multi-Tenant RLS Security',
+          desc: 'Strict PostgreSQL Row Level Security isolates every wedding and keeps guest RSVPs private.',
+        },
+      ],
+    },
+    invitation: {
+      youAreInvited: 'You Are Invited',
+      openInvitation: 'Open Invitation',
+      includesMusic: 'Includes background music',
+      rsvpNow: 'RSVP Now',
+      exploreDetails: 'Explore Details',
+      withJoyBlessings: 'With Joy & Blessings',
+      ourInvitation: 'Our Invitation',
+      theGroom: 'The Groom',
+      theBride: 'The Bride',
+      ourLoveStory: 'Our Love Story',
+      saveTheDate: 'Save The Date',
+      countingDown: 'Counting Down to Forever',
+      celebrationArrived: 'The Celebration Has Arrived!',
+      celebrationArrivedDesc: (groom, bride) =>
+        `${groom} & ${bride}'s wedding celebration has begun. Thank you for being part of this joyful milestone.`,
+      calculatedIn: (tz) => `Calculated in ${tz.replace(/_/g, ' ')}`,
+      countdownUnits: {
+        months: 'Months',
+        days: 'Days',
+        hours: 'Hours',
+        minutes: 'Minutes',
+        seconds: 'Seconds',
+      },
+      capturedMoments: 'Captured Moments',
+      photoGallery: 'Our Photo Gallery',
+      orderOfEvents: 'Order of Events',
+      weddingSchedule: 'Wedding Schedule',
+      eventLabel: (n) => `Event ${n}`,
+      openInGoogleMaps: 'Open in Google Maps',
+      venuesDirections: 'Venues & Directions',
+      locationMap: 'Location & Map',
+      getDirections: 'Get Directions',
+      kindlyRespond: 'Kindly Respond',
+      rsvpHeading: 'RSVP',
+      rsvpIntro: (groom, bride) =>
+        `Please let ${groom} & ${bride} know if you will be able to celebrate with us.`,
+      guestNameLabel: 'Guest Name *',
+      guestNamePlaceholder: 'Enter your full name',
+      willYouAttend: 'Will you attend? *',
+      joyfullyAttending: 'Joyfully Attending',
+      regretfullyUnable: 'Regretfully Unable',
+      numberOfAttendees: 'Number of Attendees',
+      guestSingular: 'Guest',
+      guestPlural: 'Guests',
+      wishesLabel: 'Wishes or Note for the Couple (Optional)',
+      wishesPlaceholder: 'Share your blessings, dietary notes, or warm wishes...',
+      confirmRsvp: 'Confirm RSVP',
+      sendingRsvp: 'Sending RSVP...',
+      rsvpThankYou: 'Thank You for Your Response!',
+      rsvpSavedLive:
+        'Your RSVP has been recorded. We are deeply grateful and look forward to celebrating together.',
+      rsvpSavedPreview:
+        'Preview Mode: In the live invitation, this response is saved securely to Supabase for the couple to review.',
+      submitAnotherResponse: 'Submit another response',
+      previewRsvpNotice: 'Preview Mode: Form submissions are simulated here.',
+      defaultThankYou: 'With love & gratitude',
+      replayEnvelope: 'Replay Opening Animation',
+      nowPlaying: 'Now Playing',
+      paused: 'Paused',
+      defaultMusicTitle: 'Wedding Soundtrack',
+      notAvailableTitle: 'Invitation Not Available',
+      notAvailableBody:
+        'This wedding invitation could not be found, has not been published yet, or has expired.',
+      rsvpGenericError: 'Could not send your RSVP. Please try again.',
+    },
+    admin: {
+      studioLabel: 'Admin Studio',
+      navDashboard: 'Dashboard',
+      navCreateWedding: 'Create Wedding',
+      navRsvps: 'RSVP Responses',
+      signedInAs: 'Signed in as',
+      administratorFallback: 'Administrator',
+      signOut: 'Sign Out',
+      signedOutToast: 'Signed out successfully.',
+      newButton: 'New',
+      loginTitle: 'AMORIA Studio',
+      loginSubtitle: 'Administrator sign-in for multi-wedding management',
+      emailLabel: 'Administrator Email',
+      passwordLabel: 'Password',
+      signInButton: 'Sign In to Dashboard',
+      signingIn: 'Signing In...',
+      noPublicSignupNote:
+        'Public administrator registration is disabled. New administrator accounts must be provisioned securely through Supabase Authentication.',
+      dashboardTitle: 'Wedding Invitations',
+      dashboardSubtitle:
+        'Create, customize, preview, and publish unlimited wedding invitations.',
+      createNewWedding: 'Create New Wedding',
+      statTotalWeddings: 'Total Weddings',
+      statPublished: 'Published',
+      statDrafts: 'Drafts',
+      statArchived: 'Archived',
+      statTotalViews: 'Total Views',
+      searchWeddingsPlaceholder: 'Search by couple names, title, or URL slug...',
+      allStatuses: 'All Statuses',
+      statusPublished: 'Published',
+      statusDraft: 'Draft',
+      statusArchived: 'Archived',
+      sortCreatedDate: 'Sort: Created Date',
+      sortWeddingDate: 'Sort: Wedding Date',
+      sortCoupleName: 'Sort: Couple Name',
+      sortAsc: 'Asc ↑',
+      sortDesc: 'Desc ↓',
+      emptyWeddingsTitle: 'No wedding invitations yet',
+      emptyFilteredTitle: 'No weddings match your filters',
+      emptyWeddingsDesc:
+        'Click "Create New Wedding" to design your first digital invitation.',
+      emptyFilteredDesc: 'Try adjusting your search or status filter.',
+      colCouple: 'Couple',
+      colWeddingDate: 'Wedding Date',
+      colStatus: 'Status',
+      colUrl: 'Invitation URL',
+      colStats: 'Stats',
+      colCreated: 'Created',
+      colActions: 'Actions',
+      viewsLabel: 'views',
+      rsvpsLabel: 'RSVPs',
+      publishAction: 'Publish',
+      unpublishAction: 'Unpublish',
+      pageOf: (current, total, count) => `Page ${current} of ${total} (${count} weddings)`,
+      deleteWeddingTitle: 'Delete Wedding Invitation',
+      deleteWeddingDesc: (groom, bride, slug) =>
+        `Are you sure you want to permanently delete "${groom} & ${bride}" (/w/${slug}) along with its events, photos, and RSVPs? This cannot be undone.`,
+      deleteWeddingConfirm: 'Delete Wedding',
+      previewBanner: (slug) => `Admin Preview • /w/${slug}`,
+      backToDashboard: 'Dashboard',
+      publishNow: 'Publish Now',
+      rsvpPageTitle: 'RSVP Guest Responses',
+      rsvpPageSubtitle:
+        'Private guest attendance management and CSV export, isolated per wedding.',
+      exportCsv: 'Export CSV',
+      selectWedding: 'Select Wedding',
+      noWeddingsAvailable: 'No weddings available',
+      searchGuestPlaceholder: 'Search guest name or note...',
+      statTotalResponses: 'Total Responses',
+      statAttending: 'Attending',
+      statNotAttending: 'Not Attending',
+      statExpectedAttendees: 'Expected Attendees',
+      noRsvpsYet: 'No RSVP responses yet for this wedding',
+      noRsvpsDesc:
+        'Guest responses submitted on the public invitation will appear here privately.',
+      colGuestName: 'Guest Name',
+      colGuestCount: 'Guests',
+      colMessage: 'Message / Note',
+      colSubmitted: 'Submitted',
+      deleteRsvpTitle: 'Delete RSVP Response',
+      deleteRsvpDesc: (name) => `Remove the RSVP response from "${name}"?`,
+      shareTitle: 'Share Wedding Invitation',
+      shareDraftWarning: (status) =>
+        `Note: This wedding is currently ${status}. Publish it so guests can view the public link.`,
+      publicUrlLabel: 'Public Invitation URL',
+      copy: 'Copy',
+      copied: 'Copied',
+      whatsappPreviewLabel: 'WhatsApp Message Preview',
+      shareOnWhatsapp: 'WhatsApp',
+      nativeShare: 'Share',
+      openPublicPage: 'Open Page',
+    },
+    wizard: {
+      createTitle: 'Create New Wedding',
+      editTitle: 'Edit Wedding Invitation',
+      createSubtitle:
+        'Complete the guided sections below to craft a custom wedding invitation.',
+      steps: {
+        couple: 'Couple Info',
+        datetime: 'Date & Time',
+        locations: 'Locations',
+        photos: 'Photos',
+        music: 'Music',
+        design: 'Design',
+        settings: 'Settings & SEO',
+      },
+      livePreview: 'Live Preview',
+      livePreviewTitle: 'Live Invitation Preview',
+      livePreviewSubtitle: 'Reflects your current form values before saving',
+      closePreview: 'Close Preview',
+      saveAsDraft: 'Save as Draft',
+      saving: 'Saving...',
+      publishInvitation: 'Publish Invitation',
+      saveKeepPublished: 'Save & Keep Published',
+      publishing: 'Publishing...',
+      coupleSectionTitle: 'Couple Information',
+      coupleSectionDesc: "Enter the couple's names, welcome messages, and story.",
+      groomName: "Groom's Full Name *",
+      brideName: "Bride's Full Name *",
+      groomDesc: "Groom's Short Description (Optional)",
+      brideDesc: "Bride's Short Description (Optional)",
+      weddingTitle: 'Wedding Title *',
+      familyNames: 'Family Names (Optional)',
+      introMessage: 'Custom Introductory Message',
+      invitationMessage: 'Invitation Message *',
+      loveStory: "Couple's Love Story (Optional)",
+      quoteText: 'Bible Verse or Inspirational Quote (Optional)',
+      quoteAuthor: 'Quote Source / Author',
+      closingMessage: 'Custom Closing Message',
+      thankYouSignature: 'Thank-You Signature',
+      dateTimeSectionTitle: 'Wedding Date & Time',
+      dateTimeSectionDesc:
+        'Configure ceremony timing, timezone (including Africa/Addis_Ababa), and live countdown behavior.',
+      weddingDate: 'Wedding Date *',
+      ceremonyStartTime: 'Ceremony Start Time *',
+      receptionTime: 'Reception Time (Optional)',
+      weddingTimezone: 'Wedding Timezone *',
+      timezoneHint:
+        'The live countdown calculates remaining months, days, hours, minutes, and seconds in this exact timezone.',
+      dateDisplayFormat: 'Date Display Format',
+      datePreviewPrefix: 'Preview:',
+      enableCountdown: 'Enable Live Wedding Countdown',
+      enableCountdownDesc:
+        'Displays Months, Days, Hours, Minutes, and Seconds updating every second.',
+      locationsSectionTitle: 'Wedding Locations & Events',
+      locationsSectionDesc:
+        'Add ceremony, reception, or after-party venues with Google Maps directions.',
+      addLocation: 'Add Location',
+      noLocationsTitle: 'No event locations added yet',
+      noLocationsDesc:
+        'Add your ceremony and reception venues so guests receive exact Google Maps links.',
+      addCeremonyLocation: 'Add Ceremony Location',
+      eventIndex: (n) => `Event #${n}`,
+      eventName: 'Event Name *',
+      venueName: 'Venue Name *',
+      fullAddress: 'Full Address *',
+      eventDate: 'Event Date *',
+      startTime: 'Start Time *',
+      googleMapsUrl: 'Google Maps URL',
+      latitude: 'Latitude (Optional)',
+      longitude: 'Longitude (Optional)',
+      photosSectionTitle: 'Couple & Gallery Photos',
+      photosSectionDesc:
+        'Upload cover, groom, bride, couple, and gallery photos. Images are automatically optimized before saving to Supabase Storage.',
+      photoCategory: 'Photo Category',
+      uploadPhotos: 'Upload Photos',
+      uploadingPhotos: 'Optimizing & Uploading...',
+      pasteImageUrl: 'Or paste an external image URL (https://...)',
+      addUrl: 'Add URL',
+      noPhotosTitle: 'No photos uploaded yet',
+      noPhotosDesc: 'Select a category above and upload one or multiple images.',
+      primaryCoverBadge: 'Primary / Cover',
+      photoCaptionPlaceholder: 'Photo caption (optional)',
+      featured: 'Featured',
+      setPrimary: 'Set Primary',
+      photoCategories: {
+        cover: 'Cover Photo',
+        couple: 'Couple Photo',
+        groom: 'Groom Photo',
+        bride: 'Bride Photo',
+        gallery: 'Gallery Photo',
+      },
+      musicSectionTitle: 'Background Music',
+      musicSectionDesc:
+        'Upload a licensed MP3, choose from curated classical tracks, or enter an audio URL. Playback starts smoothly when guests click "Open Invitation".',
+      enableMusic: 'Enable Background Music',
+      enableMusicDesc:
+        'Displays a floating music player with Play, Pause, and Mute controls.',
+      uploadAudioTitle: 'Upload Audio File (MP3)',
+      uploadAudioDesc:
+        'Max 20 MB. Ensure you hold permission or a license to use the track.',
+      uploadMp3: 'Upload MP3',
+      uploadingAudio: 'Uploading...',
+      trackTitle: 'Track Title',
+      audioUrl: 'Audio URL',
+      audioPreview: 'Audio Preview',
+      predefinedTracksTitle: 'Or Choose a Predefined Public-Domain Track',
+      defaultVolume: 'Default Volume',
+      loopMusic: 'Loop Music',
+      loopMusicDesc: 'Replay automatically when track ends.',
+      loopLabel: 'Loop',
+      onceLabel: 'Once',
+      designSectionTitle: 'Invitation Design & Theme',
+      designSectionDesc:
+        'Choose a curated wedding template and customize colors, typography, buttons, and decorative ornaments.',
+      colorCustomization: 'Color Customization',
+      resetDefaults: 'Reset to Theme Defaults',
+      colorLabels: {
+        primaryColor: 'Primary Accent',
+        secondaryColor: 'Secondary Accent',
+        backgroundColor: 'Page Background',
+        surfaceColor: 'Card Surface',
+        textColor: 'Text Color',
+      },
+      fontCombination: 'Font Combination',
+      buttonStyle: 'Button Style',
+      decorativeElements: 'Decorative Elements',
+      settingsSectionTitle: 'URL Slug, Features & SEO Settings',
+      settingsSectionDesc:
+        'Configure the unique public URL, enabled invitation modules, expiration, and social sharing metadata.',
+      slugLabel: 'Unique Invitation URL Slug *',
+      autoGenerateSlug: 'Auto-generate from names',
+      checkAvailability: 'Check Availability',
+      checkingSlug: 'Checking...',
+      slugAvailable: 'This URL slug is available!',
+      slugTaken: 'This slug is already in use. Please choose another.',
+      publicUrlPrefix: 'Public URL:',
+      invitationModules: 'Invitation Modules',
+      moduleLabels: {
+        countdown_enabled: 'Wedding Countdown',
+        gallery_enabled: 'Photo Gallery & Lightbox',
+        rsvp_enabled: 'Guest RSVP Form',
+        map_enabled: 'Interactive Map Section',
+        music_enabled: 'Background Music Player',
+      },
+      invitationStatus: 'Invitation Status',
+      statusOptions: {
+        draft: 'Draft (Private)',
+        published: 'Published (Publicly Accessible)',
+        archived: 'Archived (Hidden from Public)',
+      },
+      expirationDate: 'Optional Expiration Date',
+      expirationHint: 'Leave empty for no expiration.',
+      seoSectionTitle: 'SEO & Social Sharing Metadata',
+      seoTitle: 'SEO / Share Title',
+      socialImageUrl: 'Social Share Image URL (Optional)',
+      seoDescription: 'SEO / WhatsApp Preview Description',
+    },
+  },
+};
