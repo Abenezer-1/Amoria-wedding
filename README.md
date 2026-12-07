@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AMORIA — Multi-Wedding Digital Invitation Platform
 
 A production-ready, multi-tenant digital wedding invitation platform built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Supabase** (PostgreSQL, Auth, Storage, and Row Level Security).
@@ -133,3 +134,6 @@ npm run build
 ```
 
 Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_APP_URL` in your hosting provider's environment variables before deploying.
+=======
+# Amoria-wedding
+>>>>>>> 37a49ef1c93f6da8eecad8451e2b112a8b502806
