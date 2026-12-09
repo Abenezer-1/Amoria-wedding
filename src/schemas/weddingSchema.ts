@@ -62,6 +62,8 @@ export const themeSettingsSchema = z.object({
     'minimal-lines',
     'rose-botanical',
     'celestial-gold',
+    'habesha-tilet',
+    'olive-wreath',
     'none',
   ]),
 });
@@ -120,7 +122,16 @@ export const weddingFormSchema = z.object({
 
   // Section 6: Design & Theme
   template_key: z
-    .enum(['classic-royal', 'modern-minimalist', 'romantic-floral', 'luxury-dark'])
+    .enum([
+      'classic-royal',
+      'modern-minimalist',
+      'romantic-floral',
+      'luxury-dark',
+      'habesha-gold',
+      'emerald-garden',
+      'midnight-sapphire',
+      'terracotta-sunset',
+    ])
     .default('classic-royal'),
   theme_settings: themeSettingsSchema,
 

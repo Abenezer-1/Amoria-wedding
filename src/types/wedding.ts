@@ -4,7 +4,11 @@ export type TemplateKey =
   | 'classic-royal'
   | 'modern-minimalist'
   | 'romantic-floral'
-  | 'luxury-dark';
+  | 'luxury-dark'
+  | 'habesha-gold'
+  | 'emerald-garden'
+  | 'midnight-sapphire'
+  | 'terracotta-sunset';
 
 export type FontCombination =
   | 'royal-serif'
@@ -23,6 +27,8 @@ export type DecorativeElement =
   | 'minimal-lines'
   | 'rose-botanical'
   | 'celestial-gold'
+  | 'habesha-tilet'
+  | 'olive-wreath'
   | 'none';
 
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
