@@ -75,7 +75,7 @@ export function RsvpSection({
   };
 
   return (
-    <section id="rsvp" className="px-4 sm:px-6 py-16 sm:py-20">
+    <section id="rsvp" className="px-4 sm:px-6 py-16 sm:py-20 scroll-mt-16">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -15,6 +15,7 @@ interface PhotoGalleryProps {
 export function PhotoGallery({ photos, templateKey, theme }: PhotoGalleryProps) {
   const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [loadedMap, setLoadedMap] = useState<Record<string, boolean>>({});
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
   const dark = isDarkTheme(theme, templateKey);
 
@@ -75,39 +76,46 @@ export function PhotoGallery({ photos, templateKey, theme }: PhotoGalleryProps) 
         </motion.div>
 
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-          {visiblePhotos.map((photo, index) => (
-            <motion.button
-              key={photo.id || `${photo.image_url}-${index}`}
-              type="button"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.3) }}
-              onClick={() => setActiveIndex(index)}
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border text-left shadow-sm focus:outline-none cursor-pointer"
-              style={{
-                backgroundColor: theme.surfaceColor,
-                borderColor: `${theme.primaryColor}30`,
-              }}
-            >
-              <img
-                src={photo.image_url}
-                alt={photo.caption || `Wedding moment ${index + 1}`}
-                loading="lazy"
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
-                <div className="self-end rounded-full bg-black/45 p-2 text-white backdrop-blur-xs">
-                  <Expand className="h-4 w-4" />
+          {visiblePhotos.map((photo, index) => {
+            const photoKey = photo.id || `${photo.image_url}-${index}`;
+            const isLoaded = Boolean(loadedMap[photoKey]);
+            return (
+              <motion.button
+                key={photoKey}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.3) }}
+                onClick={() => setActiveIndex(index)}
+                className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border text-left shadow-sm focus:outline-none cursor-pointer ${
+                  isLoaded ? '' : 'min-h-[220px]'
+                }`}
+                style={{
+                  backgroundColor: theme.surfaceColor,
+                  borderColor: `${theme.primaryColor}30`,
+                }}
+              >
+                <img
+                  src={photo.image_url}
+                  alt={photo.caption || `Wedding moment ${index + 1}`}
+                  onLoad={() => setLoadedMap((prev) => ({ ...prev, [photoKey]: true }))}
+                  onError={() => setLoadedMap((prev) => ({ ...prev, [photoKey]: true }))}
+                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
+                  <div className="self-end rounded-full bg-black/45 p-2 text-white backdrop-blur-xs">
+                    <Expand className="h-4 w-4" />
+                  </div>
+                  {photo.caption && (
+                    <p className="text-xs sm:text-sm text-white font-medium leading-snug">
+                      {photo.caption}
+                    </p>
+                  )}
                 </div>
-                {photo.caption && (
-                  <p className="text-xs sm:text-sm text-white font-medium leading-snug">
-                    {photo.caption}
-                  </p>
-                )}
-              </div>
-            </motion.button>
-          ))}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
