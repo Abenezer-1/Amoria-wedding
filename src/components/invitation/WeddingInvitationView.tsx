@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, ChevronDown, Heart, Quote, Sparkles } from 'lucide-react';
 import type { FullWeddingInvitation } from '@/types/wedding';
@@ -36,6 +36,79 @@ export function WeddingInvitationView({
   const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const [isOpened, setIsOpened] = useState(startOpened);
   const [musicGestureTriggered, setMusicGestureTriggered] = useState(startOpened);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const scrollCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      scrollCleanupRef.current?.();
+    };
+  }, []);
+
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    scrollCleanupRef.current?.();
+
+    const scrollTargetIntoView = (behavior: ScrollBehavior) => {
+      target.scrollIntoView({ behavior, block: 'start' });
+    };
+
+    scrollTargetIntoView('smooth');
+
+    // Keep target aligned if gallery images finish loading during/after scroll
+    let userInterrupted = false;
+    const cancel = () => {
+      userInterrupted = true;
+      cleanup();
+    };
+
+    let lastHeight = mainRef.current?.getBoundingClientRect().height ?? 0;
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && mainRef.current
+        ? new ResizeObserver((entries) => {
+            const nextHeight = entries[0]?.contentRect.height ?? 0;
+            if (Math.abs(nextHeight - lastHeight) < 2) return;
+            lastHeight = nextHeight;
+            if (!userInterrupted) {
+              scrollTargetIntoView('smooth');
+            }
+          })
+        : null;
+
+    if (resizeObserver && mainRef.current) {
+      resizeObserver.observe(mainRef.current);
+    }
+
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+
+    const timeoutId = window.setTimeout(() => {
+      if (!userInterrupted) {
+        const rect = target.getBoundingClientRect();
+        if (Math.abs(rect.top) > 96) {
+          scrollTargetIntoView('smooth');
+        }
+      }
+      cleanup();
+    }, 1800);
+
+    function cleanup() {
+      window.clearTimeout(timeoutId);
+      resizeObserver?.disconnect();
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchstart', cancel);
+      scrollCleanupRef.current = null;
+    }
+
+    scrollCleanupRef.current = cleanup;
+  };
 
   const theme = resolveThemeSettings(wedding.template_key, wedding.theme_settings);
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
@@ -110,6 +183,7 @@ export function WeddingInvitationView({
       {/* Main Invitation Body */}
       {isOpened && (
         <motion.main
+          ref={mainRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9 }}
@@ -212,6 +286,7 @@ export function WeddingInvitationView({
                 {wedding.rsvp_enabled && (
                   <a
                     href="#rsvp"
+                    onClick={(e) => scrollToSection(e, 'rsvp')}
                     className={`inline-flex items-center gap-2 px-7 py-3 shadow-lg transition-transform hover:scale-105 ${getButtonClasses(
                       theme.buttonStyle
                     )}`}
@@ -226,6 +301,7 @@ export function WeddingInvitationView({
                 )}
                 <a
                   href="#invitation-message"
+                  onClick={(e) => scrollToSection(e, 'invitation-message')}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-5 py-3 text-xs tracking-wider backdrop-blur-xs hover:bg-white/20 transition-colors"
                 >
                   <span>{t.invitation.exploreDetails}</span>
@@ -236,7 +312,7 @@ export function WeddingInvitationView({
           </section>
 
           {/* Section 3: Wedding Message & Couple Story */}
-          <section id="invitation-message" className="px-4 sm:px-6 py-16 sm:py-24">
+          <section id="invitation-message" className="px-4 sm:px-6 py-16 sm:py-24 scroll-mt-16">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
