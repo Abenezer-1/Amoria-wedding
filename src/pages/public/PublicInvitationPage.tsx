@@ -12,10 +12,11 @@ import { SupabaseConfigBanner } from '@/components/common/SupabaseConfigBanner';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { isSupabaseConfigured } from '@/services/supabase/client';
 import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 
 export function PublicInvitationPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [data, setData] = useState<FullWeddingInvitation | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -65,7 +66,7 @@ export function PublicInvitationPage() {
   useDocumentMeta({
     title: data
       ? data.wedding.seo_title ||
-        `${data.wedding.groom_name} & ${data.wedding.bride_name} — ${data.wedding.wedding_title}`
+        `${getLocalizedCoupleNames(data.wedding, locale).pairLabel} — ${data.wedding.wedding_title}`
       : t.invitation.ourInvitation,
     description: data
       ? data.wedding.seo_description || data.wedding.invitation_message

@@ -57,6 +57,8 @@ export interface Wedding {
   slug: string;
   groom_name: string;
   bride_name: string;
+  groom_name_am: string | null;
+  bride_name_am: string | null;
   groom_description: string | null;
   bride_description: string | null;
   wedding_title: string;

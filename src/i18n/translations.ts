@@ -1,6 +1,7 @@
 export type Locale = 'am' | 'en';
 
-export const DEFAULT_LOCALE: Locale = 'am';
+export const DEFAULT_LOCALE: Locale = 'en';
+export const INVITATION_DEFAULT_LOCALE: Locale = 'am';
 
 export interface TranslationDictionary {
   common: {
@@ -214,8 +215,10 @@ export interface TranslationDictionary {
     publishing: string;
     coupleSectionTitle: string;
     coupleSectionDesc: string;
-    groomName: string;
-    brideName: string;
+    groomNameEn: string;
+    groomNameAm: string;
+    brideNameEn: string;
+    brideNameAm: string;
     groomDesc: string;
     brideDesc: string;
     weddingTitle: string;
@@ -593,8 +596,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'በማተም ላይ...',
       coupleSectionTitle: 'የጥንዶች መረጃ',
       coupleSectionDesc: 'የሙሽሮቹን ስም፣ የመግቢያ መልዕክቶች እና ታሪካቸውን ያስገቡ።',
-      groomName: 'የሙሽራው ሙሉ ስም *',
-      brideName: 'የሙሽሪት ሙሉ ስም *',
+      groomNameEn: 'የሙሽራው ሙሉ ስም (እንግሊዝኛ) *',
+      groomNameAm: 'የሙሽራው ሙሉ ስም (አማርኛ) *',
+      brideNameEn: 'የሙሽሪት ሙሉ ስም (እንግሊዝኛ) *',
+      brideNameAm: 'የሙሽሪት ሙሉ ስም (አማርኛ) *',
       groomDesc: 'ስለ ሙሽራው አጭር መግለጫ (አማራጭ)',
       brideDesc: 'ስለ ሙሽሪት አጭር መግለጫ (አማራጭ)',
       weddingTitle: 'የሰርግ ርዕስ *',
@@ -985,8 +990,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'Publishing...',
       coupleSectionTitle: 'Couple Information',
       coupleSectionDesc: "Enter the couple's names, welcome messages, and story.",
-      groomName: "Groom's Full Name *",
-      brideName: "Bride's Full Name *",
+      groomNameEn: "Groom's Full Name (English) *",
+      groomNameAm: "Groom's Full Name (Amharic) *",
+      brideNameEn: "Bride's Full Name (English) *",
+      brideNameAm: "Bride's Full Name (Amharic) *",
       groomDesc: "Groom's Short Description (Optional)",
       brideDesc: "Bride's Short Description (Optional)",
       weddingTitle: 'Wedding Title *',
