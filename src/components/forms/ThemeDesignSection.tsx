@@ -17,7 +17,7 @@ interface Props {
 const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5';
 
 export function ThemeDesignSection({ form }: Props) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const { register, watch, setValue } = form;
   const selectedTemplate = watch('template_key');
   const themeSettings = watch('theme_settings');
@@ -75,10 +75,25 @@ export function ThemeDesignSection({ form }: Props) {
                   } text-xl font-semibold`}
                   style={{ color: preset.defaults.textColor }}
                 >
-                  Abebe &amp; Almaz
+                  {locale === 'am' ? 'አበበ እና አልማዝ' : 'Abebe & Almaz'}
                 </p>
               </div>
-              <p className="mt-3 text-sm font-semibold text-stone-900">{localizedTheme.name}</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-stone-900">{localizedTheme.name}</p>
+                <div className="flex items-center gap-1">
+                  {[
+                    preset.defaults.primaryColor,
+                    preset.defaults.secondaryColor,
+                    preset.defaults.backgroundColor,
+                  ].map((hex) => (
+                    <span
+                      key={hex}
+                      className="h-3 w-3 rounded-full border border-black/15"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+              </div>
               <p className="mt-0.5 text-xs text-stone-500 leading-relaxed">
                 {localizedTheme.description}
               </p>

@@ -9,6 +9,7 @@ import {
   resolveThemeSettings,
 } from '@/utils/themes';
 import { formatTimeDisplay, formatWeddingDate } from '@/utils/date';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 import { useLanguage } from '@/context/LanguageContext';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { CornerFloral, DecorativeDivider } from './DecorativeOrnament';
@@ -32,6 +33,7 @@ export function WeddingInvitationView({
 }: WeddingInvitationViewProps) {
   const { wedding, photos, events, music } = data;
   const { locale, t } = useLanguage();
+  const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const [isOpened, setIsOpened] = useState(startOpened);
   const [musicGestureTriggered, setMusicGestureTriggered] = useState(startOpened);
 
@@ -90,8 +92,8 @@ export function WeddingInvitationView({
       <AnimatePresence>
         {!isOpened && (
           <OpeningEnvelopeScreen
-            groomName={wedding.groom_name}
-            brideName={wedding.bride_name}
+            groomName={groomName}
+            brideName={brideName}
             weddingTitle={wedding.wedding_title}
             weddingDate={wedding.wedding_date}
             timezone={wedding.timezone}
@@ -118,7 +120,7 @@ export function WeddingInvitationView({
               <>
                 <motion.img
                   src={heroImage}
-                  alt={`${wedding.groom_name} & ${wedding.bride_name}`}
+                  alt={pairLabel}
                   initial={{ scale: 1.08 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.8, ease: 'easeOut' }}
@@ -168,14 +170,14 @@ export function WeddingInvitationView({
               <h1
                 className={`${fonts.displayClass} mt-5 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight drop-shadow-sm`}
               >
-                <span className="block sm:inline">{wedding.groom_name}</span>
+                <span className="block sm:inline">{groomName}</span>
                 <span
                   className={`${fonts.scriptClass} mx-3 sm:mx-5 block sm:inline text-4xl sm:text-6xl font-normal`}
                   style={{ color: heroImage ? '#e8c476' : theme.primaryColor }}
                 >
                   &amp;
                 </span>
-                <span className="block sm:inline">{wedding.bride_name}</span>
+                <span className="block sm:inline">{brideName}</span>
               </h1>
 
               <DecorativeDivider
@@ -290,7 +292,7 @@ export function WeddingInvitationView({
                     {groomPhoto && (
                       <img
                         src={groomPhoto}
-                        alt={wedding.groom_name}
+                        alt={groomName}
                         loading="lazy"
                         className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
                         style={{ borderColor: theme.primaryColor }}
@@ -303,7 +305,7 @@ export function WeddingInvitationView({
                       {t.invitation.theGroom}
                     </p>
                     <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
-                      {wedding.groom_name}
+                      {groomName}
                     </h3>
                     {wedding.groom_description && (
                       <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
@@ -319,7 +321,7 @@ export function WeddingInvitationView({
                     {bridePhoto && (
                       <img
                         src={bridePhoto}
-                        alt={wedding.bride_name}
+                        alt={brideName}
                         loading="lazy"
                         className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
                         style={{ borderColor: theme.primaryColor }}
@@ -332,7 +334,7 @@ export function WeddingInvitationView({
                       {t.invitation.theBride}
                     </p>
                     <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
-                      {wedding.bride_name}
+                      {brideName}
                     </h3>
                     {wedding.bride_description && (
                       <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
@@ -396,8 +398,8 @@ export function WeddingInvitationView({
               weddingDate={wedding.wedding_date}
               weddingStartTime={wedding.wedding_start_time}
               timezone={wedding.timezone}
-              groomName={wedding.groom_name}
-              brideName={wedding.bride_name}
+              groomName={groomName}
+              brideName={brideName}
               templateKey={wedding.template_key}
               theme={theme}
             />
@@ -426,8 +428,8 @@ export function WeddingInvitationView({
           {wedding.rsvp_enabled && (
             <RsvpSection
               weddingId={wedding.id}
-              groomName={wedding.groom_name}
-              brideName={wedding.bride_name}
+              groomName={groomName}
+              brideName={brideName}
               isPreview={isPreview}
               templateKey={wedding.template_key}
               theme={theme}
@@ -461,14 +463,14 @@ export function WeddingInvitationView({
               )}
 
               <h2 className={`${fonts.displayClass} text-3xl sm:text-5xl font-semibold pt-2`}>
-                {wedding.groom_name}{' '}
+                {groomName}{' '}
                 <span
                   className={`${fonts.scriptClass} font-normal mx-1`}
                   style={{ color: theme.primaryColor }}
                 >
                   &amp;
                 </span>{' '}
-                {wedding.bride_name}
+                {brideName}
               </h2>
 
               <p className="text-sm uppercase tracking-[0.2em] opacity-75">{formattedDate}</p>

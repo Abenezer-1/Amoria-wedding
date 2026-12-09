@@ -26,7 +26,7 @@ export function CoupleInfoSection({ form }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className={labelCls}>{t.wizard.groomName}</label>
+          <label className={labelCls}>{t.wizard.groomNameEn}</label>
           <input
             type="text"
             placeholder="Abebe Kebede"
@@ -39,7 +39,22 @@ export function CoupleInfoSection({ form }: Props) {
         </div>
 
         <div>
-          <label className={labelCls}>{t.wizard.brideName}</label>
+          <label className={labelCls}>{t.wizard.groomNameAm}</label>
+          <input
+            type="text"
+            placeholder="አበበ ከበደ"
+            {...register('groom_name_am')}
+            className={inputCls}
+          />
+          {errors.groom_name_am && (
+            <p className="mt-1 text-xs text-rose-600">{errors.groom_name_am.message}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className={labelCls}>{t.wizard.brideNameEn}</label>
           <input
             type="text"
             placeholder="Almaz Tadesse"
@@ -48,6 +63,19 @@ export function CoupleInfoSection({ form }: Props) {
           />
           {errors.bride_name && (
             <p className="mt-1 text-xs text-rose-600">{errors.bride_name.message}</p>
+          )}
+        </div>
+
+        <div>
+          <label className={labelCls}>{t.wizard.brideNameAm}</label>
+          <input
+            type="text"
+            placeholder="አልማዝ ታደሰ"
+            {...register('bride_name_am')}
+            className={inputCls}
+          />
+          {errors.bride_name_am && (
+            <p className="mt-1 text-xs text-rose-600">{errors.bride_name_am.message}</p>
           )}
         </div>
       </div>

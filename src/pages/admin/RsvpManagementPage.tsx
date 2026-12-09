@@ -23,6 +23,7 @@ import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { exportRsvpsToCsv } from '@/utils/csv';
 import { formatShortDate } from '@/utils/date';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 import { isSupabaseConfigured } from '@/services/supabase/client';
 
 export function RsvpManagementPage() {
@@ -158,7 +159,7 @@ export function RsvpManagementPage() {
             ) : (
               weddings.map((w) => (
                 <option key={w.id} value={w.id}>
-                  {w.groom_name} &amp; {w.bride_name} (/w/{w.slug})
+                  {getLocalizedCoupleNames(w, locale).pairLabel} (/w/{w.slug})
                 </option>
               ))
             )}

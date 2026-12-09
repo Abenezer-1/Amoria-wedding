@@ -41,10 +41,10 @@ function RouteFallback() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <AuthProvider>
-        <ToastProvider>
-          <BrowserRouter>
+    <AuthProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <LanguageProvider>
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 {/* Public Routes */}
@@ -85,10 +85,10 @@ export function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
-          </BrowserRouter>
-        </ToastProvider>
-      </AuthProvider>
-    </LanguageProvider>
+          </LanguageProvider>
+        </BrowserRouter>
+      </ToastProvider>
+    </AuthProvider>
   );
 }
 

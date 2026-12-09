@@ -32,6 +32,7 @@ import { SupabaseConfigBanner } from '@/components/common/SupabaseConfigBanner';
 import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { formatShortDate, formatWeddingDate } from '@/utils/date';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 import { isSupabaseConfigured } from '@/services/supabase/client';
 
 const PAGE_SIZE = 8;
@@ -92,6 +93,8 @@ export function AdminDashboardPage() {
       return (
         w.groom_name.toLowerCase().includes(q) ||
         w.bride_name.toLowerCase().includes(q) ||
+        (w.groom_name_am ?? '').toLowerCase().includes(q) ||
+        (w.bride_name_am ?? '').toLowerCase().includes(q) ||
         w.slug.toLowerCase().includes(q) ||
         w.wedding_title.toLowerCase().includes(q)
       );
@@ -100,8 +103,10 @@ export function AdminDashboardPage() {
     list.sort((a, b) => {
       let cmp = 0;
       if (sortField === 'couple') {
-        cmp = `${a.groom_name} ${a.bride_name}`.localeCompare(
-          `${b.groom_name} ${b.bride_name}`
+        const coupleA = getLocalizedCoupleNames(a, locale);
+        const coupleB = getLocalizedCoupleNames(b, locale);
+        cmp = `${coupleA.groomName} ${coupleA.brideName}`.localeCompare(
+          `${coupleB.groomName} ${coupleB.brideName}`
         );
       } else if (sortField === 'wedding_date') {
         cmp = a.wedding_date.localeCompare(b.wedding_date);
@@ -112,7 +117,7 @@ export function AdminDashboardPage() {
     });
 
     return list;
-  }, [weddings, searchQuery, statusFilter, sortField, sortAsc]);
+  }, [weddings, searchQuery, statusFilter, sortField, sortAsc, locale]);
 
   const totalPages = Math.max(1, Math.ceil(filteredAndSorted.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -126,10 +131,8 @@ export function AdminDashboardPage() {
       item.status === 'published' ? 'draft' : 'published';
     try {
       await updateWeddingStatus(item.id, nextStatus);
-      showToast(
-        `${item.groom_name} & ${item.bride_name} (${nextStatus})`,
-        'success'
-      );
+      const { pairLabel } = getLocalizedCoupleNames(item, locale);
+      showToast(`${pairLabel} (${nextStatus})`, 'success');
       await loadDashboard();
     } catch (err) {
       showToast(
@@ -157,10 +160,8 @@ export function AdminDashboardPage() {
     setDeleting(true);
     try {
       await deleteWedding(deleteTarget.id);
-      showToast(
-        `${deleteTarget.groom_name} & ${deleteTarget.bride_name}`,
-        'success'
-      );
+      const { pairLabel } = getLocalizedCoupleNames(deleteTarget, locale);
+      showToast(pairLabel, 'success');
       setDeleteTarget(null);
       await loadDashboard();
     } catch (err) {
@@ -324,7 +325,7 @@ export function AdminDashboardPage() {
                   <tr key={w.id} className="hover:bg-stone-50/70 transition-colors">
                     <td className="px-5 py-4">
                       <p className="font-semibold text-stone-900">
-                        {w.groom_name} &amp; {w.bride_name}
+                        {getLocalizedCoupleNames(w, locale).pairLabel}
                       </p>
                       <p className="text-xs text-stone-500 truncate max-w-[220px]">
                         {w.wedding_title}
@@ -459,11 +460,17 @@ export function AdminDashboardPage() {
         title={t.admin.deleteWeddingTitle}
         description={
           deleteTarget
-            ? t.admin.deleteWeddingDesc(
-                deleteTarget.groom_name,
-                deleteTarget.bride_name,
-                deleteTarget.slug
-              )
+            ? (() => {
+                const { groomName, brideName } = getLocalizedCoupleNames(
+                  deleteTarget,
+                  locale
+                );
+                return t.admin.deleteWeddingDesc(
+                  groomName,
+                  brideName,
+                  deleteTarget.slug
+                );
+              })()
             : ''
         }
         confirmLabel={t.admin.deleteWeddingConfirm}

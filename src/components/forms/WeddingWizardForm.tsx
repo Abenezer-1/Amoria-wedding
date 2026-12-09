@@ -82,6 +82,8 @@ export function WeddingWizardForm({
       return {
         groom_name: w.groom_name,
         bride_name: w.bride_name,
+        groom_name_am: w.groom_name_am ?? '',
+        bride_name_am: w.bride_name_am ?? '',
         groom_description: w.groom_description ?? '',
         bride_description: w.bride_description ?? '',
         wedding_title: w.wedding_title,
@@ -147,6 +149,8 @@ export function WeddingWizardForm({
     return {
       groom_name: '',
       bride_name: '',
+      groom_name_am: '',
+      bride_name_am: '',
       groom_description: '',
       bride_description: '',
       wedding_title: 'የሰርግ ጥሪ',
@@ -206,6 +210,8 @@ export function WeddingWizardForm({
         slug: v.slug || generateWeddingSlug(v.groom_name || 'groom', v.bride_name || 'bride'),
         groom_name: v.groom_name || 'Groom Name',
         bride_name: v.bride_name || 'Bride Name',
+        groom_name_am: v.groom_name_am || 'የሙሽራው ስም',
+        bride_name_am: v.bride_name_am || 'የሙሽሪት ስም',
         groom_description: v.groom_description || null,
         bride_description: v.bride_description || null,
         wedding_title: v.wedding_title || t.invitation.ourInvitation,
@@ -302,7 +308,14 @@ export function WeddingWizardForm({
     const valid = await form.trigger();
     if (!valid) {
       const errs = form.formState.errors;
-      if (errs.groom_name || errs.bride_name || errs.wedding_title || errs.invitation_message) {
+      if (
+        errs.groom_name ||
+        errs.bride_name ||
+        errs.groom_name_am ||
+        errs.bride_name_am ||
+        errs.wedding_title ||
+        errs.invitation_message
+      ) {
         setActiveStep(0);
       } else if (errs.wedding_date || errs.wedding_start_time) {
         setActiveStep(1);

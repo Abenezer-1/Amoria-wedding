@@ -19,7 +19,7 @@ BEGIN
   END IF;
 
   INSERT INTO public.weddings (
-    id, admin_id, slug, groom_name, bride_name, groom_description, bride_description,
+    id, admin_id, slug, groom_name, bride_name, groom_name_am, bride_name_am, groom_description, bride_description,
     wedding_title, intro_message, family_names, love_story, invitation_message,
     quote_text, quote_author, closing_message, thank_you_message,
     wedding_date, wedding_start_time, reception_time, timezone, date_format,
@@ -32,6 +32,8 @@ BEGIN
     'abebe-and-almaz',
     'Abebe Kebede',
     'Almaz Tadesse',
+    'አበበ ከበደ',
+    'አልማዝ ታደሰ',
     'Architect and coffee enthusiast from Addis Ababa.',
     'Pediatric physician with a love for botanical gardens and music.',
     'The Wedding of Abebe & Almaz',
@@ -60,6 +62,8 @@ BEGIN
     'dawit-and-hana',
     'Dawit Bekele',
     'Hana Girma',
+    'ዳዊት በቀለ',
+    'ሃና ግርማ',
     'Software engineer & jazz pianist.',
     'Interior designer & art curator.',
     'Dawit & Hana — Forever Begins',

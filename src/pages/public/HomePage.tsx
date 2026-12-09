@@ -11,7 +11,7 @@ import {
   Palette,
   Sparkles,
 } from 'lucide-react';
-import { THEME_PRESETS } from '@/utils/themes';
+import { FONT_COMBINATIONS, THEME_PRESETS } from '@/utils/themes';
 import { useLanguage } from '@/context/LanguageContext';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 
@@ -108,11 +108,26 @@ export function HomePage() {
                   className="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs"
                 >
                   <div
-                    className="h-28 rounded-xl border border-black/10 p-4 flex flex-col justify-end"
+                    className="h-28 rounded-xl border border-black/10 p-4 flex flex-col justify-between"
                     style={{ background: preset.previewGradient }}
                   >
+                    <div className="flex items-center gap-1.5">
+                      {[
+                        preset.defaults.primaryColor,
+                        preset.defaults.secondaryColor,
+                        preset.defaults.backgroundColor,
+                      ].map((hex) => (
+                        <span
+                          key={hex}
+                          className="h-2.5 w-2.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </div>
                     <p
-                      className="font-royal-display text-xl font-semibold"
+                      className={`${
+                        FONT_COMBINATIONS[preset.defaults.fontCombination].displayClass
+                      } text-xl font-semibold`}
                       style={{ color: preset.defaults.textColor }}
                     >
                       {themeText.name}

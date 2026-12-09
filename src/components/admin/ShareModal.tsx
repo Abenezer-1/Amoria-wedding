@@ -11,6 +11,7 @@ import {
 } from '@/utils/share';
 import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 
 interface ShareModalProps {
   wedding: Wedding | null;
@@ -25,15 +26,16 @@ export function ShareModal({ wedding, onClose }: ShareModalProps) {
   if (!wedding) return null;
 
   const publicUrl = getPublicInvitationUrl(wedding.slug);
+  const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const whatsappUrl = getWhatsAppShareUrl(
-    wedding.groom_name,
-    wedding.bride_name,
+    groomName,
+    brideName,
     publicUrl,
     locale
   );
   const messagePreview = buildWhatsAppShareMessage(
-    wedding.groom_name,
-    wedding.bride_name,
+    groomName,
+    brideName,
     publicUrl,
     locale
   );
@@ -50,8 +52,8 @@ export function ShareModal({ wedding, onClose }: ShareModalProps) {
   const handleNativeShare = async () => {
     const result = await shareInvitationNativeOrCopy({
       title: wedding.wedding_title,
-      groomName: wedding.groom_name,
-      brideName: wedding.bride_name,
+      groomName,
+      brideName,
       url: publicUrl,
       locale,
     });
@@ -82,7 +84,7 @@ export function ShareModal({ wedding, onClose }: ShareModalProps) {
                 {t.admin.shareTitle}
               </h3>
               <p className="text-sm text-stone-500 mt-0.5">
-                {wedding.groom_name} &amp; {wedding.bride_name}
+                {pairLabel}
               </p>
             </div>
             <button

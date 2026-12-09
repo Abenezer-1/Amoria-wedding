@@ -62,14 +62,18 @@ export const themeSettingsSchema = z.object({
     'minimal-lines',
     'rose-botanical',
     'celestial-gold',
+    'habesha-tilet',
+    'olive-wreath',
     'none',
   ]),
 });
 
 export const weddingFormSchema = z.object({
   // Section 1: Couple Information
-  groom_name: z.string().trim().min(1, "Groom's full name is required").max(120),
-  bride_name: z.string().trim().min(1, "Bride's full name is required").max(120),
+  groom_name: z.string().trim().min(1, "Groom's English name is required").max(120),
+  bride_name: z.string().trim().min(1, "Bride's English name is required").max(120),
+  groom_name_am: z.string().trim().min(1, "Groom's Amharic name is required").max(120),
+  bride_name_am: z.string().trim().min(1, "Bride's Amharic name is required").max(120),
   groom_description: z.string().max(400).optional().or(z.literal('')),
   bride_description: z.string().max(400).optional().or(z.literal('')),
   wedding_title: z.string().trim().min(1, 'Wedding title is required').max(160),
@@ -118,7 +122,16 @@ export const weddingFormSchema = z.object({
 
   // Section 6: Design & Theme
   template_key: z
-    .enum(['classic-royal', 'modern-minimalist', 'romantic-floral', 'luxury-dark'])
+    .enum([
+      'classic-royal',
+      'modern-minimalist',
+      'romantic-floral',
+      'luxury-dark',
+      'habesha-gold',
+      'emerald-garden',
+      'midnight-sapphire',
+      'terracotta-sunset',
+    ])
     .default('classic-royal'),
   theme_settings: themeSettingsSchema,
 

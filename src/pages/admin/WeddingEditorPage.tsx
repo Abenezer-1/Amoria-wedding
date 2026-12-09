@@ -13,13 +13,14 @@ import { ShareModal } from '@/components/admin/ShareModal';
 import { AdminTableSkeleton } from '@/components/common/LoadingSkeleton';
 import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 
 export function WeddingEditorPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   const draftWeddingId = useMemo(() => id || crypto.randomUUID(), [id]);
 
@@ -106,7 +107,7 @@ export function WeddingEditorPage() {
             </h1>
             <p className="text-xs sm:text-sm text-stone-500">
               {isEdit && initialData
-                ? `${initialData.wedding.groom_name} & ${initialData.wedding.bride_name} (/w/${initialData.wedding.slug})`
+                ? `${getLocalizedCoupleNames(initialData.wedding, locale).pairLabel} (/w/${initialData.wedding.slug})`
                 : t.wizard.createSubtitle}
             </p>
           </div>

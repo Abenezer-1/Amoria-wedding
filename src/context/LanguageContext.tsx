@@ -1,6 +1,8 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   DEFAULT_LOCALE,
+  INVITATION_DEFAULT_LOCALE,
   TRANSLATIONS,
   type Locale,
   type TranslationDictionary,
@@ -17,37 +19,55 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function detectInitialLocale(): Locale {
-  if (typeof window === 'undefined') return DEFAULT_LOCALE;
+function isInvitationRoute(pathname: string): boolean {
+  return pathname.startsWith('/w/');
+}
 
-  const params = new URLSearchParams(window.location.search);
+function getRouteDefaultLocale(pathname: string): Locale {
+  return isInvitationRoute(pathname) ? INVITATION_DEFAULT_LOCALE : DEFAULT_LOCALE;
+}
+
+function detectInitialLocale(pathname: string, search: string): Locale {
+  if (typeof window === 'undefined') return getRouteDefaultLocale(pathname);
+
+  const params = new URLSearchParams(search);
   const urlLang = params.get('lang');
   if (urlLang === 'am' || urlLang === 'en') {
     return urlLang;
   }
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'am' || saved === 'en') {
-      return saved;
-    }
+    localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Ignore storage errors
   }
 
-  return DEFAULT_LOCALE;
+  return getRouteDefaultLocale(pathname);
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(detectInitialLocale);
+  const location = useLocation();
+  const [locale, setLocaleState] = useState<Locale>(() =>
+    detectInitialLocale(location.pathname, location.search)
+  );
+  const prevIsInvitationRef = useRef<boolean>(isInvitationRoute(location.pathname));
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const urlLang = params.get('lang');
+    const nextIsInvitation = isInvitationRoute(location.pathname);
+
+    if (urlLang === 'am' || urlLang === 'en') {
+      setLocaleState(urlLang);
+    } else if (nextIsInvitation !== prevIsInvitationRef.current) {
+      setLocaleState(getRouteDefaultLocale(location.pathname));
+    }
+
+    prevIsInvitationRef.current = nextIsInvitation;
+  }, [location.pathname, location.search]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage errors
-    }
   }, []);
 
   const toggleLocale = useCallback(() => {

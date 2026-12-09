@@ -88,6 +88,78 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       decorativeElements: 'celestial-gold',
     },
   },
+  'habesha-gold': {
+    key: 'habesha-gold',
+    name: 'Habesha Heritage',
+    tagline: 'Woven ivory, ceremonial crimson & burnished gold',
+    description:
+      'Inspired by traditional Ethiopian Shemma weave and geometric Tilet motifs with warm gold and crimson accents.',
+    previewGradient: 'linear-gradient(135deg, #fcf8ef 0%, #f1dfb8 65%, #e7c998 100%)',
+    defaults: {
+      primaryColor: '#a67c2e',
+      secondaryColor: '#8c2d2d',
+      backgroundColor: '#fcf8ef',
+      surfaceColor: '#ffffff',
+      textColor: '#261b12',
+      fontCombination: 'royal-serif',
+      buttonStyle: 'pill-gold',
+      decorativeElements: 'habesha-tilet',
+    },
+  },
+  'emerald-garden': {
+    key: 'emerald-garden',
+    name: 'Emerald Botanical',
+    tagline: 'Forest emerald, misty sage & antique brass',
+    description:
+      'Lush garden-estate palette pairing deep emerald and soft sage ivory with delicate olive-branch flourishes.',
+    previewGradient: 'linear-gradient(135deg, #f4f8f5 0%, #d5e8dc 100%)',
+    defaults: {
+      primaryColor: '#1f5c48',
+      secondaryColor: '#b08a49',
+      backgroundColor: '#f4f8f5',
+      surfaceColor: '#ffffff',
+      textColor: '#14261f',
+      fontCombination: 'romantic-script',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'olive-wreath',
+    },
+  },
+  'midnight-sapphire': {
+    key: 'midnight-sapphire',
+    name: 'Midnight Sapphire',
+    tagline: 'Royal navy, sapphire mist & moonlight gold',
+    description:
+      'Dramatic evening gala aesthetic featuring deep midnight navy velvet, celestial crests, and luminous gold.',
+    previewGradient: 'linear-gradient(135deg, #0c1322 0%, #1c2e4f 100%)',
+    defaults: {
+      primaryColor: '#d6b66b',
+      secondaryColor: '#5b7fa6',
+      backgroundColor: '#0c1322',
+      surfaceColor: '#131d33',
+      textColor: '#f3f6fc',
+      fontCombination: 'cinematic-serif',
+      buttonStyle: 'outlined-gold',
+      decorativeElements: 'celestial-gold',
+    },
+  },
+  'terracotta-sunset': {
+    key: 'terracotta-sunset',
+    name: 'Terracotta & Champagne',
+    tagline: 'Sunlit clay, warm linen & amber sand',
+    description:
+      'Earthy terracotta and warm apricot-linen tones crafted for outdoor ceremonies and golden-hour celebrations.',
+    previewGradient: 'linear-gradient(135deg, #fdf6f0 0%, #f5dcd0 100%)',
+    defaults: {
+      primaryColor: '#b8563c',
+      secondaryColor: '#c9945b',
+      backgroundColor: '#fdf6f0',
+      surfaceColor: '#ffffff',
+      textColor: '#331f18',
+      fontCombination: 'editorial-sans',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'floral-gold',
+    },
+  },
 };
 
 export const FONT_COMBINATIONS: Record<
@@ -145,6 +217,8 @@ export const DECORATIVE_ELEMENT_OPTIONS: {
   { value: 'minimal-lines', label: 'Minimal Hairlines' },
   { value: 'rose-botanical', label: 'Romantic Rose' },
   { value: 'celestial-gold', label: 'Celestial Crest' },
+  { value: 'habesha-tilet', label: 'Habesha Tilet Geometric' },
+  { value: 'olive-wreath', label: 'Olive & Botanical Wreath' },
   { value: 'none', label: 'None (Clean)' },
 ];
 
@@ -160,7 +234,7 @@ export function resolveThemeSettings(
 }
 
 export function isDarkTheme(theme: ThemeSettings, templateKey: TemplateKey): boolean {
-  if (templateKey === 'luxury-dark') return true;
+  if (templateKey === 'luxury-dark' || templateKey === 'midnight-sapphire') return true;
   const hex = theme.backgroundColor.replace('#', '');
   if (hex.length !== 6) return false;
   const r = parseInt(hex.slice(0, 2), 16);

@@ -1,6 +1,9 @@
+import type { TemplateKey } from '@/types/wedding';
+
 export type Locale = 'am' | 'en';
 
-export const DEFAULT_LOCALE: Locale = 'am';
+export const DEFAULT_LOCALE: Locale = 'en';
+export const INVITATION_DEFAULT_LOCALE: Locale = 'am';
 
 export interface TranslationDictionary {
   common: {
@@ -36,7 +39,7 @@ export interface TranslationDictionary {
     themesTitle: string;
     footerText: string;
     themes: Record<
-      'classic-royal' | 'modern-minimalist' | 'romantic-floral' | 'luxury-dark',
+      TemplateKey,
       { name: string; tagline: string; description: string }
     >;
     features: {
@@ -214,8 +217,10 @@ export interface TranslationDictionary {
     publishing: string;
     coupleSectionTitle: string;
     coupleSectionDesc: string;
-    groomName: string;
-    brideName: string;
+    groomNameEn: string;
+    groomNameAm: string;
+    brideNameEn: string;
+    brideNameAm: string;
     groomDesc: string;
     brideDesc: string;
     weddingTitle: string;
@@ -363,7 +368,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'ያልተገደቡ የጥንዶች ሰርጎችን ከአንድ ማዕከላዊ ስቱዲዮ ያስተዳድሩ። እያንዳንዱ የታተመ ሰርግ የራሱ ልዩ ንድፍ፣ የፖስታ መክፈቻ፣ የቀን መቁጠሪያ፣ የፎቶ ማዕከል፣ ካርታ፣ ሙዚቃ እና የእንግዶች መልስ (RSVP) ይኖረዋል።',
       openAdminDashboard: 'የአስተዳዳሪ ዳሽቦርድ ክፈት',
       themesEyebrow: 'የተመረጡ ንድፎች',
-      themesTitle: 'አራት ልዩ የጥሪ ገጽታዎች',
+      themesTitle: 'ስምንት ልዩ የጥሪ ገጽታዎች',
       footerText: 'AMORIA የብዙ ሰርጎች ዲጂታል ጥሪ መድረክ',
       themes: {
         'classic-royal': {
@@ -386,11 +391,31 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           tagline: 'ጥቁር፣ በርገንዲ እና የሚያብረቀርቅ ወርቅ',
           description: 'ጥቁርና ደማቅ በርገንዲ መደብ ከወርቃማ ጽሑፎችና ሲኒማቲክ ውበት ጋር።',
         },
+        'habesha-gold': {
+          name: 'የሀበሻ ባህላዊ ወርቅ',
+          tagline: 'የሸማ አይቮሪ፣ ቀይ ጥለት እና ደማቅ ወርቅ',
+          description: 'በኢትዮጵያዊ የሸማ ጥለት፣ በወርቃማና በባህላዊ ቀይ ቀለሞች የተዋበ ክቡር ንድፍ።',
+        },
+        'emerald-garden': {
+          name: 'የኤመራልድ ገነት',
+          tagline: 'ጥልቅ አረንጓዴ፣ ሳጅ አይቮሪ እና ነሐስ',
+          description: 'ለአትክልት ስፍራ እና ለተፈጥሮ ውበት ሰርጎች በሚያምሩ የቅጠል ቅርጾች የተዘጋጀ።',
+        },
+        'midnight-sapphire': {
+          name: 'የሌሊት ሰንፔር',
+          tagline: 'ጥልቅ ሰማያዊ፣ የጨረቃ ወርቅ እና የምሽት ግርማ',
+          description: 'ለምሽት የሰርግ ግብዣዎች በሚያብረቀርቅ ወርቅና ጥቁር-ሰማያዊ መደብ የተሰራ።',
+        },
+        'terracotta-sunset': {
+          name: 'ቴራኮታ እና ሻምፓኝ',
+          tagline: 'ሞቅ ያለ የሸክላ ቀለም፣ ክሬም እና የፀሐይ ግብአት',
+          description: 'ሞቅ ያለ የሸክላ እና የአሸዋ ቀለሞች ለቤት ውጭ እና የጸሐይ መውጫ/መግቢያ ሰርጎች።',
+        },
       },
       features: [
         {
-          title: 'አራት ልዩ የጥሪ ገጽታዎች',
-          desc: 'ክላሲክ ሮያል፣ ዘመናዊ ሚኒማሊስት፣ ሮማንቲክ ፍሎራል እና ሉክሰሪ ዳርክ — እንደ ፍላጎትዎ የሚስተካከሉ።',
+          title: 'ስምንት ልዩ የጥሪ ገጽታዎች',
+          desc: 'ክላሲክ ሮያል፣ የሀበሻ ባህላዊ ወርቅ፣ የኤመራልድ ገነት፣ የሌሊት ሰንፔር እና ሌሎችም — ለእያንዳንዱ ጥንድ የሚስተካከሉ።',
         },
         {
           title: 'ትክክለኛ የሰዓት መቁጠሪያ',
@@ -593,8 +618,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'በማተም ላይ...',
       coupleSectionTitle: 'የጥንዶች መረጃ',
       coupleSectionDesc: 'የሙሽሮቹን ስም፣ የመግቢያ መልዕክቶች እና ታሪካቸውን ያስገቡ።',
-      groomName: 'የሙሽራው ሙሉ ስም *',
-      brideName: 'የሙሽሪት ሙሉ ስም *',
+      groomNameEn: 'የሙሽራው ሙሉ ስም (እንግሊዝኛ) *',
+      groomNameAm: 'የሙሽራው ሙሉ ስም (አማርኛ) *',
+      brideNameEn: 'የሙሽሪት ሙሉ ስም (እንግሊዝኛ) *',
+      brideNameAm: 'የሙሽሪት ሙሉ ስም (አማርኛ) *',
       groomDesc: 'ስለ ሙሽራው አጭር መግለጫ (አማራጭ)',
       brideDesc: 'ስለ ሙሽሪት አጭር መግለጫ (አማራጭ)',
       weddingTitle: 'የሰርግ ርዕስ *',
@@ -747,7 +774,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Manage unlimited couples from one secure studio. Every published wedding receives its own bespoke design, interactive envelope opening, live countdown, photo gallery, maps, music, and private RSVP tracking.',
       openAdminDashboard: 'Open Admin Dashboard',
       themesEyebrow: 'Curated Aesthetics',
-      themesTitle: 'Four Signature Invitation Themes',
+      themesTitle: 'Eight Signature Invitation Themes',
       footerText: 'AMORIA Multi-Wedding Digital Invitation Platform',
       themes: {
         'classic-royal': {
@@ -774,11 +801,35 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'Velvety burgundy and obsidian dark backdrop illuminated by luminous gold typography and cinematic contrast.',
         },
+        'habesha-gold': {
+          name: 'Habesha Heritage',
+          tagline: 'Woven ivory, ceremonial crimson & burnished gold',
+          description:
+            'Inspired by traditional Ethiopian Shemma weave and geometric Tilet motifs with warm gold and crimson accents.',
+        },
+        'emerald-garden': {
+          name: 'Emerald Botanical',
+          tagline: 'Forest emerald, misty sage & antique brass',
+          description:
+            'Lush garden-estate palette pairing deep emerald and soft sage ivory with delicate olive-branch flourishes.',
+        },
+        'midnight-sapphire': {
+          name: 'Midnight Sapphire',
+          tagline: 'Royal navy, sapphire mist & moonlight gold',
+          description:
+            'Dramatic evening gala aesthetic featuring deep midnight navy velvet, celestial crests, and luminous gold.',
+        },
+        'terracotta-sunset': {
+          name: 'Terracotta & Champagne',
+          tagline: 'Sunlit clay, warm linen & amber sand',
+          description:
+            'Earthy terracotta and warm apricot-linen tones crafted for outdoor ceremonies and golden-hour celebrations.',
+        },
       },
       features: [
         {
-          title: 'Four Signature Themes',
-          desc: 'Classic Royal, Modern Minimalist, Romantic Floral, and Luxury Dark — customizable per couple.',
+          title: 'Eight Signature Themes',
+          desc: 'Classic Royal, Habesha Heritage, Emerald Botanical, Midnight Sapphire, Terracotta, and more — customizable per couple.',
         },
         {
           title: 'Timezone-Exact Countdown',
@@ -985,8 +1036,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'Publishing...',
       coupleSectionTitle: 'Couple Information',
       coupleSectionDesc: "Enter the couple's names, welcome messages, and story.",
-      groomName: "Groom's Full Name *",
-      brideName: "Bride's Full Name *",
+      groomNameEn: "Groom's Full Name (English) *",
+      groomNameAm: "Groom's Full Name (Amharic) *",
+      brideNameEn: "Bride's Full Name (English) *",
+      brideNameAm: "Bride's Full Name (Amharic) *",
       groomDesc: "Groom's Short Description (Optional)",
       brideDesc: "Bride's Short Description (Optional)",
       weddingTitle: 'Wedding Title *',

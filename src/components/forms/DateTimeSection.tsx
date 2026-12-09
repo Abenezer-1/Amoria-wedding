@@ -1,6 +1,6 @@
 import type { UseFormReturn } from 'react-hook-form';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
-import { COMMON_TIMEZONES, DATE_FORMAT_OPTIONS, formatWeddingDate } from '@/utils/date';
+import { COMMON_TIMEZONES, formatWeddingDate, getDateFormatOptions } from '@/utils/date';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface Props {
@@ -72,7 +72,7 @@ export function DateTimeSection({ form }: Props) {
         <div>
           <label className={labelCls}>{t.wizard.dateDisplayFormat}</label>
           <select {...register('date_format')} className={inputCls}>
-            {DATE_FORMAT_OPTIONS.map((fmt) => (
+            {getDateFormatOptions(locale).map((fmt) => (
               <option key={fmt.value} value={fmt.value}>
                 {fmt.label}
               </option>
