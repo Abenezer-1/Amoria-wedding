@@ -443,7 +443,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       youAreInvited: 'ተጋብዘዋል',
       openInvitation: 'ጥሪውን ይክፈቱ',
       includesMusic: 'የጀርባ ሙዚቃን ያካትታል',
-      rsvpNow: 'መልስ ይስጡ (RSVP)',
+      rsvpNow: 'መልስ ይስጡ',
       exploreDetails: 'ዝርዝሩን ይመልከቱ',
       withJoyBlessings: 'በደስታና በበረከት',
       ourInvitation: 'የሰርግ ጥሪያችን',

@@ -155,11 +155,11 @@ export function WeddingWizardForm({
       bride_description: '',
       wedding_title: 'የሰርግ ጥሪ',
       intro_message:
-        'ከቤተሰቦቻችን ጋር በመሆን የአዲስ ሕይወታችንን ጅማሬ አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።',
+        'የአዲስ ሕይወታችንን ጅማሬ ከቤተሰቦቻችን ጋር በመሆን አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።',
       family_names: '',
       love_story: '',
       invitation_message:
-        'በዚህ የተቀደሰ የሰርጋችን ቀን መገኘትዎና በረከትዎ ለእኛ ታላቅ ክብር እና ደስታ ነው።',
+        'በዚህ የተቀደሰ የሰርጋችን ቀን መገኘትዎ ለእኛ ታላቅ ክብር እና ደስታ ነው።',
       quote_text: '',
       quote_author: '',
       closing_message: 'በዚህ ታላቅ ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።',
