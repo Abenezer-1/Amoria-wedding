@@ -1,14 +1,17 @@
 import type { UseFormReturn } from 'react-hook-form';
-import { Check, Palette } from 'lucide-react';
+import { Check, Palette, Sparkles } from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
-import type { TemplateKey } from '@/types/wedding';
+import type { BackgroundEffect, TemplateKey } from '@/types/wedding';
 import {
+  BACKGROUND_EFFECT_OPTIONS,
   BUTTON_STYLE_OPTIONS,
   DECORATIVE_ELEMENT_OPTIONS,
   FONT_COMBINATIONS,
+  isDarkTheme,
   THEME_PRESETS,
 } from '@/utils/themes';
 import { useLanguage } from '@/context/LanguageContext';
+import { InvitationBackgroundEffect } from '@/components/invitation/InvitationBackgroundEffect';
 
 interface Props {
   form: UseFormReturn<WeddingFormValues>;
@@ -21,6 +24,24 @@ export function ThemeDesignSection({ form }: Props) {
   const { register, watch, setValue } = form;
   const selectedTemplate = watch('template_key');
   const themeSettings = watch('theme_settings');
+  const selectedEffect: BackgroundEffect =
+    themeSettings?.backgroundEffect ??
+    THEME_PRESETS[selectedTemplate]?.defaults.backgroundEffect ??
+    'champagne-shimmer';
+  const activeColors = {
+    primaryColor: themeSettings?.primaryColor ?? '#b8893a',
+    secondaryColor: themeSettings?.secondaryColor ?? '#7c5a27',
+    backgroundColor: themeSettings?.backgroundColor ?? '#fdf9f1',
+    textColor: themeSettings?.textColor ?? '#2c2218',
+  };
+  const previewDark = isDarkTheme(
+    {
+      ...(THEME_PRESETS[selectedTemplate]?.defaults ??
+        THEME_PRESETS['classic-royal'].defaults),
+      ...themeSettings,
+    },
+    selectedTemplate
+  );
 
   const handleSelectTemplate = (key: TemplateKey) => {
     const preset = THEME_PRESETS[key];
@@ -188,6 +209,76 @@ export function ThemeDesignSection({ form }: Props) {
               </option>
             ))}
           </select>
+        </div>
+      </div>
+
+      {/* Animated Background Effect Selector */}
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
+        <div>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-stone-900">
+            <Sparkles className="h-4 w-4 text-amber-700" />
+            {t.wizard.backgroundEffectTitle}
+          </span>
+          <p className="mt-1 text-xs text-stone-500">{t.wizard.backgroundEffectDesc}</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {BACKGROUND_EFFECT_OPTIONS.map((opt) => {
+            const active = selectedEffect === opt.value;
+            const localizedEffect = t.wizard.backgroundEffects[opt.value];
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() =>
+                  setValue('theme_settings.backgroundEffect', opt.value, {
+                    shouldDirty: true,
+                  })
+                }
+                className={`group rounded-xl border p-3 text-left transition-all cursor-pointer ${
+                  active
+                    ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/40'
+                    : 'border-stone-200 bg-white hover:border-stone-300'
+                }`}
+              >
+                <div
+                  className="relative h-20 w-full rounded-lg border border-black/10 overflow-hidden flex items-center justify-center"
+                  style={{ backgroundColor: activeColors.backgroundColor }}
+                >
+                  <InvitationBackgroundEffect
+                    effect={opt.value}
+                    primaryColor={activeColors.primaryColor}
+                    secondaryColor={activeColors.secondaryColor}
+                    isDark={previewDark}
+                    contained
+                  />
+                  <span
+                    className="relative z-10 text-xs font-semibold px-2.5 py-1 rounded-full border backdrop-blur-xs"
+                    style={{
+                      color: activeColors.textColor,
+                      borderColor: `${activeColors.primaryColor}45`,
+                      backgroundColor: previewDark
+                        ? 'rgba(0,0,0,0.35)'
+                        : 'rgba(255,255,255,0.65)',
+                    }}
+                  >
+                    {localizedEffect.name}
+                  </span>
+                  {active && (
+                    <span className="absolute top-2 right-2 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-amber-700 text-white shadow-xs">
+                      <Check className="h-3 w-3" />
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2.5 text-xs font-semibold text-stone-900">
+                  {localizedEffect.name}
+                </p>
+                <p className="mt-0.5 text-[11px] text-stone-500 leading-snug">
+                  {localizedEffect.desc}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

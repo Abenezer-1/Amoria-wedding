@@ -1,4 +1,5 @@
 import type {
+  BackgroundEffect,
   ButtonStyle,
   DecorativeElement,
   FontCombination,
@@ -32,6 +33,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'royal-serif',
       buttonStyle: 'pill-gold',
       decorativeElements: 'floral-gold',
+      backgroundEffect: 'champagne-shimmer',
     },
   },
   'modern-minimalist': {
@@ -50,6 +52,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'editorial-sans',
       buttonStyle: 'sharp-minimal',
       decorativeElements: 'minimal-lines',
+      backgroundEffect: 'none',
     },
   },
   'romantic-floral': {
@@ -68,6 +71,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'romantic-script',
       buttonStyle: 'soft-rounded',
       decorativeElements: 'rose-botanical',
+      backgroundEffect: 'floating-petals',
     },
   },
   'luxury-dark': {
@@ -86,6 +90,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'cinematic-serif',
       buttonStyle: 'outlined-gold',
       decorativeElements: 'celestial-gold',
+      backgroundEffect: 'champagne-shimmer',
     },
   },
   'habesha-gold': {
@@ -104,6 +109,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'royal-serif',
       buttonStyle: 'pill-gold',
       decorativeElements: 'habesha-tilet',
+      backgroundEffect: 'falling-gold-flakes',
     },
   },
   'emerald-garden': {
@@ -122,6 +128,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'romantic-script',
       buttonStyle: 'soft-rounded',
       decorativeElements: 'olive-wreath',
+      backgroundEffect: 'floating-petals',
     },
   },
   'midnight-sapphire': {
@@ -140,6 +147,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'cinematic-serif',
       buttonStyle: 'outlined-gold',
       decorativeElements: 'celestial-gold',
+      backgroundEffect: 'celestial-twinkle',
     },
   },
   'terracotta-sunset': {
@@ -158,6 +166,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       fontCombination: 'editorial-sans',
       buttonStyle: 'soft-rounded',
       decorativeElements: 'floral-gold',
+      backgroundEffect: 'falling-gold-flakes',
     },
   },
 };
@@ -220,6 +229,18 @@ export const DECORATIVE_ELEMENT_OPTIONS: {
   { value: 'habesha-tilet', label: 'Habesha Tilet Geometric' },
   { value: 'olive-wreath', label: 'Olive & Botanical Wreath' },
   { value: 'none', label: 'None (Clean)' },
+];
+
+export const BACKGROUND_EFFECT_OPTIONS: {
+  value: BackgroundEffect;
+  label: string;
+}[] = [
+  { value: 'champagne-shimmer', label: 'Champagne Shimmer' },
+  { value: 'falling-gold-flakes', label: 'Falling Gold Sparkles' },
+  { value: 'floating-petals', label: 'Floating Petals' },
+  { value: 'celestial-twinkle', label: 'Celestial Starlight' },
+  { value: 'royal-ribbons', label: 'Golden Hearts & Dust' },
+  { value: 'none', label: 'None (Static)' },
 ];
 
 export function resolveThemeSettings(

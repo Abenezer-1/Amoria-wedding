@@ -19,6 +19,7 @@ import { PhotoGallery } from './PhotoGallery';
 import { ScheduleAndMapSection } from './ScheduleAndMapSection';
 import { MusicPlayer } from './MusicPlayer';
 import { RsvpSection } from './RsvpSection';
+import { InvitationBackgroundEffect } from './InvitationBackgroundEffect';
 
 interface WeddingInvitationViewProps {
   data: FullWeddingInvitation;
@@ -143,12 +144,22 @@ export function WeddingInvitationView({
 
   return (
     <div
-      className="min-h-screen w-full overflow-x-hidden transition-colors duration-500 relative"
+      className="min-h-screen w-full overflow-x-hidden transition-colors duration-500 relative isolate"
       style={{
         backgroundColor: theme.backgroundColor,
         color: theme.textColor,
       }}
     >
+      {/* Ambient animated background effect */}
+      {isOpened && (
+        <InvitationBackgroundEffect
+          effect={theme.backgroundEffect}
+          primaryColor={theme.primaryColor}
+          secondaryColor={theme.secondaryColor}
+          isDark={dark}
+        />
+      )}
+
       {/* Subtle floating language toggle */}
       {isOpened && (
         <div className={`fixed right-4 z-40 ${isPreview ? 'top-16' : 'top-4'}`}>

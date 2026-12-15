@@ -66,6 +66,16 @@ export const themeSettingsSchema = z.object({
     'olive-wreath',
     'none',
   ]),
+  backgroundEffect: z
+    .enum([
+      'none',
+      'champagne-shimmer',
+      'falling-gold-flakes',
+      'floating-petals',
+      'celestial-twinkle',
+      'royal-ribbons',
+    ])
+    .default('champagne-shimmer'),
 });
 
 export const weddingFormSchema = z.object({

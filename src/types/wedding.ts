@@ -31,6 +31,14 @@ export type DecorativeElement =
   | 'olive-wreath'
   | 'none';
 
+export type BackgroundEffect =
+  | 'none'
+  | 'champagne-shimmer'
+  | 'falling-gold-flakes'
+  | 'floating-petals'
+  | 'celestial-twinkle'
+  | 'royal-ribbons';
+
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 
 export type AttendanceStatus = 'attending' | 'not_attending';
@@ -44,6 +52,7 @@ export interface ThemeSettings {
   fontCombination: FontCombination;
   buttonStyle: ButtonStyle;
   decorativeElements: DecorativeElement;
+  backgroundEffect: BackgroundEffect;
 }
 
 export interface InvitationTemplate {

@@ -446,7 +446,7 @@ export function WeddingWizardForm({
 
       {previewOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-stone-950/90 backdrop-blur-sm">
-          <div className="flex items-center justify-between border-b border-stone-800 bg-stone-900 px-4 sm:px-6 py-3 text-white">
+          <div className="relative z-30 flex items-center justify-between border-b border-stone-800 bg-stone-900 px-4 sm:px-6 py-3 text-white">
             <div>
               <p className="text-xs uppercase tracking-widest text-amber-400 font-semibold">
                 {t.wizard.livePreviewTitle}

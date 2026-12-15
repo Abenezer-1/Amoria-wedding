@@ -1,4 +1,4 @@
-import type { TemplateKey } from '@/types/wedding';
+import type { BackgroundEffect, TemplateKey } from '@/types/wedding';
 
 export type Locale = 'am' | 'en';
 
@@ -303,6 +303,9 @@ export interface TranslationDictionary {
     fontCombination: string;
     buttonStyle: string;
     decorativeElements: string;
+    backgroundEffectTitle: string;
+    backgroundEffectDesc: string;
+    backgroundEffects: Record<BackgroundEffect, { name: string; desc: string }>;
     settingsSectionTitle: string;
     settingsSectionDesc: string;
     slugLabel: string;
@@ -711,6 +714,35 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       fontCombination: 'የፊደል ቅንጅት',
       buttonStyle: 'የቁልፍ ቅርጽ',
       decorativeElements: 'የውበት ማስጌጫዎች',
+      backgroundEffectTitle: 'የጥሪ ካርድ ተንቀሳቃሽ ውበት (Background Effect)',
+      backgroundEffectDesc:
+        'እንግዶች ጥሪውን ሲመለከቱ ከጀርባ የሚፈስ የሻምፓኝ ብልጭታ፣ ወርቃማ ቅንጣቶች ወይም አበቦች ይምረጡ።',
+      backgroundEffects: {
+        'champagne-shimmer': {
+          name: 'የሻምፓኝ ወርቃማ ብልጭታ',
+          desc: 'ወደ ላይ የሚፈሱ ወርቃማ የሻምፓኝ አረፋዎች እና የሚያብረቀርቁ ብልጭታዎች',
+        },
+        'falling-gold-flakes': {
+          name: 'ከላይ የሚወርዱ ወርቃማ ቅንጣቶች',
+          desc: 'ከላይ ወደ ታች በለስላሳ ሁኔታ የሚወርዱ የሚያብረቀርቁ የወርቅ ኮከቦች',
+        },
+        'floating-petals': {
+          name: 'የሚንሳፈፉ የአበባ ቅጠሎች',
+          desc: 'ከላይ ወደ ታች በቀስታ የሚወርዱ ሮማንቲክ የአበባ ቅጠሎች',
+        },
+        'celestial-twinkle': {
+          name: 'የሰማይ ኮከቦች እና ብርሃን',
+          desc: 'በለስላሳ ሁኔታ የሚያበሩ የብርሃን ክቦች እና ኮከቦች',
+        },
+        'royal-ribbons': {
+          name: 'ወርቃማ ብልጭታ እና ልቦች',
+          desc: 'የወርቅ ብናኞች ከለስላሳ ተንሳፋፊ ልቦች ጋር',
+        },
+        none: {
+          name: 'ምንም (የተረጋጋ መደብ)',
+          desc: 'ያለ ምንም ተንቀሳቃሽ ውበት ቀጥተኛ መደብ',
+        },
+      },
       settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
       settingsSectionDesc: 'ልዩ ህዝባዊ አድራሻውን፣ የሚታዩ ክፍሎችን፣ የጊዜ ገደብ እና የSEO መረጃዎችን ያቀናብሩ።',
       slugLabel: 'ልዩ የጥሪ URL Slug *',
@@ -1138,6 +1170,35 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       fontCombination: 'Font Combination',
       buttonStyle: 'Button Style',
       decorativeElements: 'Decorative Elements',
+      backgroundEffectTitle: 'Animated Background Effect',
+      backgroundEffectDesc:
+        'Add flowing champagne bubbles, falling gold sparkles, or drifting petals behind the invitation content.',
+      backgroundEffects: {
+        'champagne-shimmer': {
+          name: 'Champagne Shimmer',
+          desc: 'Effervescent golden champagne bubbles & rising luminous sparkles',
+        },
+        'falling-gold-flakes': {
+          name: 'Falling Gold Sparkles',
+          desc: 'Shiny golden flakes and starlight glints drifting from top to bottom',
+        },
+        'floating-petals': {
+          name: 'Drifting Silk Petals',
+          desc: 'Soft romantic petals gently tumbling from top to bottom',
+        },
+        'celestial-twinkle': {
+          name: 'Celestial Starlight & Bokeh',
+          desc: 'Dreamy glowing bokeh orbs and twinkling star glints',
+        },
+        'royal-ribbons': {
+          name: 'Golden Dust & Hearts',
+          desc: 'Shimmering gold motes paired with delicate floating hearts',
+        },
+        none: {
+          name: 'None (Static Background)',
+          desc: 'Clean, motionless invitation backdrop',
+        },
+      },
       settingsSectionTitle: 'URL Slug, Features & SEO Settings',
       settingsSectionDesc:
         'Configure the unique public URL, enabled invitation modules, expiration, and social sharing metadata.',
