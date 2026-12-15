@@ -56,3 +56,114 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(120, 113, 108, 0.5);
 }
+
+/* Invitation ambient background effects */
+@keyframes amoria-fall-sway {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  50% {
+    transform: translate3d(var(--sway, 32px), calc(var(--travel, 118vh) * 0.5), 0)
+      rotate(calc(var(--rot, 180deg) * 0.5));
+  }
+  90% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 32px) * -0.6), var(--travel, 118vh), 0)
+      rotate(var(--rot, 180deg));
+    opacity: 0;
+  }
+}
+
+@keyframes amoria-rise-champagne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  50% {
+    transform: translate3d(var(--sway, 22px), calc(var(--travel, 118vh) * -0.5), 0)
+      scale(1.06);
+  }
+  88% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 22px) * -0.7), calc(var(--travel, 118vh) * -1), 0)
+      scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes amoria-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18) rotate(22deg);
+  }
+}
+
+@keyframes amoria-bokeh-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--p-opacity, 0.35);
+  }
+  33% {
+    transform: translate3d(var(--sway, 24px), -18px, 0) scale(1.12);
+    opacity: calc(var(--p-opacity, 0.35) * 1.35);
+  }
+  66% {
+    transform: translate3d(calc(var(--sway, 24px) * -0.8), 16px, 0) scale(0.92);
+    opacity: calc(var(--p-opacity, 0.35) * 0.85);
+  }
+}
+
+.amoria-effect-fall {
+  animation-name: amoria-fall-sway;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.amoria-effect-rise {
+  animation-name: amoria-rise-champagne;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.amoria-effect-twinkle {
+  animation-name: amoria-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.amoria-effect-bokeh {
+  animation-name: amoria-bokeh-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amoria-effect-fall,
+  .amoria-effect-rise,
+  .amoria-effect-twinkle,
+  .amoria-effect-bokeh {
+    animation: none !important;
+    opacity: 0.25 !important;
+  }
+}

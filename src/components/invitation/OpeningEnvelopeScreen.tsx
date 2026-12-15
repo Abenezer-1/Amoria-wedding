@@ -10,6 +10,7 @@ import { formatWeddingDate } from '@/utils/date';
 import { useLanguage } from '@/context/LanguageContext';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { CornerFloral, DecorativeDivider } from './DecorativeOrnament';
+import { InvitationBackgroundEffect } from './InvitationBackgroundEffect';
 
 interface OpeningEnvelopeScreenProps {
   groomName: string;
@@ -79,11 +80,19 @@ export function OpeningEnvelopeScreen({
         }}
       />
 
+      {/* Ambient animated background effect */}
+      <InvitationBackgroundEffect
+        effect={theme.backgroundEffect}
+        primaryColor={theme.primaryColor}
+        secondaryColor={theme.secondaryColor}
+        isDark={dark}
+      />
+
       <motion.div
         initial={{ opacity: 0, y: 28, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-lg rounded-[2rem] border p-8 sm:p-12 text-center shadow-2xl overflow-hidden"
+        className="relative z-20 w-full max-w-lg rounded-[2rem] border p-8 sm:p-12 text-center shadow-2xl overflow-hidden"
         style={{
           backgroundColor: theme.surfaceColor,
           borderColor: `${theme.primaryColor}45`,
