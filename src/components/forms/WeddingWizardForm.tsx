@@ -163,7 +163,7 @@ export function WeddingWizardForm({
       quote_text: '',
       quote_author: '',
       closing_message: 'በዚህ ታላቅ ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።',
-      thank_you_message: 'በፍቅር እና በምስጋና',
+      thank_you_message: 'በምስጋና እና በፍቅር',
       wedding_date: '',
       wedding_start_time: '10:00',
       reception_time: '14:00',
