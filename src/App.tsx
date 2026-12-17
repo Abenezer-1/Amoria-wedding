@@ -14,6 +14,11 @@ import { NotFoundPage } from '@/pages/public/NotFoundPage';
 const AdminLoginPage = lazy(() =>
   import('@/pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
 );
+const HostDashboardPage = lazy(() =>
+  import('@/pages/public/HostDashboardPage').then((m) => ({
+    default: m.HostDashboardPage,
+  }))
+);
 const AdminDashboardPage = lazy(() =>
   import('@/pages/admin/AdminDashboardPage').then((m) => ({
     default: m.AdminDashboardPage,
@@ -51,6 +56,7 @@ export function App() {
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/w/:slug" element={<PublicInvitationPage />} />
+                  <Route path="/host/:token" element={<HostDashboardPage />} />
                 </Route>
 
                 {/* Admin Auth */}

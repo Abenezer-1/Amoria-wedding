@@ -70,6 +70,7 @@ export interface Wedding {
   id: string;
   admin_id: string;
   slug: string;
+  host_dashboard_token: string;
   groom_name: string;
   bride_name: string;
   groom_name_am: string | null;
@@ -192,4 +193,30 @@ export interface RsvpSummary {
   attendingResponses: number;
   notAttendingResponses: number;
   totalExpectedAttendees: number;
+}
+
+export interface HostDashboardWedding {
+  id: string;
+  slug: string;
+  groom_name: string;
+  bride_name: string;
+  groom_name_am: string | null;
+  bride_name_am: string | null;
+  wedding_title: string;
+  wedding_date: string;
+  wedding_start_time: string;
+  reception_time: string | null;
+  timezone: string;
+  date_format: string;
+  cover_image_url: string | null;
+  template_key: TemplateKey;
+  theme_settings: Partial<ThemeSettings>;
+  status: WeddingStatus;
+  rsvp_enabled: boolean;
+  view_count: number;
+}
+
+export interface HostDashboardData {
+  wedding: HostDashboardWedding;
+  rsvps: WeddingRsvp[];
 }

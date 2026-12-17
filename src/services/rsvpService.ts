@@ -1,6 +1,6 @@
 import { supabase, assertSupabaseConfigured } from '@/services/supabase/client';
 import type { RsvpSubmissionValues } from '@/schemas/weddingSchema';
-import type { RsvpSummary, WeddingRsvp } from '@/types/wedding';
+import type { HostDashboardData, RsvpSummary, WeddingRsvp } from '@/types/wedding';
 
 const RSVP_RATE_LIMIT_KEY = 'amoria_rsvp_submitted';
 
@@ -100,4 +100,32 @@ export function computeRsvpSummary(rsvps: WeddingRsvp[]): RsvpSummary {
     notAttendingResponses,
     totalExpectedAttendees,
   };
+}
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function getHostDashboardByToken(
+  token: string
+): Promise<HostDashboardData | null> {
+  assertSupabaseConfigured();
+
+  const cleaned = token.trim();
+  if (!UUID_REGEX.test(cleaned)) {
+    return null;
+  }
+
+  const { data, error } = await supabase.rpc('get_host_dashboard_by_token', {
+    p_token: cleaned,
+  });
+
+  if (error) {
+    throw new Error(`Failed to load host dashboard: ${error.message}`);
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  return data as HostDashboardData;
 }

@@ -404,6 +404,17 @@ export function AdminDashboardPage() {
                         >
                           <Share2 className="h-4 w-4" />
                         </button>
+                        {w.host_dashboard_token && (
+                          <a
+                            href={`/host/${w.host_dashboard_token}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg p-1.5 text-amber-800 hover:bg-amber-50"
+                            title={t.admin.openHostDashboard}
+                          >
+                            <BarChart3 className="h-4 w-4" />
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDuplicate(w)}
@@ -453,7 +464,18 @@ export function AdminDashboardPage() {
         )}
       </div>
 
-      <ShareModal wedding={shareTarget} onClose={() => setShareTarget(null)} />
+      <ShareModal
+        wedding={shareTarget}
+        onClose={() => setShareTarget(null)}
+        onWeddingUpdated={(updated) => {
+          setShareTarget(updated);
+          setWeddings((prev) =>
+            prev.map((item) =>
+              item.id === updated.id ? { ...item, ...updated } : item
+            )
+          );
+        }}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

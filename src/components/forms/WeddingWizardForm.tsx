@@ -208,6 +208,7 @@ export function WeddingWizardForm({
         id: weddingId,
         admin_id: initialData?.wedding.admin_id ?? '',
         slug: v.slug || generateWeddingSlug(v.groom_name || 'groom', v.bride_name || 'bride'),
+        host_dashboard_token: initialData?.wedding.host_dashboard_token ?? '',
         groom_name: v.groom_name || 'Groom Name',
         bride_name: v.bride_name || 'Bride Name',
         groom_name_am: v.groom_name_am || 'የሙሽራው ስም',

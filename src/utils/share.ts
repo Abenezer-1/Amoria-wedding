@@ -10,6 +10,55 @@ export function getPublicInvitationUrl(slug: string): string {
   return `${origin.replace(/\/$/, '')}/w/${slug}`;
 }
 
+export function getHostDashboardUrl(token: string): string {
+  const configuredBase = import.meta.env.VITE_APP_URL as string | undefined;
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : configuredBase || 'https://yourdomain.com';
+
+  return `${origin.replace(/\/$/, '')}/host/${token}`;
+}
+
+export function buildHostDashboardShareMessage(
+  groomName: string,
+  brideName: string,
+  invitationUrl: string,
+  dashboardUrl: string,
+  locale: Locale = 'en'
+): string {
+  if (locale === 'am') {
+    return (
+      `ለ${groomName} እና ${brideName} የሰርግ ጥሪ የተዘጋጁት ሁለት ሊንኮች እነሆ፡\n\n` +
+      `1. ለእንግዶች የሚላክ የጥሪ ካርድ ሊንክ:\n${invitationUrl}\n\n` +
+      `2. የእንግዶችን መልስ (RSVP) እና የተገኚዎችን ብዛት የሚከታተሉበት የግል ዳሽቦርድ ሊንክ (ከእርስዎ ጋር ብቻ ያቆዩት):\n${dashboardUrl}`
+    );
+  }
+
+  return (
+    `Here are the two links for ${groomName} & ${brideName}'s wedding invitation:\n\n` +
+    `1. Public Guest Invitation Link (share with your guests):\n${invitationUrl}\n\n` +
+    `2. Private Host Hospitality Dashboard (keep this for yourself to track RSVPs & guest headcount):\n${dashboardUrl}`
+  );
+}
+
+export function getHostDashboardWhatsAppUrl(
+  groomName: string,
+  brideName: string,
+  invitationUrl: string,
+  dashboardUrl: string,
+  locale: Locale = 'en'
+): string {
+  const text = buildHostDashboardShareMessage(
+    groomName,
+    brideName,
+    invitationUrl,
+    dashboardUrl,
+    locale
+  );
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
 export function buildWhatsAppShareMessage(
   groomName: string,
   brideName: string,
