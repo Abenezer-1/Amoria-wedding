@@ -201,6 +201,8 @@ export interface TranslationDictionary {
     regenerateHostLink: string;
     hostLinkRegenerated: string;
     shareLinksButton: string;
+    inviteLinkBadge: string;
+    coupleDashboardBadge: string;
   };
   hostDashboard: {
     badge: string;
@@ -590,7 +592,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       colCouple: 'ጥንዶች',
       colWeddingDate: 'የሰርግ ቀን',
       colStatus: 'ሁኔታ',
-      colUrl: 'የጥሪ አድራሻ',
+      colUrl: 'የጥሪ እና የዳሽቦርድ ሊንኮች',
       colStats: 'መረጃ',
       colCreated: 'ተፈጥሯል',
       colActions: 'ተግባራት',
@@ -644,6 +646,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       regenerateHostLink: 'አዲስ የዳሽቦርድ ሊንክ ፍጠር',
       hostLinkRegenerated: 'አዲስ የጋባዥ ዳሽቦርድ ሊንክ ተፈጥሯል።',
       shareLinksButton: 'ሊንኮችን አጋራ',
+      inviteLinkBadge: 'ጥሪ',
+      coupleDashboardBadge: 'ዳሽቦርድ',
     },
     hostDashboard: {
       badge: 'የጋባዥ የግል ዳሽቦርድ',
@@ -1075,7 +1079,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       colCouple: 'Couple',
       colWeddingDate: 'Wedding Date',
       colStatus: 'Status',
-      colUrl: 'Invitation URL',
+      colUrl: 'Invitation & Dashboard Links',
       colStats: 'Stats',
       colCreated: 'Created',
       colActions: 'Actions',
@@ -1131,6 +1135,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       regenerateHostLink: 'Regenerate Dashboard Link',
       hostLinkRegenerated: 'Host dashboard link regenerated.',
       shareLinksButton: 'Share Links',
+      inviteLinkBadge: 'Invite',
+      coupleDashboardBadge: 'Host',
     },
     hostDashboard: {
       badge: 'Private Inviter Dashboard',
