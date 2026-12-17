@@ -427,15 +427,17 @@ export function AdminDashboardPage() {
                                 <Copy className="h-3.5 w-3.5" />
                               )}
                             </button>
-                            <a
-                              href={`/host/${w.host_dashboard_token}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="rounded p-1 text-amber-800 hover:bg-amber-50 shrink-0"
-                              title={t.admin.openHostDashboard}
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </a>
+                            {w.status === 'published' && (
+                              <a
+                                href={`/host/${w.host_dashboard_token}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded p-1 text-amber-800 hover:bg-amber-50 shrink-0"
+                                title={t.admin.openHostDashboard}
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            )}
                           </div>
                         )}
                       </div>
@@ -489,7 +491,7 @@ export function AdminDashboardPage() {
                         >
                           <Share2 className="h-4 w-4" />
                         </button>
-                        {w.host_dashboard_token && (
+                        {w.host_dashboard_token && w.status === 'published' && (
                           <a
                             href={`/host/${w.host_dashboard_token}`}
                             target="_blank"

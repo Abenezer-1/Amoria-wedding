@@ -31,6 +31,8 @@ BEGIN
   INTO v_wedding
   FROM public.weddings w
   WHERE w.host_dashboard_token = p_token
+    AND w.status = 'published'
+    AND (w.expires_at IS NULL OR w.expires_at > now())
   LIMIT 1;
 
   IF NOT FOUND THEN
