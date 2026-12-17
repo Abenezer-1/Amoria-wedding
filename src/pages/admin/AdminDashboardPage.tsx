@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Archive,
   BarChart3,
+  Check,
   Copy,
   Edit3,
   ExternalLink,
@@ -10,6 +11,7 @@ import {
   FileText,
   Globe,
   Heart,
+  Lock,
   Plus,
   Search,
   Share2,
@@ -33,6 +35,11 @@ import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { formatShortDate, formatWeddingDate } from '@/utils/date';
 import { getLocalizedCoupleNames } from '@/utils/coupleNames';
+import {
+  copyToClipboard,
+  getHostDashboardUrl,
+  getPublicInvitationUrl,
+} from '@/utils/share';
 import { isSupabaseConfigured } from '@/services/supabase/client';
 
 const PAGE_SIZE = 8;
@@ -60,6 +67,18 @@ export function AdminDashboardPage() {
   const [shareTarget, setShareTarget] = useState<WeddingListItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<WeddingListItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const handleCopyLink = async (key: string, url: string) => {
+    const ok = await copyToClipboard(url);
+    if (ok) {
+      setCopiedKey(key);
+      showToast(t.admin.copied, 'success');
+      setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+      }, 2000);
+    }
+  };
 
   const loadDashboard = useCallback(async () => {
     if (!isSupabaseConfigured) {
@@ -338,20 +357,86 @@ export function AdminDashboardPage() {
                       <StatusBadge status={w.status} />
                     </td>
                     <td className="px-5 py-4">
-                      <div className="flex items-center gap-1.5">
-                        <code className="rounded bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
-                          /w/{w.slug}
-                        </code>
-                        {w.status === 'published' && (
-                          <a
-                            href={`/w/${w.slug}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-amber-700 hover:text-amber-900"
-                            title={t.admin.openPublicPage}
+                      <div className="space-y-1.5 min-w-[230px]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="inline-flex w-12 shrink-0 items-center justify-center rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-stone-600">
+                            {t.admin.inviteLinkBadge}
+                          </span>
+                          <code
+                            title={getPublicInvitationUrl(w.slug)}
+                            className="rounded bg-stone-100 px-2 py-0.5 text-xs text-stone-700 truncate max-w-[165px]"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                            /w/{w.slug}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCopyLink(
+                                `invite-${w.id}`,
+                                getPublicInvitationUrl(w.slug)
+                              )
+                            }
+                            className="rounded p-1 text-stone-500 hover:bg-stone-100 hover:text-stone-900 cursor-pointer shrink-0"
+                            title={`${t.admin.copy} (${t.admin.publicUrlLabel})`}
+                          >
+                            {copiedKey === `invite-${w.id}` ? (
+                              <Check className="h-3.5 w-3.5 text-emerald-600" />
+                            ) : (
+                              <Copy className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                          {w.status === 'published' && (
+                            <a
+                              href={`/w/${w.slug}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded p-1 text-amber-700 hover:bg-amber-50 hover:text-amber-900 shrink-0"
+                              title={t.admin.openPublicPage}
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
+
+                        {w.host_dashboard_token && (
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex w-12 shrink-0 items-center justify-center gap-0.5 rounded bg-amber-100/80 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-900">
+                              <Lock className="h-2.5 w-2.5" />
+                              {t.admin.coupleDashboardBadge}
+                            </span>
+                            <code
+                              title={getHostDashboardUrl(w.host_dashboard_token)}
+                              className="rounded bg-amber-50 border border-amber-200/70 px-2 py-0.5 text-xs text-amber-950 truncate max-w-[165px]"
+                            >
+                              /host/{w.host_dashboard_token}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCopyLink(
+                                  `host-${w.id}`,
+                                  getHostDashboardUrl(w.host_dashboard_token)
+                                )
+                              }
+                              className="rounded p-1 text-amber-800 hover:bg-amber-50 cursor-pointer shrink-0"
+                              title={`${t.admin.copy} (${t.admin.hostDashboardUrlLabel})`}
+                            >
+                              {copiedKey === `host-${w.id}` ? (
+                                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-3.5 w-3.5" />
+                              )}
+                            </button>
+                            <a
+                              href={`/host/${w.host_dashboard_token}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded p-1 text-amber-800 hover:bg-amber-50 shrink-0"
+                              title={t.admin.openHostDashboard}
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
                         )}
                       </div>
                     </td>

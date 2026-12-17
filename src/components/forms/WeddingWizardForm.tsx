@@ -377,6 +377,7 @@ export function WeddingWizardForm({
           <SettingsSeoSection
             form={form}
             weddingId={mode === 'edit' ? weddingId : undefined}
+            hostDashboardToken={initialData?.wedding.host_dashboard_token}
           />
         )}
       </div>

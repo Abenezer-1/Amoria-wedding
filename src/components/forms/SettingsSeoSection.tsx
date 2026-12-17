@@ -1,23 +1,38 @@
 import { useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import { CheckCircle2, Globe, Sparkles, XCircle } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Globe,
+  Lock,
+  Sparkles,
+  XCircle,
+} from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
 import { checkSlugAvailability } from '@/services/weddingService';
 import { generateWeddingSlug, sanitizeSlugInput } from '@/utils/slug';
-import { getPublicInvitationUrl } from '@/utils/share';
+import {
+  copyToClipboard,
+  getHostDashboardUrl,
+  getPublicInvitationUrl,
+} from '@/utils/share';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface Props {
   form: UseFormReturn<WeddingFormValues>;
   weddingId?: string;
+  hostDashboardToken?: string;
 }
 
 const inputCls =
   'w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/15 transition-all';
 const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5';
 
-export function SettingsSeoSection({ form, weddingId }: Props) {
+export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Props) {
   const { t } = useLanguage();
+  const [copiedUrl, setCopiedUrl] = useState<'public' | 'host' | null>(null);
   const {
     register,
     watch,
@@ -110,12 +125,75 @@ export function SettingsSeoSection({ form, weddingId }: Props) {
           </p>
         )}
 
-        {slug && (
-          <p className="text-xs text-stone-500 flex items-center gap-1.5">
-            <Globe className="h-3.5 w-3.5" />
-            {t.wizard.publicUrlPrefix}{' '}
-            <span className="font-mono">{getPublicInvitationUrl(slug)}</span>
-          </p>
+        {(slug || hostDashboardToken) && (
+          <div className="pt-2 space-y-2 border-t border-stone-100">
+            {slug && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-stone-500" />
+                  <span className="font-medium">{t.wizard.publicUrlPrefix}</span>
+                  <span className="font-mono truncate">{getPublicInvitationUrl(slug)}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (await copyToClipboard(getPublicInvitationUrl(slug))) {
+                      setCopiedUrl('public');
+                      setTimeout(() => setCopiedUrl(null), 2000);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
+                >
+                  {copiedUrl === 'public' ? (
+                    <Check className="h-3 w-3 text-emerald-600" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                  <span>{copiedUrl === 'public' ? t.admin.copied : t.admin.copy}</span>
+                </button>
+              </div>
+            )}
+
+            {hostDashboardToken && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-amber-700" />
+                  <span className="font-medium">{t.admin.coupleDashboardBadge}:</span>
+                  <span className="font-mono truncate">
+                    {getHostDashboardUrl(hostDashboardToken)}
+                  </span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (await copyToClipboard(getHostDashboardUrl(hostDashboardToken))) {
+                        setCopiedUrl('host');
+                        setTimeout(() => setCopiedUrl(null), 2000);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100 cursor-pointer"
+                  >
+                    {copiedUrl === 'host' ? (
+                      <Check className="h-3 w-3 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    <span>{copiedUrl === 'host' ? t.admin.copied : t.admin.copy}</span>
+                  </button>
+                  <a
+                    href={`/host/${hostDashboardToken}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-50"
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    <span>{t.admin.openHostDashboard}</span>
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
