@@ -19,12 +19,12 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function isInvitationRoute(pathname: string): boolean {
-  return pathname.startsWith('/w/');
+function isAmharicDefaultRoute(pathname: string): boolean {
+  return pathname.startsWith('/w/') || pathname.startsWith('/host/');
 }
 
 function getRouteDefaultLocale(pathname: string): Locale {
-  return isInvitationRoute(pathname) ? INVITATION_DEFAULT_LOCALE : DEFAULT_LOCALE;
+  return isAmharicDefaultRoute(pathname) ? INVITATION_DEFAULT_LOCALE : DEFAULT_LOCALE;
 }
 
 function detectInitialLocale(pathname: string, search: string): Locale {
@@ -50,20 +50,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() =>
     detectInitialLocale(location.pathname, location.search)
   );
-  const prevIsInvitationRef = useRef<boolean>(isInvitationRoute(location.pathname));
+  const prevIsAmharicDefaultRef = useRef<boolean>(isAmharicDefaultRoute(location.pathname));
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const urlLang = params.get('lang');
-    const nextIsInvitation = isInvitationRoute(location.pathname);
+    const nextIsAmharicDefault = isAmharicDefaultRoute(location.pathname);
 
     if (urlLang === 'am' || urlLang === 'en') {
       setLocaleState(urlLang);
-    } else if (nextIsInvitation !== prevIsInvitationRef.current) {
+    } else if (nextIsAmharicDefault !== prevIsAmharicDefaultRef.current) {
       setLocaleState(getRouteDefaultLocale(location.pathname));
     }
 
-    prevIsInvitationRef.current = nextIsInvitation;
+    prevIsAmharicDefaultRef.current = nextIsAmharicDefault;
   }, [location.pathname, location.search]);
 
   const setLocale = useCallback((next: Locale) => {
