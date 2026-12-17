@@ -183,20 +183,39 @@ export function formatTimeDisplay(
   const [hoursStr, minutesStr] = timeStr.split(':');
   const hours = Number(hoursStr);
   const minutes = Number(minutesStr ?? 0);
-  if (Number.isNaN(hours) || Number.isNaN(minutes)) return timeStr;
+  if (
+    Number.isNaN(hours) ||
+    Number.isNaN(minutes) ||
+    hours < 0 ||
+    hours > 23 ||
+    minutes < 0 ||
+    minutes > 59
+  ) {
+    return timeStr;
+  }
 
-  const period =
-    locale === 'am'
-      ? hours >= 18
+  const normalizedMinutes = String(minutes).padStart(2, '0');
+
+  if (locale === 'am') {
+    // Convert standard 24h Gregorian clock to Ethiopian 12-hour clock
+    // (06:00 -> 12:00 ጠዋት, 12:00 -> 06:00 ከሰዓት, 18:00 -> 12:00 ምሽት, 00:00 -> 06:00 ሌሊት)
+    const ethHour24 = (hours + 18) % 24;
+    const ethDisplayHour = ethHour24 % 12 || 12;
+    const period =
+      hours >= 18
         ? 'ምሽት'
         : hours >= 12
           ? 'ከሰዓት'
-          : 'ጠዋት'
-      : hours >= 12
-        ? 'PM'
-        : 'AM';
+          : hours >= 6
+            ? 'ጠዋት'
+            : 'ሌሊት';
+
+    return `${String(ethDisplayHour).padStart(2, '0')}:${normalizedMinutes} ${period}`;
+  }
+
+  const period = hours >= 12 ? 'PM' : 'AM';
   const displayHour = hours % 12 || 12;
-  return `${displayHour}:${String(minutes).padStart(2, '0')} ${period}`;
+  return `${displayHour}:${normalizedMinutes} ${period}`;
 }
 
 export function formatShortDate(isoDate: string, locale: Locale = 'am'): string {

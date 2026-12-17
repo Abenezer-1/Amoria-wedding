@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { HeartOff, Home } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { HeartOff, RefreshCw } from 'lucide-react';
 import {
   getPublishedWeddingBySlug,
   recordWeddingPageView,
@@ -20,6 +20,11 @@ export function PublicInvitationPage() {
   const [data, setData] = useState<FullWeddingInvitation | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
+
+  const handleRefresh = useCallback(() => {
+    setRefreshTick((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     if (!slug) {
@@ -61,7 +66,7 @@ export function PublicInvitationPage() {
     return () => {
       active = false;
     };
-  }, [slug, t.invitation.notAvailableBody]);
+  }, [slug, refreshTick, t.invitation.notAvailableBody]);
 
   useDocumentMeta({
     title: data
@@ -85,13 +90,14 @@ export function PublicInvitationPage() {
       <div className="min-h-screen bg-[#faf7f2] flex items-center justify-center p-6">
         <div className="max-w-lg w-full space-y-4">
           <SupabaseConfigBanner />
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-stone-700 hover:underline"
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center gap-2 text-sm font-medium text-stone-700 hover:underline cursor-pointer"
           >
-            <Home className="h-4 w-4" />
-            {t.common.backToHome}
-          </Link>
+            <RefreshCw className="h-4 w-4" />
+            {t.common.refresh}
+          </button>
         </div>
       </div>
     );
@@ -108,13 +114,14 @@ export function PublicInvitationPage() {
           <p className="mt-2 text-sm text-stone-600 leading-relaxed">
             {errorMessage || t.invitation.notAvailableBody}
           </p>
-          <Link
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-xs font-semibold tracking-wider text-white hover:bg-stone-800 transition-colors"
+          <button
+            type="button"
+            onClick={handleRefresh}
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-xs font-semibold tracking-wider text-white hover:bg-stone-800 transition-colors cursor-pointer"
           >
-            <Home className="h-3.5 w-3.5" />
-            {t.common.backToHome}
-          </Link>
+            <RefreshCw className="h-3.5 w-3.5" />
+            {t.common.refresh}
+          </button>
         </div>
       </div>
     );
