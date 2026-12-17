@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Share2 } from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
 import type { FullWeddingInvitation, WeddingStatus } from '@/types/wedding';
 import {
@@ -30,6 +30,7 @@ export function WeddingEditorPage() {
   const [loading, setLoading] = useState(isEdit);
   const [publishedWedding, setPublishedWedding] =
     useState<FullWeddingInvitation['wedding'] | null>(null);
+  const [redirectAfterShare, setRedirectAfterShare] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -78,6 +79,8 @@ export function WeddingEditorPage() {
       );
 
       if (saved.wedding.status === 'published') {
+        setInitialData(saved);
+        setRedirectAfterShare(!isEdit);
         setPublishedWedding(saved.wedding);
       } else {
         navigate(`/admin/weddings/${saved.wedding.id}/edit`, { replace: true });
@@ -112,6 +115,20 @@ export function WeddingEditorPage() {
             </p>
           </div>
         </div>
+
+        {isEdit && initialData && (
+          <button
+            type="button"
+            onClick={() => {
+              setRedirectAfterShare(false);
+              setPublishedWedding(initialData.wedding);
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer"
+          >
+            <Share2 className="h-4 w-4 text-amber-700" />
+            <span>{t.admin.shareLinksButton}</span>
+          </button>
+        )}
       </div>
 
       {loading ? (
@@ -127,10 +144,16 @@ export function WeddingEditorPage() {
 
       <ShareModal
         wedding={publishedWedding}
+        onWeddingUpdated={(updated) => {
+          setPublishedWedding(updated);
+          setInitialData((prev) => (prev ? { ...prev, wedding: updated } : prev));
+        }}
         onClose={() => {
           const idToNav = publishedWedding?.id;
+          const shouldNav = redirectAfterShare;
           setPublishedWedding(null);
-          if (!isEdit && idToNav) {
+          setRedirectAfterShare(false);
+          if (shouldNav && idToNav) {
             navigate(`/admin/weddings/${idToNav}/edit`, { replace: true });
           }
         }}

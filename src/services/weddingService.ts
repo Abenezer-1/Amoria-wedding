@@ -569,3 +569,32 @@ export async function deleteWedding(weddingId: string): Promise<void> {
 
   await Promise.all(storagePaths.map((p) => deleteStorageObject(p)));
 }
+
+export async function regenerateHostDashboardToken(
+  weddingId: string
+): Promise<Wedding> {
+  assertSupabaseConfigured();
+
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    throw new Error('Authentication required.');
+  }
+
+  const nextToken = crypto.randomUUID();
+
+  const { data, error } = await supabase
+    .from('weddings')
+    .update({ host_dashboard_token: nextToken })
+    .eq('id', weddingId)
+    .eq('admin_id', userData.user.id)
+    .select('*')
+    .single();
+
+  if (error || !data) {
+    throw new Error(
+      `Failed to regenerate host dashboard link: ${error?.message || 'Unknown error'}`
+    );
+  }
+
+  return data as Wedding;
+}

@@ -192,6 +192,44 @@ export interface TranslationDictionary {
     shareOnWhatsapp: string;
     nativeShare: string;
     openPublicPage: string;
+    hostDashboardUrlLabel: string;
+    hostDashboardHint: string;
+    copyBothLinks: string;
+    copiedBothLinks: string;
+    sendBothWhatsapp: string;
+    openHostDashboard: string;
+    regenerateHostLink: string;
+    hostLinkRegenerated: string;
+    shareLinksButton: string;
+  };
+  hostDashboard: {
+    badge: string;
+    subtitle: string;
+    refresh: string;
+    viewInvitation: string;
+    statExpectedGuests: string;
+    statExpectedHint: string;
+    statAttendingParties: string;
+    statUnableToAttend: string;
+    statTotalFeedback: string;
+    statPageViews: string;
+    hospitalityTitle: string;
+    hospitalitySummary: (expected: number, attending: number, total: number) => string;
+    filterAll: string;
+    filterAttending: string;
+    filterNotAttending: string;
+    filterWithNotes: string;
+    searchPlaceholder: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    emptyFilteredDesc: string;
+    guestCountBadge: (count: number) => string;
+    attendingBadge: string;
+    notAttendingBadge: string;
+    noNote: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    privacyFooter: string;
   };
   wizard: {
     createTitle: string;
@@ -596,6 +634,47 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       shareOnWhatsapp: 'WhatsApp',
       nativeShare: 'አጋራ',
       openPublicPage: 'ገጹን ክፈት',
+      hostDashboardUrlLabel: 'የጋባዡ የግል ዳሽቦርድ አድራሻ (መልሶችን መከታተያ)',
+      hostDashboardHint:
+        'ይህንን አድራሻ ለባለሰርጉ ብቻ ይላኩ፤ የእንግዶችን መልስ፣ የሚጠበቁ እንግዶችን ብዛት እና መልካም ምኞቶችን እንዲከታተሉ ያስችላል።',
+      copyBothLinks: 'ሁለቱንም ሊንኮች ቅዳ',
+      copiedBothLinks: 'ሁለቱም ሊንኮች ተቀድተዋል',
+      sendBothWhatsapp: 'ሁለቱንም በWhatsApp ላክ',
+      openHostDashboard: 'ዳሽቦርዱን ክፈት',
+      regenerateHostLink: 'አዲስ የዳሽቦርድ ሊንክ ፍጠር',
+      hostLinkRegenerated: 'አዲስ የጋባዥ ዳሽቦርድ ሊንክ ተፈጥሯል።',
+      shareLinksButton: 'ሊንኮችን አጋራ',
+    },
+    hostDashboard: {
+      badge: 'የጋባዥ የግል ዳሽቦርድ',
+      subtitle: 'የእንግዶች መልስ እና ለመስተንግዶ ዝግጅት የተጠናቀረ መረጃ',
+      refresh: 'አድስ',
+      viewInvitation: 'የጥሪ ካርዱን ይመልከቱ',
+      statExpectedGuests: 'የሚጠበቁ እንግዶች ብዛት',
+      statExpectedHint: 'ለመቀመጫ እና ለምግብ ዝግጅት',
+      statAttendingParties: 'እንገኛለን ያሉ',
+      statUnableToAttend: 'መገኘት የማይችሉ',
+      statTotalFeedback: 'ጠቅላላ መልሶች',
+      statPageViews: 'የጥሪው እይታዎች',
+      hospitalityTitle: 'የመስተንግዶ ዝግጅት ማጠቃለያ',
+      hospitalitySummary: (expected, attending, total) =>
+        `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በሰርጉ ላይ እንደሚገኙ አረጋግጠዋል።`,
+      filterAll: 'ሁሉም',
+      filterAttending: 'የሚገኙ',
+      filterNotAttending: 'የማይገኙ',
+      filterWithNotes: 'መልዕክት ያላቸው',
+      searchPlaceholder: 'በእንግዳ ስም ወይም መልዕክት ይፈልጉ...',
+      emptyTitle: 'እስካሁን ምንም የእንግዳ መልስ የለም',
+      emptyDesc: 'እንግዶች በጥሪ ካርዱ ላይ መልስ ሲልኩ ዝርዝሩ እዚህ ወዲያውኑ ይታያል።',
+      emptyFilteredDesc: 'ከተመረጠው ማጣሪያ ጋር የሚዛመድ መልስ አልተገኘም።',
+      guestCountBadge: (count) => `${count} ${count === 1 ? 'እንግዳ' : 'እንግዶች'}`,
+      attendingBadge: 'ይገኛሉ',
+      notAttendingBadge: 'አይገኙም',
+      noNote: 'ምንም ተጨማሪ ማስታወሻ አልተጻፈም',
+      notFoundTitle: 'የዳሽቦርድ ሊንኩ አልተገኘም',
+      notFoundBody:
+        'ይህ የግል ዳሽቦርድ አድራሻ ትክክል አይደለም ወይም በአስተዳዳሪው ተቀይሯል። እባክዎ ትክክለኛውን ሊንክ ይጠይቁ።',
+      privacyFooter: 'የግል የመስተንግዶ መከታተያ ገጽ — ይህን ሊንክ ለባለሰርጉ ብቻ ያቆዩት።',
     },
     wizard: {
       createTitle: 'አዲስ ሰርግ ፍጠር',
@@ -1042,6 +1121,48 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       shareOnWhatsapp: 'WhatsApp',
       nativeShare: 'Share',
       openPublicPage: 'Open Page',
+      hostDashboardUrlLabel: 'Private Inviter Dashboard Link (Feedback & Hospitality)',
+      hostDashboardHint:
+        'Send this private link to the couple/inviter so they can track RSVP headcount, attendance, and guest notes.',
+      copyBothLinks: 'Copy Both Links',
+      copiedBothLinks: 'Both links copied',
+      sendBothWhatsapp: 'Send Both on WhatsApp',
+      openHostDashboard: 'Open Dashboard',
+      regenerateHostLink: 'Regenerate Dashboard Link',
+      hostLinkRegenerated: 'Host dashboard link regenerated.',
+      shareLinksButton: 'Share Links',
+    },
+    hostDashboard: {
+      badge: 'Private Inviter Dashboard',
+      subtitle: 'Live RSVP feedback & guest headcount to prepare your hospitality',
+      refresh: 'Refresh',
+      viewInvitation: 'View Invitation',
+      statExpectedGuests: 'Expected Guests',
+      statExpectedHint: 'Total headcount for seating & catering',
+      statAttendingParties: 'Attending Responses',
+      statUnableToAttend: 'Unable to Attend',
+      statTotalFeedback: 'Total Responses',
+      statPageViews: 'Invitation Views',
+      hospitalityTitle: 'Hospitality Readiness',
+      hospitalitySummary: (expected, attending, total) =>
+        `Out of ${total} responses so far, ${attending} party response(s) confirmed attendance for ${expected} total guest(s).`,
+      filterAll: 'All',
+      filterAttending: 'Attending',
+      filterNotAttending: 'Unable to Attend',
+      filterWithNotes: 'With Notes',
+      searchPlaceholder: 'Search guest name or note...',
+      emptyTitle: 'No guest feedback yet',
+      emptyDesc:
+        'As soon as invited guests submit their RSVP on the invitation card, their responses and headcount will appear here.',
+      emptyFilteredDesc: 'No guest responses match the current search or filter.',
+      guestCountBadge: (count) => `${count} ${count === 1 ? 'guest' : 'guests'}`,
+      attendingBadge: 'Attending',
+      notAttendingBadge: 'Not Attending',
+      noNote: 'No additional note provided',
+      notFoundTitle: 'Host Dashboard Not Found',
+      notFoundBody:
+        'This private dashboard link is invalid or has been regenerated by the administrator. Please request the latest link.',
+      privacyFooter: 'Private Hospitality Tracker — Please keep this dashboard link confidential.',
     },
     wizard: {
       createTitle: 'Create New Wedding',
