@@ -23,6 +23,7 @@ export interface TranslationDictionary {
     previous: string;
     next: string;
     backToHome: string;
+    refresh: string;
     pageNotFoundTitle: string;
     pageNotFoundSubtitle: string;
     error404: string;
@@ -209,6 +210,9 @@ export interface TranslationDictionary {
     subtitle: string;
     refresh: string;
     viewInvitation: string;
+    shareInvitation: string;
+    copyInviteLink: string;
+    inviteLinkCopied: string;
     statExpectedGuests: string;
     statExpectedHint: string;
     statAttendingParties: string;
@@ -397,6 +401,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       previous: 'ቀዳሚ',
       next: 'ቀጣይ',
       backToHome: 'ወደ መነሻ ተመለስ',
+      refresh: 'አድስ',
       pageNotFoundTitle: 'ገጹ አልተገኘም',
       pageNotFoundSubtitle: 'የፈለጉት ገጽ የለም ወይም ተዘዋውሯል።',
       error404: '404 ስህተት',
@@ -654,6 +659,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subtitle: 'የእንግዶች መልስ እና ለመስተንግዶ ዝግጅት የተጠናቀረ መረጃ',
       refresh: 'አድስ',
       viewInvitation: 'የጥሪ ካርዱን ይመልከቱ',
+      shareInvitation: 'ጥሪውን አጋራ',
+      copyInviteLink: 'የጥሪ ሊንኩን ቅዳ',
+      inviteLinkCopied: 'የጥሪ ሊንኩ ተቀድቷል',
       statExpectedGuests: 'የሚጠበቁ እንግዶች ብዛት',
       statExpectedHint: 'ለመቀመጫ እና ለምግብ ዝግጅት',
       statAttendingParties: 'እንገኛለን ያሉ',
@@ -875,6 +883,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       previous: 'Previous',
       next: 'Next',
       backToHome: 'Return Home',
+      refresh: 'Refresh',
       pageNotFoundTitle: 'Page Not Found',
       pageNotFoundSubtitle: 'The page you are looking for does not exist or has been moved.',
       error404: '404 Error',
@@ -1143,6 +1152,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subtitle: 'Live RSVP feedback & guest headcount to prepare your hospitality',
       refresh: 'Refresh',
       viewInvitation: 'View Invitation',
+      shareInvitation: 'Share Invitation',
+      copyInviteLink: 'Copy Invite Link',
+      inviteLinkCopied: 'Invite link copied',
       statExpectedGuests: 'Expected Guests',
       statExpectedHint: 'Total headcount for seating & catering',
       statAttendingParties: 'Attending Responses',

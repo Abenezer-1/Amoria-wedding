@@ -1,6 +1,11 @@
 import type { UseFormReturn } from 'react-hook-form';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
-import { COMMON_TIMEZONES, formatWeddingDate, getDateFormatOptions } from '@/utils/date';
+import {
+  COMMON_TIMEZONES,
+  formatTimeDisplay,
+  formatWeddingDate,
+  getDateFormatOptions,
+} from '@/utils/date';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface Props {
@@ -20,6 +25,8 @@ export function DateTimeSection({ form }: Props) {
   } = form;
 
   const weddingDate = watch('wedding_date');
+  const weddingStartTime = watch('wedding_start_time');
+  const receptionTime = watch('reception_time');
   const timezone = watch('timezone');
   const dateFormat = watch('date_format');
   const countdownEnabled = watch('countdown_enabled');
@@ -43,6 +50,12 @@ export function DateTimeSection({ form }: Props) {
         <div>
           <label className={labelCls}>{t.wizard.ceremonyStartTime}</label>
           <input type="time" {...register('wedding_start_time')} className={inputCls} />
+          {weddingStartTime && (
+            <p className="mt-1 text-xs text-amber-800 font-medium">
+              {formatTimeDisplay(weddingStartTime, 'en')} •{' '}
+              {formatTimeDisplay(weddingStartTime, 'am')}
+            </p>
+          )}
           {errors.wedding_start_time && (
             <p className="mt-1 text-xs text-rose-600">
               {errors.wedding_start_time.message}
@@ -53,6 +66,12 @@ export function DateTimeSection({ form }: Props) {
         <div>
           <label className={labelCls}>{t.wizard.receptionTime}</label>
           <input type="time" {...register('reception_time')} className={inputCls} />
+          {receptionTime && (
+            <p className="mt-1 text-xs text-amber-800 font-medium">
+              {formatTimeDisplay(receptionTime, 'en')} •{' '}
+              {formatTimeDisplay(receptionTime, 'am')}
+            </p>
+          )}
         </div>
       </div>
 
