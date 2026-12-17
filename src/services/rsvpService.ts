@@ -127,5 +127,10 @@ export async function getHostDashboardByToken(
     return null;
   }
 
-  return data as HostDashboardData;
+  const typed = data as HostDashboardData;
+  if (typed.wedding.status !== 'published') {
+    return null;
+  }
+
+  return typed;
 }

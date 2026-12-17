@@ -19,7 +19,6 @@ import {
 import { computeRsvpSummary, getHostDashboardByToken } from '@/services/rsvpService';
 import type { HostDashboardData } from '@/types/wedding';
 import { StatCard } from '@/components/admin/StatCard';
-import { StatusBadge } from '@/components/admin/StatusBadge';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { AdminTableSkeleton } from '@/components/common/LoadingSkeleton';
 import { SupabaseConfigBanner } from '@/components/common/SupabaseConfigBanner';
@@ -171,41 +170,49 @@ export function HostDashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#f6f4ef] text-stone-900">
-      <header className="border-b border-stone-200/80 bg-white/90 backdrop-blur-md sticky top-0 z-30">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-700 text-white">
+      <header className="border-b border-stone-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-30">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 space-y-2.5">
+          {/* Row 1: Full Brand & Dashboard Title */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-700 text-white shadow-2xs">
               <Heart className="h-4 w-4 fill-current" />
             </div>
-            <div className="min-w-0">
-              <p className="font-royal-display text-lg sm:text-xl font-bold tracking-tight truncate">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <p className="font-royal-display text-xl font-bold tracking-tight text-stone-900">
                 {t.common.brandName}
               </p>
-              <p className="text-[11px] text-stone-500 truncate">{t.hostDashboard.badge}</p>
+              <span className="text-stone-300 hidden sm:inline">•</span>
+              <p className="text-xs sm:text-sm font-medium text-stone-600">
+                {t.hostDashboard.badge}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Row 2: Language Switcher & Dashboard Actions */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-stone-100">
             <LanguageSwitcher variant="admin" />
-            <button
-              type="button"
-              onClick={() => loadDashboard(true)}
-              disabled={refreshing}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-50 cursor-pointer"
-              title={t.hostDashboard.refresh}
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">{t.hostDashboard.refresh}</span>
-            </button>
-            <button
-              type="button"
-              disabled={rsvps.length === 0}
-              onClick={() => exportRsvpsToCsv(rsvps, wedding.slug)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t.admin.exportCsv}</span>
-            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => loadDashboard(true)}
+                disabled={refreshing}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-50 cursor-pointer"
+                title={t.hostDashboard.refresh}
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+                <span>{t.hostDashboard.refresh}</span>
+              </button>
+              <button
+                type="button"
+                disabled={rsvps.length === 0}
+                onClick={() => exportRsvpsToCsv(rsvps, wedding.slug)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{t.admin.exportCsv}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -214,12 +221,11 @@ export function HostDashboardPage() {
         {/* Wedding Summary Banner */}
         <section className="rounded-3xl border border-stone-200/80 bg-white p-6 sm:p-8 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
+            <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900">
                 <Lock className="h-3 w-3" />
                 {t.hostDashboard.badge}
               </span>
-              <StatusBadge status={wedding.status} />
             </div>
 
             <h1 className="font-royal-display text-3xl sm:text-4xl font-bold text-stone-900">
