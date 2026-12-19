@@ -233,7 +233,12 @@ export interface TranslationDictionary {
     statTotalFeedback: string;
     statPageViews: string;
     hospitalityTitle: string;
-    hospitalitySummary: (expected: number, attending: number, total: number) => string;
+    hospitalitySummary: (
+      expected: number,
+      attending: number,
+      total: number,
+      eventType?: 'wedding' | 'birthday'
+    ) => string;
     filterAll: string;
     filterAttending: string;
     filterNotAttending: string;
@@ -259,7 +264,11 @@ export interface TranslationDictionary {
     toggleMap: string;
     toggleRsvp: string;
     musicSectionTitle: string;
-    musicPresetsLabel: string;
+    uploadMusicLabel: string;
+    uploadMusicButton: string;
+    uploadingMusic: string;
+    uploadMusicSuccess: string;
+    uploadMusicHint: string;
     musicUrlLabel: string;
     musicUrlPlaceholder: string;
     musicTitleLabel: string;
@@ -267,6 +276,8 @@ export interface TranslationDictionary {
     musicVolumeLabel: string;
     musicLoopLabel: string;
     musicPreviewLabel: string;
+    resetSettings: string;
+    settingsResetNotice: string;
     saveSettings: string;
     savingSettings: string;
     settingsSaved: string;
@@ -664,7 +675,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'የሕዝብ አስተዳዳሪ ምዝገባ ተዘግቷል። አዲስ አስተዳዳሪዎች በSupabase Authentication በኩል ብቻ መፈጠር አለባቸው።',
       dashboardTitle: 'የሰርግ ጥሪዎች',
       dashboardSubtitle: 'ያልተገደቡ የሰርግ ጥሪዎችን ይፍጠሩ፣ ያስውቡ፣ ይመልከቱ እና ያትሙ።',
-      createNewWedding: 'አዲስ ሰርግ ፍጠር',
+      createNewWedding: 'አዲስ ጥሪ ፍጠር',
       statTotalWeddings: 'ጠቅላላ ሰርጎች',
       statPublished: 'የታተሙ',
       statDrafts: 'ረቂቆች',
@@ -763,8 +774,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       statTotalFeedback: 'ጠቅላላ መልሶች',
       statPageViews: 'የጥሪው እይታዎች',
       hospitalityTitle: 'የመስተንግዶ ዝግጅት ማጠቃለያ',
-      hospitalitySummary: (expected, attending, total) =>
-        `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በሰርጉ ላይ እንደሚገኙ አረጋግጠዋል።`,
+      hospitalitySummary: (expected, attending, total, eventType) =>
+        eventType === 'birthday'
+          ? `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በልደቱ ላይ እንደሚገኙ አረጋግጠዋል።`
+          : `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በሰርጉ ላይ እንደሚገኙ አረጋግጠዋል።`,
       filterAll: 'ሁሉም',
       filterAttending: 'የሚገኙ',
       filterNotAttending: 'የማይገኙ',
@@ -791,7 +804,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       toggleMap: 'የቦታ ካርታ (Map)',
       toggleRsvp: 'የመልስ መስጫ ቅጽ (RSVP)',
       musicSectionTitle: 'የጥሪ ሙዚቃ',
-      musicPresetsLabel: 'የተመረጡ ሙዚቃዎች',
+      uploadMusicLabel: 'የሙዚቃ ፋይል ይጫኑ',
+      uploadMusicButton: 'ሙዚቃ ይምረጡ እና ይጫኑ',
+      uploadingMusic: 'ሙዚቃ በመጫን ላይ...',
+      uploadMusicSuccess: 'ሙዚቃው ተጭኗል። ለማስቀመጥ «ቅንብሮችን አስቀምጥ»ን ይጫኑ።',
+      uploadMusicHint: 'MP3, M4A, WAV ወይም OGG (እስከ 20MB)',
       musicUrlLabel: 'የሙዚቃ ሊንክ (Audio URL)',
       musicUrlPlaceholder: 'https://.../song.mp3',
       musicTitleLabel: 'የሙዚቃው ርዕስ',
@@ -799,6 +816,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       musicVolumeLabel: 'የድምጽ መጠን',
       musicLoopLabel: 'ሙዚቃው በተደጋጋሚ ይጫወት (Loop)',
       musicPreviewLabel: 'ሙዚቃውን ያዳምጡ',
+      resetSettings: 'ዳግም አስጀምር',
+      settingsResetNotice: 'ቅንብሮች ወደ መጀመሪያው ተመልሰዋል። ለማጽደቅ አስቀምጥን ይጫኑ።',
       saveSettings: 'ቅንብሮችን አስቀምጥ',
       savingSettings: 'በማስቀመጥ ላይ...',
       settingsSaved: 'የጥሪ ገጽ ቅንብሮች በተሳካ ሁኔታ ተቀምጠዋል።',
@@ -1240,7 +1259,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dashboardTitle: 'Wedding Invitations',
       dashboardSubtitle:
         'Create, customize, preview, and publish unlimited wedding invitations.',
-      createNewWedding: 'Create New Wedding',
+      createNewWedding: 'Create New Invite',
       statTotalWeddings: 'Total Weddings',
       statPublished: 'Published',
       statDrafts: 'Drafts',
@@ -1259,7 +1278,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       emptyWeddingsTitle: 'No wedding invitations yet',
       emptyFilteredTitle: 'No weddings match your filters',
       emptyWeddingsDesc:
-        'Click "Create New Wedding" to design your first digital invitation.',
+        'Click "Create New Invite" to design your first digital invitation.',
       emptyFilteredDesc: 'Try adjusting your search or status filter.',
       colCouple: 'Couple',
       colWeddingDate: 'Wedding Date',
@@ -1370,7 +1389,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       toggleMap: 'Location Map',
       toggleRsvp: 'RSVP Form',
       musicSectionTitle: 'Background Song',
-      musicPresetsLabel: 'Curated Tracks',
+      uploadMusicLabel: 'Upload Audio File',
+      uploadMusicButton: 'Upload Song',
+      uploadingMusic: 'Uploading...',
+      uploadMusicSuccess: 'Song uploaded. Click Save Settings to apply.',
+      uploadMusicHint: 'MP3, M4A, WAV, or OGG up to 20 MB',
       musicUrlLabel: 'Audio URL',
       musicUrlPlaceholder: 'https://.../song.mp3',
       musicTitleLabel: 'Song Title',
@@ -1378,6 +1401,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       musicVolumeLabel: 'Volume',
       musicLoopLabel: 'Loop background song',
       musicPreviewLabel: 'Preview Song',
+      resetSettings: 'Reset',
+      settingsResetNotice: 'Settings reset to defaults. Click Save Settings to apply.',
       saveSettings: 'Save Settings',
       savingSettings: 'Saving...',
       settingsSaved: 'Invitation settings saved successfully.',

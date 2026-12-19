@@ -8,13 +8,7 @@ export interface UploadedAudioResult {
   storage_path: string;
 }
 
-export async function uploadWeddingAudio(
-  adminId: string,
-  weddingId: string,
-  file: File
-): Promise<UploadedAudioResult> {
-  assertSupabaseConfigured();
-
+function validateAndGetAudioExtension(file: File): string {
   const allowedTypes = ['audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/wav', 'audio/ogg'];
   if (!allowedTypes.includes(file.type) && !file.name.toLowerCase().endsWith('.mp3')) {
     throw new Error('Please upload a valid MP3, OGG, WAV, or M4A audio file.');
@@ -24,8 +18,11 @@ export async function uploadWeddingAudio(
     throw new Error('Audio file must be 20 MB or smaller.');
   }
 
-  const ext = file.name.split('.').pop()?.toLowerCase() || 'mp3';
-  const storagePath = `${adminId}/${weddingId}/music/${crypto.randomUUID()}.${ext}`;
+  return file.name.split('.').pop()?.toLowerCase() || 'mp3';
+}
+
+async function uploadAudioToPath(storagePath: string, file: File): Promise<UploadedAudioResult> {
+  assertSupabaseConfigured();
 
   const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(storagePath, file, {
     cacheControl: '31536000',
@@ -43,6 +40,25 @@ export async function uploadWeddingAudio(
     audio_url: data.publicUrl,
     storage_path: storagePath,
   };
+}
+
+export async function uploadWeddingAudio(
+  adminId: string,
+  weddingId: string,
+  file: File
+): Promise<UploadedAudioResult> {
+  const ext = validateAndGetAudioExtension(file);
+  const storagePath = `${adminId}/${weddingId}/music/${crypto.randomUUID()}.${ext}`;
+  return uploadAudioToPath(storagePath, file);
+}
+
+export async function uploadHostWeddingAudio(
+  hostDashboardToken: string,
+  file: File
+): Promise<UploadedAudioResult> {
+  const ext = validateAndGetAudioExtension(file);
+  const storagePath = `host-music/${hostDashboardToken}/${crypto.randomUUID()}.${ext}`;
+  return uploadAudioToPath(storagePath, file);
 }
 
 export async function saveWeddingMusic(
