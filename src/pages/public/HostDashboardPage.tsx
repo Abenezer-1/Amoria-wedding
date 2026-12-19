@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   Calendar,
@@ -13,15 +13,18 @@ import {
   MessageSquareText,
   Music,
   RefreshCw,
+  RotateCcw,
   Search,
   Settings,
   Share2,
+  Upload,
   UserCheck,
   Users,
   Volume2,
   X,
   XCircle,
 } from 'lucide-react';
+import { uploadHostWeddingAudio } from '@/services/musicService';
 import {
   computeRsvpSummary,
   getHostDashboardByToken,
@@ -39,7 +42,6 @@ import { isSupabaseConfigured } from '@/services/supabase/client';
 import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 import { exportRsvpsToCsv } from '@/utils/csv';
 import { formatShortDate, formatTimeDisplay, formatWeddingDate } from '@/utils/date';
-import { PREDEFINED_MUSIC_TRACKS } from '@/utils/musicPresets';
 import {
   copyToClipboard,
   getPublicInvitationUrl,
@@ -63,6 +65,8 @@ export function HostDashboardPage() {
   const [copiedInvite, setCopiedInvite] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [uploadingMusic, setUploadingMusic] = useState(false);
+  const musicInputRef = useRef<HTMLInputElement | null>(null);
   const [settingsForm, setSettingsForm] = useState<HostInvitationSettingsInput>({
     countdown_enabled: true,
     gallery_enabled: true,
@@ -74,6 +78,51 @@ export function HostDashboardPage() {
     music_volume: 0.6,
     music_loop: true,
   });
+
+  const handleMusicUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !token) return;
+    setUploadingMusic(true);
+    try {
+      const uploaded = await uploadHostWeddingAudio(token, file);
+      const baseTitle = file.name.replace(/\.[^/.]+$/, '');
+      setSettingsForm((prev) => ({
+        ...prev,
+        music_enabled: true,
+        music_url: uploaded.audio_url,
+        music_title: prev.music_title.trim() || baseTitle,
+      }));
+      showToast(t.hostDashboard.uploadMusicSuccess, 'success');
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : t.hostDashboard.settingsSaveError,
+        'error'
+      );
+    } finally {
+      setUploadingMusic(false);
+      if (musicInputRef.current) {
+        musicInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleResetSettings = () => {
+    setSettingsForm({
+      countdown_enabled: true,
+      gallery_enabled: true,
+      map_enabled: true,
+      rsvp_enabled: true,
+      music_enabled: true,
+      music_url: '',
+      music_title: '',
+      music_volume: 0.6,
+      music_loop: true,
+    });
+    if (musicInputRef.current) {
+      musicInputRef.current.value = '';
+    }
+    showToast(t.hostDashboard.settingsResetNotice, 'info');
+  };
 
   const openSettingsModal = () => {
     if (!data) return;
@@ -453,7 +502,8 @@ export function HostDashboardPage() {
             {t.hostDashboard.hospitalitySummary(
               summary.totalExpectedAttendees,
               summary.attendingResponses,
-              summary.totalResponses
+              summary.totalResponses,
+              wedding.event_type
             )}
           </p>
           <div className="h-2.5 w-full rounded-full bg-stone-100 overflow-hidden">
@@ -661,39 +711,33 @@ export function HostDashboardPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-medium text-stone-700">
-                    {t.hostDashboard.musicPresetsLabel}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {PREDEFINED_MUSIC_TRACKS.map((track) => {
-                      const isSelected = settingsForm.music_url === track.audioUrl;
-                      return (
-                        <button
-                          key={track.id}
-                          type="button"
-                          onClick={() =>
-                            setSettingsForm((prev) => ({
-                              ...prev,
-                              music_enabled: true,
-                              music_url: track.audioUrl,
-                              music_title: track.title,
-                            }))
-                          }
-                          className={`rounded-xl border px-3 py-2.5 text-left transition cursor-pointer ${
-                            isSelected
-                              ? 'border-amber-600 bg-amber-50/70 ring-1 ring-amber-600/30'
-                              : 'border-stone-200 bg-white hover:bg-stone-50'
-                          }`}
-                        >
-                          <p className="text-xs font-semibold text-stone-900 truncate">
-                            {track.title}
-                          </p>
-                          <p className="text-[11px] text-stone-500 truncate mt-0.5">
-                            {track.composer}
-                          </p>
-                        </button>
-                      );
-                    })}
+                  <label className="block text-xs font-medium text-stone-700">
+                    {t.hostDashboard.uploadMusicLabel}
+                  </label>
+                  <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50/70 px-4 py-3">
+                    <input
+                      ref={musicInputRef}
+                      type="file"
+                      accept="audio/mpeg,audio/mp3,audio/mp4,audio/wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
+                      onChange={handleMusicUpload}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      disabled={uploadingMusic}
+                      onClick={() => musicInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
+                    >
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>
+                        {uploadingMusic
+                          ? t.hostDashboard.uploadingMusic
+                          : t.hostDashboard.uploadMusicButton}
+                      </span>
+                    </button>
+                    <span className="text-xs text-stone-500">
+                      {t.hostDashboard.uploadMusicHint}
+                    </span>
                   </div>
                 </div>
 
@@ -786,24 +830,36 @@ export function HostDashboardPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 border-t border-stone-200 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-stone-200 pt-4">
                 <button
                   type="button"
-                  onClick={() => setSettingsOpen(false)}
-                  disabled={savingSettings}
-                  className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  onClick={handleResetSettings}
+                  disabled={savingSettings || uploadingMusic}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-50 cursor-pointer"
                 >
-                  {t.common.cancel}
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>{t.hostDashboard.resetSettings}</span>
                 </button>
-                <button
-                  type="submit"
-                  disabled={savingSettings}
-                  className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
-                >
-                  {savingSettings
-                    ? t.hostDashboard.savingSettings
-                    : t.hostDashboard.saveSettings}
-                </button>
+
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSettingsOpen(false)}
+                    disabled={savingSettings}
+                    className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  >
+                    {t.common.cancel}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingSettings || uploadingMusic}
+                    className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
+                  >
+                    {savingSettings
+                      ? t.hostDashboard.savingSettings
+                      : t.hostDashboard.saveSettings}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
