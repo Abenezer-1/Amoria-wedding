@@ -299,6 +299,7 @@ export function HostDashboardPage() {
                       brideName: couple.brideName,
                       url: inviteUrl,
                       locale,
+                      eventType: wedding.event_type ?? 'wedding',
                     });
                     if (res === 'copied') {
                       showToast(t.hostDashboard.inviteLinkCopied, 'success');
@@ -308,7 +309,8 @@ export function HostDashboardPage() {
                       couple.groomName,
                       couple.brideName,
                       inviteUrl,
-                      locale
+                      locale,
+                      wedding.event_type ?? 'wedding'
                     );
                     window.open(waUrl, '_blank', 'noopener,noreferrer');
                   }

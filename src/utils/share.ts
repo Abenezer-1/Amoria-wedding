@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/translations';
+import type { EventType } from '@/types/wedding';
 
 export function getPublicInvitationUrl(slug: string): string {
   const configuredBase = import.meta.env.VITE_APP_URL as string | undefined;
@@ -25,8 +26,25 @@ export function buildHostDashboardShareMessage(
   brideName: string,
   invitationUrl: string,
   dashboardUrl: string,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  eventType: EventType = 'wedding'
 ): string {
+  if (eventType === 'birthday') {
+    if (locale === 'am') {
+      return (
+        `ለ${groomName} የልደት በዓል ጥሪ የተዘጋጁት ሁለት ሊንኮች እነሆ፡\n\n` +
+        `1. ለእንግዶች የሚላክ የልደት ጥሪ ካርድ ሊንክ:\n${invitationUrl}\n\n` +
+        `2. የእንግዶችን መልስ (RSVP) እና የተገኚዎችን ብዛት የሚከታተሉበት የግል ዳሽቦርድ ሊንክ (ከእርስዎ ጋር ብቻ ያቆዩት):\n${dashboardUrl}`
+      );
+    }
+
+    return (
+      `Here are the two links for ${groomName}'s birthday invitation:\n\n` +
+      `1. Public Guest Invitation Link (share with your guests):\n${invitationUrl}\n\n` +
+      `2. Private Host Hospitality Dashboard (keep this for yourself to track RSVPs & guest headcount):\n${dashboardUrl}`
+    );
+  }
+
   if (locale === 'am') {
     return (
       `ለ${groomName} እና ${brideName} የሰርግ ጥሪ የተዘጋጁት ሁለት ሊንኮች እነሆ፡\n\n` +
@@ -47,14 +65,16 @@ export function getHostDashboardWhatsAppUrl(
   brideName: string,
   invitationUrl: string,
   dashboardUrl: string,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  eventType: EventType = 'wedding'
 ): string {
   const text = buildHostDashboardShareMessage(
     groomName,
     brideName,
     invitationUrl,
     dashboardUrl,
-    locale
+    locale,
+    eventType
   );
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
@@ -63,8 +83,24 @@ export function buildWhatsAppShareMessage(
   groomName: string,
   brideName: string,
   invitationUrl: string,
-  locale: Locale = 'am'
+  locale: Locale = 'am',
+  eventType: EventType = 'wedding'
 ): string {
+  if (eventType === 'birthday') {
+    if (locale === 'am') {
+      return (
+        `የ${groomName}ን የልደት በዓል አብረውን እንዲያከብሩ በደስታ ተጋብዘዋል!\n\n` +
+        `በዚህ ልዩ የደስታ ቀን ከእኛ ጋር እንዲሆኑልን ከልብ እንፈልጋለን።\n\n` +
+        `የጥሪ ካርድዎን እዚህ ይመልከቱ:\n${invitationUrl}`
+      );
+    }
+    return (
+      `You're warmly invited to celebrate ${groomName}'s birthday!\n\n` +
+      `We would love to have you with us for this special celebration.\n\n` +
+      `View your invitation here:\n${invitationUrl}`
+    );
+  }
+
   if (locale === 'am') {
     return (
       `የ${groomName} እና የ${brideName}ን የሰርግ በዓል አብረውን እንዲያከብሩ በደስታ ተጋብዘዋል!\n\n` +
@@ -83,9 +119,16 @@ export function getWhatsAppShareUrl(
   groomName: string,
   brideName: string,
   invitationUrl: string,
-  locale: Locale = 'am'
+  locale: Locale = 'am',
+  eventType: EventType = 'wedding'
 ): string {
-  const text = buildWhatsAppShareMessage(groomName, brideName, invitationUrl, locale);
+  const text = buildWhatsAppShareMessage(
+    groomName,
+    brideName,
+    invitationUrl,
+    locale,
+    eventType
+  );
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
@@ -116,12 +159,14 @@ export async function shareInvitationNativeOrCopy(params: {
   brideName: string;
   url: string;
   locale?: Locale;
+  eventType?: EventType;
 }): Promise<'shared' | 'copied' | 'failed'> {
   const text = buildWhatsAppShareMessage(
     params.groomName,
     params.brideName,
     params.url,
-    params.locale ?? 'am'
+    params.locale ?? 'am',
+    params.eventType ?? 'wedding'
   );
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

@@ -1,3 +1,5 @@
+export type EventType = 'wedding' | 'birthday';
+
 export type WeddingStatus = 'draft' | 'published' | 'archived';
 
 export type TemplateKey =
@@ -8,7 +10,11 @@ export type TemplateKey =
   | 'habesha-gold'
   | 'emerald-garden'
   | 'midnight-sapphire'
-  | 'terracotta-sunset';
+  | 'terracotta-sunset'
+  | 'birthday-confetti'
+  | 'birthday-pastel'
+  | 'birthday-midnight'
+  | 'birthday-garden';
 
 export type FontCombination =
   | 'royal-serif'
@@ -29,6 +35,7 @@ export type DecorativeElement =
   | 'celestial-gold'
   | 'habesha-tilet'
   | 'olive-wreath'
+  | 'birthday-festive'
   | 'none';
 
 export type BackgroundEffect =
@@ -71,6 +78,8 @@ export interface Wedding {
   admin_id: string;
   slug: string;
   host_dashboard_token: string;
+  event_type: EventType;
+  celebrant_age: number | null;
   groom_name: string;
   bride_name: string;
   groom_name_am: string | null;
@@ -198,6 +207,8 @@ export interface RsvpSummary {
 export interface HostDashboardWedding {
   id: string;
   slug: string;
+  event_type?: EventType;
+  celebrant_age?: number | null;
   groom_name: string;
   bride_name: string;
   groom_name_am: string | null;

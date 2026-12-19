@@ -45,11 +45,18 @@ export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Prop
   );
 
   const slug = watch('slug');
+  const eventType = watch('event_type');
+  const celebrantAge = watch('celebrant_age');
   const groomName = watch('groom_name');
   const brideName = watch('bride_name');
 
   const handleGenerateSlug = () => {
-    const generated = generateWeddingSlug(groomName || 'groom', brideName || 'bride');
+    const generated = generateWeddingSlug(
+      groomName || (eventType === 'birthday' ? 'celebrant' : 'groom'),
+      brideName || 'bride',
+      eventType,
+      celebrantAge
+    );
     setValue('slug', generated, { shouldValidate: true, shouldDirty: true });
     setSlugStatus('idle');
   };

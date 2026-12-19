@@ -47,17 +47,32 @@ export function ShareModal({ wedding, onClose, onWeddingUpdated }: ShareModalPro
   const hostUrl = wedding.host_dashboard_token
     ? getHostDashboardUrl(wedding.host_dashboard_token)
     : '';
+  const eventType = wedding.event_type ?? 'wedding';
   const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
 
-  const whatsappUrl = getWhatsAppShareUrl(groomName, brideName, publicUrl, locale);
+  const whatsappUrl = getWhatsAppShareUrl(
+    groomName,
+    brideName,
+    publicUrl,
+    locale,
+    eventType
+  );
   const messagePreview = buildWhatsAppShareMessage(
     groomName,
     brideName,
     publicUrl,
-    locale
+    locale,
+    eventType
   );
   const hostWhatsappUrl = hostUrl
-    ? getHostDashboardWhatsAppUrl(groomName, brideName, publicUrl, hostUrl, locale)
+    ? getHostDashboardWhatsAppUrl(
+        groomName,
+        brideName,
+        publicUrl,
+        hostUrl,
+        locale,
+        eventType
+      )
     : '';
 
   const handleCopyPublic = async () => {
@@ -86,7 +101,8 @@ export function ShareModal({ wedding, onClose, onWeddingUpdated }: ShareModalPro
       brideName,
       publicUrl,
       hostUrl,
-      locale
+      locale,
+      eventType
     );
     const ok = await copyToClipboard(combined);
     if (ok) {
@@ -103,6 +119,7 @@ export function ShareModal({ wedding, onClose, onWeddingUpdated }: ShareModalPro
       brideName,
       url: publicUrl,
       locale,
+      eventType,
     });
     if (result === 'copied') {
       showToast(t.admin.copied, 'success');

@@ -1,10 +1,12 @@
 import type { Locale } from '@/i18n/translations';
-import type { Wedding } from '@/types/wedding';
+import type { EventType, Wedding } from '@/types/wedding';
 
 type CoupleNameFields = Pick<
   Wedding,
   'groom_name' | 'bride_name' | 'groom_name_am' | 'bride_name_am'
->;
+> & {
+  event_type?: EventType;
+};
 
 export function getLocalizedName(
   englishName: string | null | undefined,
@@ -21,11 +23,19 @@ export function getLocalizedCoupleNames(
   locale: Locale
 ): { groomName: string; brideName: string; pairLabel: string } {
   const groomName = getLocalizedName(wedding.groom_name, wedding.groom_name_am, locale);
+  if (wedding.event_type === 'birthday') {
+    return {
+      groomName,
+      brideName: '',
+      pairLabel: groomName,
+    };
+  }
+
   const brideName = getLocalizedName(wedding.bride_name, wedding.bride_name_am, locale);
   const separator = locale === 'am' ? 'እና' : '&';
   return {
     groomName,
     brideName,
-    pairLabel: `${groomName} ${separator} ${brideName}`,
+    pairLabel: brideName ? `${groomName} ${separator} ${brideName}` : groomName,
   };
 }

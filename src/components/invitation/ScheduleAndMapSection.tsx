@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
-import type { TemplateKey, ThemeSettings, WeddingEvent } from '@/types/wedding';
+import type { EventType, TemplateKey, ThemeSettings, WeddingEvent } from '@/types/wedding';
 import {
   FONT_COMBINATIONS,
   getButtonClasses,
@@ -11,6 +11,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { DecorativeDivider } from './DecorativeOrnament';
 
 interface ScheduleAndMapSectionProps {
+  eventType?: EventType;
   events: WeddingEvent[];
   timezone: string;
   dateFormat: string;
@@ -39,6 +40,7 @@ function getGoogleMapsEmbedSrc(event: WeddingEvent): string {
 }
 
 export function ScheduleAndMapSection({
+  eventType = 'wedding',
   events,
   timezone,
   dateFormat,
@@ -71,7 +73,9 @@ export function ScheduleAndMapSection({
               {t.invitation.orderOfEvents}
             </p>
             <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
-              {t.invitation.weddingSchedule}
+              {eventType === 'birthday'
+                ? t.invitation.birthdaySchedule
+                : t.invitation.weddingSchedule}
             </h2>
             <DecorativeDivider
               variant={theme.decorativeElements}

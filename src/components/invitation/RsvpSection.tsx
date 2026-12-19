@@ -6,7 +6,7 @@ import { CheckCircle2, HeartHandshake, Send, Users } from 'lucide-react';
 import { rsvpSubmissionSchema, type RsvpSubmissionValues } from '@/schemas/weddingSchema';
 import { submitPublicRsvp } from '@/services/rsvpService';
 import { useLanguage } from '@/context/LanguageContext';
-import type { TemplateKey, ThemeSettings } from '@/types/wedding';
+import type { EventType, TemplateKey, ThemeSettings } from '@/types/wedding';
 import {
   FONT_COMBINATIONS,
   getButtonClasses,
@@ -15,6 +15,7 @@ import {
 import { DecorativeDivider } from './DecorativeOrnament';
 
 interface RsvpSectionProps {
+  eventType?: EventType;
   weddingId: string;
   groomName: string;
   brideName: string;
@@ -24,6 +25,7 @@ interface RsvpSectionProps {
 }
 
 export function RsvpSection({
+  eventType = 'wedding',
   weddingId,
   groomName,
   brideName,
@@ -34,6 +36,7 @@ export function RsvpSection({
   const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const isBirthday = eventType === 'birthday';
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
   const dark = isDarkTheme(theme, templateKey);
 
@@ -100,7 +103,9 @@ export function RsvpSection({
             className="my-5"
           />
           <p className={`${fonts.bodyClass} text-sm sm:text-base opacity-80 max-w-md mx-auto`}>
-            {t.invitation.rsvpIntro(groomName, brideName)}
+            {isBirthday
+              ? t.invitation.birthdayRsvpIntro(groomName)
+              : t.invitation.rsvpIntro(groomName, brideName)}
           </p>
         </div>
 
@@ -168,7 +173,9 @@ export function RsvpSection({
 
               <div>
                 <label className="block text-xs uppercase tracking-[0.14em] font-semibold opacity-80 mb-2">
-                  {t.invitation.willYouAttend}
+                  {isBirthday
+                    ? t.invitation.birthdayWillYouAttend
+                    : t.invitation.willYouAttend}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label
@@ -257,7 +264,7 @@ export function RsvpSection({
 
               <div>
                 <label className="block text-xs uppercase tracking-[0.14em] font-semibold opacity-80 mb-2">
-                  {t.invitation.wishesLabel}
+                  {isBirthday ? t.invitation.birthdayWishesLabel : t.invitation.wishesLabel}
                 </label>
                 <textarea
                   rows={3}

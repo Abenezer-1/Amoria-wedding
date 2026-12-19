@@ -59,6 +59,16 @@ export interface TranslationDictionary {
     theGroom: string;
     theBride: string;
     ourLoveStory: string;
+    birthdayInvitationTitle: string;
+    birthdayCelebrant: string;
+    birthdayTurningAge: (age: number) => string;
+    birthdayStory: string;
+    birthdayCountingDown: string;
+    birthdayArrivedDesc: (name: string) => string;
+    birthdaySchedule: string;
+    birthdayRsvpIntro: (name: string) => string;
+    birthdayWillYouAttend: string;
+    birthdayWishesLabel: string;
     saveTheDate: string;
     countingDown: string;
     celebrationArrived: string;
@@ -204,6 +214,9 @@ export interface TranslationDictionary {
     shareLinksButton: string;
     inviteLinkBadge: string;
     coupleDashboardBadge: string;
+    eventTypeAll: string;
+    eventTypeWedding: string;
+    eventTypeBirthday: string;
   };
   hostDashboard: {
     badge: string;
@@ -261,6 +274,9 @@ export interface TranslationDictionary {
     publishing: string;
     coupleSectionTitle: string;
     coupleSectionDesc: string;
+    eventTypeLabel: string;
+    eventTypeWedding: string;
+    eventTypeBirthday: string;
     groomNameEn: string;
     groomNameAm: string;
     brideNameEn: string;
@@ -272,6 +288,27 @@ export interface TranslationDictionary {
     introMessage: string;
     invitationMessage: string;
     loveStory: string;
+    birthdaySectionTitle: string;
+    birthdaySectionDesc: string;
+    celebrantNameEn: string;
+    celebrantNameAm: string;
+    celebrantAge: string;
+    celebrantAgePlaceholder: string;
+    celebrantDesc: string;
+    birthdayTitle: string;
+    hostNames: string;
+    birthdayStory: string;
+    birthdayDateTimeTitle: string;
+    birthdayDateTimeDesc: string;
+    birthdayDate: string;
+    partyStartTime: string;
+    partyReceptionTime: string;
+    enableBirthdayCountdown: string;
+    enableBirthdayCountdownDesc: string;
+    birthdayLocationsTitle: string;
+    birthdayLocationsDesc: string;
+    birthdayPhotosTitle: string;
+    birthdayPhotosDesc: string;
     quoteText: string;
     quoteAuthor: string;
     closingMessage: string;
@@ -416,8 +453,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'ያልተገደቡ የጥንዶች ሰርጎችን ከአንድ ማዕከላዊ ስቱዲዮ ያስተዳድሩ። እያንዳንዱ የታተመ ሰርግ የራሱ ልዩ ንድፍ፣ የፖስታ መክፈቻ፣ የቀን መቁጠሪያ፣ የፎቶ ማዕከል፣ ካርታ፣ ሙዚቃ እና የእንግዶች መልስ (RSVP) ይኖረዋል።',
       openAdminDashboard: 'የአስተዳዳሪ ዳሽቦርድ ክፈት',
       themesEyebrow: 'የተመረጡ ንድፎች',
-      themesTitle: 'ስምንት ልዩ የጥሪ ገጽታዎች',
-      footerText: 'AMORIA የብዙ ሰርጎች ዲጂታል ጥሪ መድረክ',
+      themesTitle: 'ለሰርግ እና ለልደት የተዘጋጁ ልዩ የጥሪ ገጽታዎች',
+      footerText: 'AMORIA የሰርግ እና የልደት ዲጂታል ጥሪ መድረክ',
       themes: {
         'classic-royal': {
           name: 'ክላሲክ ሮያል ሰርግ',
@@ -459,6 +496,26 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           tagline: 'ሞቅ ያለ የሸክላ ቀለም፣ ክሬም እና የፀሐይ ግብአት',
           description: 'ሞቅ ያለ የሸክላ እና የአሸዋ ቀለሞች ለቤት ውጭ እና የጸሐይ መውጫ/መግቢያ ሰርጎች።',
         },
+        'birthday-confetti': {
+          name: 'የወርቅ ኮንፌቲ ልደት',
+          tagline: 'ወርቃማ ብልጭታ፣ ቀይ ኮራል እና የደስታ በዓል',
+          description: 'ለልደት ግብዣዎች በወርቃማ ኮንፌቲ እና በደማቅ የበዓል ቀለሞች የተዋበ ንድፍ።',
+        },
+        'birthday-pastel': {
+          name: 'ፓስቴል የልደት ደስታ',
+          tagline: 'ላቬንደር፣ ለስላሳ ሮዝ እና የአበባ ቅጠሎች',
+          description: 'ለስላሳ የላቬንደርና ሮዝ ቀለሞች ከሚያማምሩ የልደት ማስጌጫዎች ጋር።',
+        },
+        'birthday-midnight': {
+          name: 'የምሽት VIP ልደት',
+          tagline: 'ጥቁር ምሽት፣ የሮዝ-ወርቅ እና ሻምፓኝ ብልጭታ',
+          description: 'ለልዩ የምሽት የልደት በዓላት በጥቁር መደብና በወርቃማ ብርሃን የተዘጋጀ።',
+        },
+        'birthday-garden': {
+          name: 'የአትክልት ስፍራ ልደት',
+          tagline: 'አረንጓዴ ሳጅ፣ ወርቃማ ሎሚ እና የቀን ብርሃን',
+          description: 'ለቀን እና ለአትክልት ስፍራ የልደት ግብዣዎች የተዘጋጀ ተፈጥሯዊ ንድፍ።',
+        },
       },
       features: [
         {
@@ -498,6 +555,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       theGroom: 'ሙሽራው',
       theBride: 'ሙሽሪት',
       ourLoveStory: 'የፍቅር ታሪካችን',
+      birthdayInvitationTitle: 'የልደት በዓል ጥሪ',
+      birthdayCelebrant: 'የልደቱ ባለቤት',
+      birthdayTurningAge: (age) => `${age}ኛ ዓመት የልደት በዓል`,
+      birthdayStory: 'ስለ ልደቱ ባለቤት',
+      birthdayCountingDown: 'እስከ ልደቱ ቀን ድረስ',
+      birthdayArrivedDesc: (name) =>
+        `የ${name} የልደት በዓል ተጀምሯል። የዚህ ደስታ ተካፋይ ስለሆኑ እናመሰግናለን።`,
+      birthdaySchedule: 'የልደት መርሐ ግብር',
+      birthdayRsvpIntro: (name) =>
+        `እባክዎ በ${name} የልደት በዓል መገኘት መቻልዎን ያሳውቁን።`,
+      birthdayWillYouAttend: 'በልደቱ በዓል ላይ ይገኛሉ? *',
+      birthdayWishesLabel: 'የልደት መልካም ምኞት ወይም ማስታወሻ (አማራጭ)',
       saveTheDate: 'ቀኑን ይያዙ',
       countingDown: 'እስከ ታላቁ ቀን ድረስ',
       celebrationArrived: 'የደስታው ቀን ደርሷል!',
@@ -653,6 +722,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       shareLinksButton: 'ሊንኮችን አጋራ',
       inviteLinkBadge: 'ጥሪ',
       coupleDashboardBadge: 'ዳሽቦርድ',
+      eventTypeAll: 'ሁሉም ዝግጅቶች',
+      eventTypeWedding: 'ሰርግ',
+      eventTypeBirthday: 'ልደት',
     },
     hostDashboard: {
       badge: 'የጋባዥ የግል ዳሽቦርድ',
@@ -712,6 +784,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'በማተም ላይ...',
       coupleSectionTitle: 'የጥንዶች መረጃ',
       coupleSectionDesc: 'የሙሽሮቹን ስም፣ የመግቢያ መልዕክቶች እና ታሪካቸውን ያስገቡ።',
+      eventTypeLabel: 'የዝግጅቱ ዓይነት',
+      eventTypeWedding: 'የሰርግ ጥሪ',
+      eventTypeBirthday: 'የልደት ጥሪ',
       groomNameEn: 'የሙሽራው ሙሉ ስም (እንግሊዝኛ) *',
       groomNameAm: 'የሙሽራው ሙሉ ስም (አማርኛ) *',
       brideNameEn: 'የሙሽሪት ሙሉ ስም (እንግሊዝኛ) *',
@@ -723,6 +798,27 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       introMessage: 'የመግቢያ መልዕክት',
       invitationMessage: 'ዋና የጥሪ መልዕክት *',
       loveStory: 'የጥንዶቹ የፍቅር ታሪክ (አማራጭ)',
+      birthdaySectionTitle: 'የልደት ባለቤት መረጃ',
+      birthdaySectionDesc: 'የልደቱን ባለቤት ስም፣ ዕድሜ እና የጥሪ መልዕክቶች ያስገቡ።',
+      celebrantNameEn: 'የልደቱ ባለቤት ስም (እንግሊዝኛ) *',
+      celebrantNameAm: 'የልደቱ ባለቤት ስም (አማርኛ) *',
+      celebrantAge: 'ዕድሜ (አማራጭ)',
+      celebrantAgePlaceholder: 'ለምሳሌ፡ 25',
+      celebrantDesc: 'ስለ ልደቱ ባለቤት አጭር መግለጫ (አማራጭ)',
+      birthdayTitle: 'የልደት ጥሪ ርዕስ *',
+      hostNames: 'የአዘጋጅ / የቤተሰብ ስሞች (አማራጭ)',
+      birthdayStory: 'ስለ ልደቱ ባለቤት ታሪክ / ማስታወሻ (አማራጭ)',
+      birthdayDateTimeTitle: 'የልደት ቀን እና ሰዓት',
+      birthdayDateTimeDesc: 'የልደት በዓሉን ቀን፣ ሰዓት እና የቀጥታ መቁጠሪያ ያቀናብሩ።',
+      birthdayDate: 'የልደት ቀን *',
+      partyStartTime: 'የበዓሉ መጀመሪያ ሰዓት *',
+      partyReceptionTime: 'የእራት / ኬክ ሰዓት (አማራጭ)',
+      enableBirthdayCountdown: 'የቀጥታ የልደት መቁጠሪያን አንቃ',
+      enableBirthdayCountdownDesc: 'እስከ ልደቱ ቀን ድረስ የቀሩ ወራትን፣ ቀናትን፣ ሰዓታትን እና ደቂቃዎችን ያሳያል።',
+      birthdayLocationsTitle: 'የልደት ቦታዎች እና መርሐ ግብር',
+      birthdayLocationsDesc: 'የልደት በዓሉ የሚከበርበትን ቦታ ከGoogle Maps አቅጣጫ ጋር ያክሉ።',
+      birthdayPhotosTitle: 'የልደቱ ባለቤት እና የማዕከል ፎቶዎች',
+      birthdayPhotosDesc: 'የሽፋን፣ የባለቤቱ እና የማዕከል ፎቶዎችን ይጫኑ።',
       quoteText: 'የመጽሐፍ ቅዱስ ጥቅስ ወይም አባባል (አማራጭ)',
       quoteAuthor: 'የጥቅሱ ምንጭ / ደራሲ',
       closingMessage: 'የመዝጊያ መልዕክት',
@@ -898,8 +994,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Manage unlimited couples from one secure studio. Every published wedding receives its own bespoke design, interactive envelope opening, live countdown, photo gallery, maps, music, and private RSVP tracking.',
       openAdminDashboard: 'Open Admin Dashboard',
       themesEyebrow: 'Curated Aesthetics',
-      themesTitle: 'Eight Signature Invitation Themes',
-      footerText: 'AMORIA Multi-Wedding Digital Invitation Platform',
+      themesTitle: 'Signature Wedding & Birthday Themes',
+      footerText: 'AMORIA Digital Wedding & Birthday Invitation Platform',
       themes: {
         'classic-royal': {
           name: 'Classic Royal Wedding',
@@ -949,6 +1045,30 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'Earthy terracotta and warm apricot-linen tones crafted for outdoor ceremonies and golden-hour celebrations.',
         },
+        'birthday-confetti': {
+          name: 'Golden Confetti Bash',
+          tagline: 'Festive gold, warm coral & sparkling joy',
+          description:
+            'Warm champagne ivory with festive gold and coral accents, celebratory confetti ornaments, and lively shimmer.',
+        },
+        'birthday-pastel': {
+          name: 'Dreamy Pastel Celebration',
+          tagline: 'Lavender mist, blush rose & soft petals',
+          description:
+            'Soft blush-lavender and rose hues paired with playful flourishes and drifting silk petals.',
+        },
+        'birthday-midnight': {
+          name: 'Midnight VIP Milestone',
+          tagline: 'Obsidian night, rose-gold & champagne sparkle',
+          description:
+            'Sleek obsidian backdrop with champagne gold and rose-gold highlights crafted for milestone birthdays.',
+        },
+        'birthday-garden': {
+          name: 'Sunlit Garden Party',
+          tagline: 'Fresh emerald teal, citrus gold & sunlit linen',
+          description:
+            'Fresh botanical sage, warm citrus amber, and natural linen crafted for daytime birthday gatherings.',
+        },
       },
       features: [
         {
@@ -988,6 +1108,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       theGroom: 'The Groom',
       theBride: 'The Bride',
       ourLoveStory: 'Our Love Story',
+      birthdayInvitationTitle: 'Birthday Invitation',
+      birthdayCelebrant: 'Guest of Honor',
+      birthdayTurningAge: (age) => `Celebrating ${age} Years`,
+      birthdayStory: 'About the Celebrant',
+      birthdayCountingDown: 'Counting Down to the Party',
+      birthdayArrivedDesc: (name) =>
+        `${name}'s birthday celebration has begun! Thank you for joining this joyful milestone.`,
+      birthdaySchedule: 'Party Schedule',
+      birthdayRsvpIntro: (name) =>
+        `Please let us know if you can join ${name}'s birthday celebration.`,
+      birthdayWillYouAttend: 'Will you join the celebration? *',
+      birthdayWishesLabel: 'Birthday Wishes or Note (Optional)',
       saveTheDate: 'Save The Date',
       countingDown: 'Counting Down to Forever',
       celebrationArrived: 'The Celebration Has Arrived!',
@@ -1146,6 +1278,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       shareLinksButton: 'Share Links',
       inviteLinkBadge: 'Invite',
       coupleDashboardBadge: 'Host',
+      eventTypeAll: 'All Events',
+      eventTypeWedding: 'Wedding',
+      eventTypeBirthday: 'Birthday',
     },
     hostDashboard: {
       badge: 'Private Inviter Dashboard',
@@ -1207,6 +1342,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       publishing: 'Publishing...',
       coupleSectionTitle: 'Couple Information',
       coupleSectionDesc: "Enter the couple's names, welcome messages, and story.",
+      eventTypeLabel: 'Event Type',
+      eventTypeWedding: 'Wedding Invitation',
+      eventTypeBirthday: 'Birthday Invitation',
       groomNameEn: "Groom's Full Name (English) *",
       groomNameAm: "Groom's Full Name (Amharic) *",
       brideNameEn: "Bride's Full Name (English) *",
@@ -1218,6 +1356,32 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       introMessage: 'Custom Introductory Message',
       invitationMessage: 'Invitation Message *',
       loveStory: "Couple's Love Story (Optional)",
+      birthdaySectionTitle: 'Celebrant Information',
+      birthdaySectionDesc:
+        "Enter the birthday celebrant's name, milestone age, and invitation messages.",
+      celebrantNameEn: "Celebrant's Full Name (English) *",
+      celebrantNameAm: "Celebrant's Full Name (Amharic) *",
+      celebrantAge: 'Milestone Age (Optional)',
+      celebrantAgePlaceholder: 'e.g. 25',
+      celebrantDesc: "About the Celebrant (Optional)",
+      birthdayTitle: 'Birthday Title *',
+      hostNames: 'Hosted By / Family Names (Optional)',
+      birthdayStory: 'Celebration Note or Story (Optional)',
+      birthdayDateTimeTitle: 'Birthday Date & Time',
+      birthdayDateTimeDesc:
+        'Configure party date, start time, timezone, and live countdown behavior.',
+      birthdayDate: 'Birthday Date *',
+      partyStartTime: 'Party Start Time *',
+      partyReceptionTime: 'Cake / Dinner Time (Optional)',
+      enableBirthdayCountdown: 'Enable Live Birthday Countdown',
+      enableBirthdayCountdownDesc:
+        'Displays Months, Days, Hours, Minutes, and Seconds until the celebration.',
+      birthdayLocationsTitle: 'Party Venues & Schedule',
+      birthdayLocationsDesc:
+        'Add party or dinner venues with Google Maps directions.',
+      birthdayPhotosTitle: 'Celebrant & Party Photos',
+      birthdayPhotosDesc:
+        'Upload cover, celebrant portrait, and gallery photos. Images are automatically optimized.',
       quoteText: 'Bible Verse or Inspirational Quote (Optional)',
       quoteAuthor: 'Quote Source / Author',
       closingMessage: 'Custom Closing Message',

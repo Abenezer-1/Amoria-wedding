@@ -24,7 +24,12 @@ import {
   getAdminWeddings,
   updateWeddingStatus,
 } from '@/services/weddingService';
-import type { DashboardStats, WeddingListItem, WeddingStatus } from '@/types/wedding';
+import type {
+  DashboardStats,
+  EventType,
+  WeddingListItem,
+  WeddingStatus,
+} from '@/types/wedding';
 import { StatCard } from '@/components/admin/StatCard';
 import { StatusBadge } from '@/components/admin/StatusBadge';
 import { ShareModal } from '@/components/admin/ShareModal';
@@ -60,6 +65,7 @@ export function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | WeddingStatus>('all');
+  const [eventTypeFilter, setEventTypeFilter] = useState<'all' | EventType>('all');
   const [sortField, setSortField] = useState<SortField>('created_at');
   const [sortAsc, setSortAsc] = useState(false);
   const [page, setPage] = useState(1);
@@ -108,10 +114,12 @@ export function AdminDashboardPage() {
     const q = searchQuery.trim().toLowerCase();
     const list = weddings.filter((w) => {
       if (statusFilter !== 'all' && w.status !== statusFilter) return false;
+      const itemEventType: EventType = w.event_type === 'birthday' ? 'birthday' : 'wedding';
+      if (eventTypeFilter !== 'all' && itemEventType !== eventTypeFilter) return false;
       if (!q) return true;
       return (
         w.groom_name.toLowerCase().includes(q) ||
-        w.bride_name.toLowerCase().includes(q) ||
+        (w.bride_name ?? '').toLowerCase().includes(q) ||
         (w.groom_name_am ?? '').toLowerCase().includes(q) ||
         (w.bride_name_am ?? '').toLowerCase().includes(q) ||
         w.slug.toLowerCase().includes(q) ||
@@ -136,7 +144,7 @@ export function AdminDashboardPage() {
     });
 
     return list;
-  }, [weddings, searchQuery, statusFilter, sortField, sortAsc, locale]);
+  }, [weddings, searchQuery, statusFilter, eventTypeFilter, sortField, sortAsc, locale]);
 
   const totalPages = Math.max(1, Math.ceil(filteredAndSorted.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -264,6 +272,19 @@ export function AdminDashboardPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <select
+            value={eventTypeFilter}
+            onChange={(e) => {
+              setEventTypeFilter(e.target.value as 'all' | EventType);
+              setPage(1);
+            }}
+            className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 outline-none"
+          >
+            <option value="all">{t.admin.eventTypeAll}</option>
+            <option value="wedding">{t.admin.eventTypeWedding}</option>
+            <option value="birthday">{t.admin.eventTypeBirthday}</option>
+          </select>
+
+          <select
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value as 'all' | WeddingStatus);
@@ -343,9 +364,22 @@ export function AdminDashboardPage() {
                 {pagedWeddings.map((w) => (
                   <tr key={w.id} className="hover:bg-stone-50/70 transition-colors">
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-stone-900">
-                        {getLocalizedCoupleNames(w, locale).pairLabel}
-                      </p>
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-stone-900">
+                          {getLocalizedCoupleNames(w, locale).pairLabel}
+                        </p>
+                        <span
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            w.event_type === 'birthday'
+                              ? 'bg-pink-50 text-pink-700 border border-pink-200'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200'
+                          }`}
+                        >
+                          {w.event_type === 'birthday'
+                            ? t.admin.eventTypeBirthday
+                            : t.admin.eventTypeWedding}
+                        </span>
+                      </div>
                       <p className="text-xs text-stone-500 truncate max-w-[220px]">
                         {w.wedding_title}
                       </p>

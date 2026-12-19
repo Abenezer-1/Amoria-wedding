@@ -7,6 +7,7 @@ import {
   BUTTON_STYLE_OPTIONS,
   DECORATIVE_ELEMENT_OPTIONS,
   FONT_COMBINATIONS,
+  getTemplatesForEventType,
   isDarkTheme,
   THEME_PRESETS,
 } from '@/utils/themes';
@@ -22,6 +23,9 @@ const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-ston
 export function ThemeDesignSection({ form }: Props) {
   const { locale, t } = useLanguage();
   const { register, watch, setValue } = form;
+  const eventType = watch('event_type');
+  const isBirthday = eventType === 'birthday';
+  const availableTemplates = getTemplatesForEventType(eventType);
   const selectedTemplate = watch('template_key');
   const themeSettings = watch('theme_settings');
   const selectedEffect: BackgroundEffect =
@@ -57,8 +61,8 @@ export function ThemeDesignSection({ form }: Props) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {(Object.keys(THEME_PRESETS) as TemplateKey[]).map((key) => {
-          const preset = THEME_PRESETS[key];
+        {availableTemplates.map((preset) => {
+          const key = preset.key;
           const localizedTheme = t.home.themes[key];
           const active = selectedTemplate === key;
 
@@ -96,7 +100,13 @@ export function ThemeDesignSection({ form }: Props) {
                   } text-xl font-semibold`}
                   style={{ color: preset.defaults.textColor }}
                 >
-                  {locale === 'am' ? 'አበበ እና አልማዝ' : 'Abebe & Almaz'}
+                  {isBirthday
+                    ? locale === 'am'
+                      ? 'ዳዊት በቀለ • 25ኛ ዓመት'
+                      : 'Dawit • Turns 25'
+                    : locale === 'am'
+                      ? 'አበበ እና አልማዝ'
+                      : 'Abebe & Almaz'}
                 </p>
               </div>
               <div className="mt-3 flex items-center justify-between gap-2">
