@@ -11,15 +11,23 @@ import {
   Heart,
   Lock,
   MessageSquareText,
+  Music,
   RefreshCw,
   Search,
+  Settings,
   Share2,
   UserCheck,
   Users,
+  Volume2,
+  X,
   XCircle,
 } from 'lucide-react';
-import { computeRsvpSummary, getHostDashboardByToken } from '@/services/rsvpService';
-import type { HostDashboardData } from '@/types/wedding';
+import {
+  computeRsvpSummary,
+  getHostDashboardByToken,
+  updateHostInvitationSettings,
+} from '@/services/rsvpService';
+import type { HostDashboardData, HostInvitationSettingsInput } from '@/types/wedding';
 import { StatCard } from '@/components/admin/StatCard';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { AdminTableSkeleton } from '@/components/common/LoadingSkeleton';
@@ -31,6 +39,7 @@ import { isSupabaseConfigured } from '@/services/supabase/client';
 import { getLocalizedCoupleNames } from '@/utils/coupleNames';
 import { exportRsvpsToCsv } from '@/utils/csv';
 import { formatShortDate, formatTimeDisplay, formatWeddingDate } from '@/utils/date';
+import { PREDEFINED_MUSIC_TRACKS } from '@/utils/musicPresets';
 import {
   copyToClipboard,
   getPublicInvitationUrl,
@@ -52,6 +61,55 @@ export function HostDashboardPage() {
   const [filter, setFilter] = useState<FeedbackFilter>('all');
   const [search, setSearch] = useState('');
   const [copiedInvite, setCopiedInvite] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [settingsForm, setSettingsForm] = useState<HostInvitationSettingsInput>({
+    countdown_enabled: true,
+    gallery_enabled: true,
+    map_enabled: true,
+    rsvp_enabled: true,
+    music_enabled: true,
+    music_url: '',
+    music_title: '',
+    music_volume: 0.6,
+    music_loop: true,
+  });
+
+  const openSettingsModal = () => {
+    if (!data) return;
+    const w = data.wedding;
+    setSettingsForm({
+      countdown_enabled: w.countdown_enabled ?? true,
+      gallery_enabled: w.gallery_enabled ?? true,
+      map_enabled: w.map_enabled ?? true,
+      rsvp_enabled: w.rsvp_enabled ?? true,
+      music_enabled: w.music_enabled ?? true,
+      music_url: w.music_url ?? '',
+      music_title: w.music_title ?? '',
+      music_volume: typeof w.music_volume === 'number' ? w.music_volume : 0.6,
+      music_loop: w.music_loop ?? true,
+    });
+    setSettingsOpen(true);
+  };
+
+  const handleSaveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) return;
+    setSavingSettings(true);
+    try {
+      const updated = await updateHostInvitationSettings(token, settingsForm);
+      setData(updated);
+      setSettingsOpen(false);
+      showToast(t.hostDashboard.settingsSaved, 'success');
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : t.hostDashboard.settingsSaveError,
+        'error'
+      );
+    } finally {
+      setSavingSettings(false);
+    }
+  };
 
   const loadDashboard = useCallback(
     async (isRefresh = false) => {
@@ -207,6 +265,16 @@ export function HostDashboardPage() {
             <LanguageSwitcher variant="admin" />
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openSettingsModal}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                title={t.hostDashboard.settingsButton}
+                aria-label={t.hostDashboard.settingsButton}
+              >
+                <Settings className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t.hostDashboard.settingsButton}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => loadDashboard(true)}
@@ -507,6 +575,240 @@ export function HostDashboardPage() {
           {t.hostDashboard.privacyFooter}
         </footer>
       </main>
+
+      {settingsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="host-settings-title"
+        >
+          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl border border-stone-200">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-stone-200 bg-white px-5 py-4">
+              <div className="flex items-start gap-2.5">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                  <Settings className="h-4 w-4" />
+                </div>
+                <div>
+                  <h2
+                    id="host-settings-title"
+                    className="text-base font-semibold text-stone-900"
+                  >
+                    {t.hostDashboard.settingsTitle}
+                  </h2>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    {t.hostDashboard.settingsSubtitle}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(false)}
+                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700 cursor-pointer"
+                aria-label={t.common.close}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveSettings} className="p-5 space-y-6">
+              {/* Section 1: Show / Hide Invitation Content */}
+              <div className="space-y-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                  {t.hostDashboard.visibilitySectionTitle}
+                </h3>
+                <div className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-stone-50/40">
+                  {(
+                    [
+                      ['music_enabled', t.hostDashboard.toggleMusic],
+                      ['countdown_enabled', t.hostDashboard.toggleCountdown],
+                      ['gallery_enabled', t.hostDashboard.toggleGallery],
+                      ['map_enabled', t.hostDashboard.toggleMap],
+                      ['rsvp_enabled', t.hostDashboard.toggleRsvp],
+                    ] as const
+                  ).map(([field, label]) => {
+                    const checked = settingsForm[field];
+                    return (
+                      <label
+                        key={field}
+                        className="flex items-center justify-between gap-4 px-4 py-3 cursor-pointer hover:bg-stone-50"
+                      >
+                        <span className="text-sm font-medium text-stone-800">{label}</span>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={(e) =>
+                            setSettingsForm((prev) => ({
+                              ...prev,
+                              [field]: e.target.checked,
+                            }))
+                          }
+                          className="h-4 w-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600 cursor-pointer"
+                        />
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Section 2: Background Song */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Music className="h-4 w-4 text-amber-700" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                    {t.hostDashboard.musicSectionTitle}
+                  </h3>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-stone-700">
+                    {t.hostDashboard.musicPresetsLabel}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {PREDEFINED_MUSIC_TRACKS.map((track) => {
+                      const isSelected = settingsForm.music_url === track.audioUrl;
+                      return (
+                        <button
+                          key={track.id}
+                          type="button"
+                          onClick={() =>
+                            setSettingsForm((prev) => ({
+                              ...prev,
+                              music_enabled: true,
+                              music_url: track.audioUrl,
+                              music_title: track.title,
+                            }))
+                          }
+                          className={`rounded-xl border px-3 py-2.5 text-left transition cursor-pointer ${
+                            isSelected
+                              ? 'border-amber-600 bg-amber-50/70 ring-1 ring-amber-600/30'
+                              : 'border-stone-200 bg-white hover:bg-stone-50'
+                          }`}
+                        >
+                          <p className="text-xs font-semibold text-stone-900 truncate">
+                            {track.title}
+                          </p>
+                          <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                            {track.composer}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-stone-700 mb-1">
+                      {t.hostDashboard.musicTitleLabel}
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.music_title}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          music_title: e.target.value,
+                        }))
+                      }
+                      placeholder={t.hostDashboard.musicTitlePlaceholder}
+                      className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-amber-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-stone-700 mb-1">
+                      {t.hostDashboard.musicUrlLabel}
+                    </label>
+                    <input
+                      type="url"
+                      value={settingsForm.music_url}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          music_url: e.target.value,
+                        }))
+                      }
+                      placeholder={t.hostDashboard.musicUrlPlaceholder}
+                      className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-amber-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {settingsForm.music_url.trim() && (
+                  <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2">
+                    <p className="text-xs font-medium text-stone-600">
+                      {t.hostDashboard.musicPreviewLabel}
+                    </p>
+                    <audio
+                      controls
+                      src={settingsForm.music_url.trim()}
+                      className="w-full h-9"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/50 px-4 py-3">
+                  <div className="flex items-center gap-3 flex-1">
+                    <Volume2 className="h-4 w-4 text-stone-500 shrink-0" />
+                    <label className="text-xs font-medium text-stone-700 whitespace-nowrap">
+                      {t.hostDashboard.musicVolumeLabel}:{' '}
+                      {Math.round(settingsForm.music_volume * 100)}%
+                    </label>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={settingsForm.music_volume}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          music_volume: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full accent-amber-700 cursor-pointer"
+                    />
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settingsForm.music_loop}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          music_loop: e.target.checked,
+                        }))
+                      }
+                      className="h-4 w-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600 cursor-pointer"
+                    />
+                    <span>{t.hostDashboard.musicLoopLabel}</span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 border-t border-stone-200 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(false)}
+                  disabled={savingSettings}
+                  className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                >
+                  {t.common.cancel}
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingSettings}
+                  className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
+                >
+                  {savingSettings
+                    ? t.hostDashboard.savingSettings
+                    : t.hostDashboard.saveSettings}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -223,8 +223,28 @@ export interface HostDashboardWedding {
   template_key: TemplateKey;
   theme_settings: Partial<ThemeSettings>;
   status: WeddingStatus;
+  countdown_enabled?: boolean;
+  gallery_enabled?: boolean;
+  map_enabled?: boolean;
   rsvp_enabled: boolean;
+  music_enabled?: boolean;
+  music_url?: string | null;
+  music_title?: string | null;
+  music_volume?: number;
+  music_loop?: boolean;
   view_count: number;
+}
+
+export interface HostInvitationSettingsInput {
+  countdown_enabled: boolean;
+  gallery_enabled: boolean;
+  map_enabled: boolean;
+  rsvp_enabled: boolean;
+  music_enabled: boolean;
+  music_url: string;
+  music_title: string;
+  music_volume: number;
+  music_loop: boolean;
 }
 
 export interface HostDashboardData {

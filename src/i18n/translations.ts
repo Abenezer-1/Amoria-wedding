@@ -249,6 +249,28 @@ export interface TranslationDictionary {
     notFoundTitle: string;
     notFoundBody: string;
     privacyFooter: string;
+    settingsButton: string;
+    settingsTitle: string;
+    settingsSubtitle: string;
+    visibilitySectionTitle: string;
+    toggleMusic: string;
+    toggleCountdown: string;
+    toggleGallery: string;
+    toggleMap: string;
+    toggleRsvp: string;
+    musicSectionTitle: string;
+    musicPresetsLabel: string;
+    musicUrlLabel: string;
+    musicUrlPlaceholder: string;
+    musicTitleLabel: string;
+    musicTitlePlaceholder: string;
+    musicVolumeLabel: string;
+    musicLoopLabel: string;
+    musicPreviewLabel: string;
+    saveSettings: string;
+    savingSettings: string;
+    settingsSaved: string;
+    settingsSaveError: string;
   };
   wizard: {
     createTitle: string;
@@ -759,6 +781,28 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       notFoundBody:
         'ይህ የግል ዳሽቦርድ ሊገኝ አልቻለም፣ ሰርጉ ገና አልታተመም (Unpublished) ወይም የጊዜ ገደቡ አልፏል።',
       privacyFooter: 'የግል የመስተንግዶ መከታተያ ገጽ — ይህን ሊንክ ለባለሰርጉ ብቻ ያቆዩት።',
+      settingsButton: 'ቅንብሮች',
+      settingsTitle: 'የጥሪ ገጽ ቅንብሮች',
+      settingsSubtitle: 'በጥሪ ገጹ ላይ የሚታዩ ይዘቶችን እና የጀርባ ሙዚቃውን ያስተካክሉ።',
+      visibilitySectionTitle: 'በጥሪ ገጹ የሚታዩ ይዘቶች',
+      toggleMusic: 'የጀርባ ሙዚቃ',
+      toggleCountdown: 'የቀን መቁጠሪያ (Countdown)',
+      toggleGallery: 'የፎቶ ማዕከል (Gallery)',
+      toggleMap: 'የቦታ ካርታ (Map)',
+      toggleRsvp: 'የመልስ መስጫ ቅጽ (RSVP)',
+      musicSectionTitle: 'የጥሪ ሙዚቃ',
+      musicPresetsLabel: 'የተመረጡ ሙዚቃዎች',
+      musicUrlLabel: 'የሙዚቃ ሊንክ (Audio URL)',
+      musicUrlPlaceholder: 'https://.../song.mp3',
+      musicTitleLabel: 'የሙዚቃው ርዕስ',
+      musicTitlePlaceholder: 'ለምሳሌ፡ የሰርግ ሙዚቃ',
+      musicVolumeLabel: 'የድምጽ መጠን',
+      musicLoopLabel: 'ሙዚቃው በተደጋጋሚ ይጫወት (Loop)',
+      musicPreviewLabel: 'ሙዚቃውን ያዳምጡ',
+      saveSettings: 'ቅንብሮችን አስቀምጥ',
+      savingSettings: 'በማስቀመጥ ላይ...',
+      settingsSaved: 'የጥሪ ገጽ ቅንብሮች በተሳካ ሁኔታ ተቀምጠዋል።',
+      settingsSaveError: 'ቅንብሮችን ማስቀመጥ አልተቻለም።',
     },
     wizard: {
       createTitle: 'አዲስ ሰርግ ፍጠር',
@@ -1316,6 +1360,28 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       notFoundBody:
         'This private dashboard could not be found, the wedding is currently unpublished, or the invitation has expired.',
       privacyFooter: 'Private Hospitality Tracker — Please keep this dashboard link confidential.',
+      settingsButton: 'Settings',
+      settingsTitle: 'Invitation Page Settings',
+      settingsSubtitle: 'Show or hide sections on your invitation page and change the background song.',
+      visibilitySectionTitle: 'Visible Content Sections',
+      toggleMusic: 'Background Music',
+      toggleCountdown: 'Countdown Timer',
+      toggleGallery: 'Photo Gallery',
+      toggleMap: 'Location Map',
+      toggleRsvp: 'RSVP Form',
+      musicSectionTitle: 'Background Song',
+      musicPresetsLabel: 'Curated Tracks',
+      musicUrlLabel: 'Audio URL',
+      musicUrlPlaceholder: 'https://.../song.mp3',
+      musicTitleLabel: 'Song Title',
+      musicTitlePlaceholder: 'e.g., Romantic Instrumental',
+      musicVolumeLabel: 'Volume',
+      musicLoopLabel: 'Loop background song',
+      musicPreviewLabel: 'Preview Song',
+      saveSettings: 'Save Settings',
+      savingSettings: 'Saving...',
+      settingsSaved: 'Invitation settings saved successfully.',
+      settingsSaveError: 'Failed to save invitation settings.',
     },
     wizard: {
       createTitle: 'Create New Wedding',

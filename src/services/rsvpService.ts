@@ -1,6 +1,11 @@
 import { supabase, assertSupabaseConfigured } from '@/services/supabase/client';
 import type { RsvpSubmissionValues } from '@/schemas/weddingSchema';
-import type { HostDashboardData, RsvpSummary, WeddingRsvp } from '@/types/wedding';
+import type {
+  HostDashboardData,
+  HostInvitationSettingsInput,
+  RsvpSummary,
+  WeddingRsvp,
+} from '@/types/wedding';
 
 const RSVP_RATE_LIMIT_KEY = 'amoria_rsvp_submitted';
 
@@ -133,4 +138,35 @@ export async function getHostDashboardByToken(
   }
 
   return typed;
+}
+
+export async function updateHostInvitationSettings(
+  token: string,
+  settings: HostInvitationSettingsInput
+): Promise<HostDashboardData> {
+  assertSupabaseConfigured();
+
+  const cleaned = token.trim();
+  if (!UUID_REGEX.test(cleaned)) {
+    throw new Error('Invalid host dashboard token.');
+  }
+
+  const { data, error } = await supabase.rpc('update_host_invitation_settings', {
+    p_token: cleaned,
+    p_countdown_enabled: settings.countdown_enabled,
+    p_gallery_enabled: settings.gallery_enabled,
+    p_map_enabled: settings.map_enabled,
+    p_rsvp_enabled: settings.rsvp_enabled,
+    p_music_enabled: settings.music_enabled,
+    p_music_url: settings.music_url.trim(),
+    p_music_title: settings.music_title.trim(),
+    p_music_volume: settings.music_volume,
+    p_music_loop: settings.music_loop,
+  });
+
+  if (error || !data) {
+    throw new Error(error?.message || 'Failed to update invitation settings.');
+  }
+
+  return data as HostDashboardData;
 }
