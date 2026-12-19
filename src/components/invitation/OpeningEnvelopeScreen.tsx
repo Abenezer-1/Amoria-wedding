@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { MailOpen, Music, Sparkles } from 'lucide-react';
-import type { TemplateKey, ThemeSettings } from '@/types/wedding';
+import type { EventType, TemplateKey, ThemeSettings } from '@/types/wedding';
 import {
   FONT_COMBINATIONS,
   getButtonClasses,
@@ -13,6 +13,8 @@ import { CornerFloral, DecorativeDivider } from './DecorativeOrnament';
 import { InvitationBackgroundEffect } from './InvitationBackgroundEffect';
 
 interface OpeningEnvelopeScreenProps {
+  eventType?: EventType;
+  celebrantAge?: number | null;
   groomName: string;
   brideName: string;
   weddingTitle: string;
@@ -27,6 +29,8 @@ interface OpeningEnvelopeScreenProps {
 }
 
 export function OpeningEnvelopeScreen({
+  eventType = 'wedding',
+  celebrantAge,
   groomName,
   brideName,
   weddingTitle,
@@ -44,10 +48,15 @@ export function OpeningEnvelopeScreen({
   const dark = isDarkTheme(theme, templateKey);
   const formattedDate = formatWeddingDate(weddingDate, dateFormat, timezone, locale);
 
-  const initials = `${groomName.trim().charAt(0).toUpperCase()} & ${brideName
-    .trim()
-    .charAt(0)
-    .toUpperCase()}`;
+  const isBirthday = eventType === 'birthday';
+  const initials = isBirthday
+    ? celebrantAge && celebrantAge > 0
+      ? String(celebrantAge)
+      : groomName.trim().charAt(0).toUpperCase()
+    : `${groomName.trim().charAt(0).toUpperCase()} & ${brideName
+        .trim()
+        .charAt(0)
+        .toUpperCase()}`;
 
   return (
     <motion.div
@@ -163,15 +172,30 @@ export function OpeningEnvelopeScreen({
         <h1
           className={`${fonts.displayClass} mt-4 text-3xl sm:text-5xl font-semibold leading-tight tracking-tight`}
         >
-          {groomName}
-          <span
-            className={`${fonts.scriptClass} mx-3 block sm:inline text-3xl sm:text-4xl font-normal`}
+          {isBirthday ? (
+            groomName
+          ) : (
+            <>
+              {groomName}
+              <span
+                className={`${fonts.scriptClass} mx-3 block sm:inline text-3xl sm:text-4xl font-normal`}
+                style={{ color: theme.primaryColor }}
+              >
+                &amp;
+              </span>
+              {brideName}
+            </>
+          )}
+        </h1>
+
+        {isBirthday && celebrantAge && celebrantAge > 0 && (
+          <p
+            className="mt-2 text-xs uppercase tracking-[0.22em] font-semibold"
             style={{ color: theme.primaryColor }}
           >
-            &amp;
-          </span>
-          {brideName}
-        </h1>
+            {t.invitation.birthdayTurningAge(celebrantAge)}
+          </p>
+        )}
 
         <DecorativeDivider
           variant={theme.decorativeElements}

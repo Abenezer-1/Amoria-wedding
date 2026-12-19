@@ -37,6 +37,11 @@ export function PhotosSection({ form, weddingId }: Props) {
     name: 'photos',
   });
 
+  const eventType = watch('event_type');
+  const isBirthday = eventType === 'birthday';
+  const categoryKeys: PhotoCategory[] = isBirthday
+    ? ['cover', 'groom', 'gallery']
+    : CATEGORY_KEYS;
   const coverUrl = watch('cover_image_url');
   const photos = watch('photos');
 
@@ -129,8 +134,12 @@ export function PhotosSection({ form, weddingId }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-stone-900">{t.wizard.photosSectionTitle}</h3>
-        <p className="text-sm text-stone-500">{t.wizard.photosSectionDesc}</p>
+        <h3 className="text-lg font-semibold text-stone-900">
+          {isBirthday ? t.wizard.birthdayPhotosTitle : t.wizard.photosSectionTitle}
+        </h3>
+        <p className="text-sm text-stone-500">
+          {isBirthday ? t.wizard.birthdayPhotosDesc : t.wizard.photosSectionDesc}
+        </p>
       </div>
 
       <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-5 space-y-4">
@@ -144,9 +153,11 @@ export function PhotosSection({ form, weddingId }: Props) {
               onChange={(e) => setSelectedCategory(e.target.value as PhotoCategory)}
               className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none"
             >
-              {CATEGORY_KEYS.map((key) => (
+              {categoryKeys.map((key) => (
                 <option key={key} value={key}>
-                  {t.wizard.photoCategories[key]}
+                  {isBirthday && key === 'groom'
+                    ? t.invitation.birthdayCelebrant
+                    : t.wizard.photoCategories[key]}
                 </option>
               ))}
             </select>

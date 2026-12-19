@@ -147,6 +147,36 @@ export function DecorativeDivider({
     );
   }
 
+  if (variant === 'birthday-festive') {
+    return (
+      <div className={`flex items-center justify-center gap-3 ${className}`}>
+        <span className="h-px w-10 sm:w-16 opacity-35" style={{ backgroundColor: primaryColor }} />
+        <svg width="68" height="24" viewBox="0 0 68 24" fill="none" aria-hidden="true">
+          <circle cx="10" cy="14" r="2.2" fill={secondaryColor} fillOpacity="0.75" />
+          <path
+            d="M21 5L22.5 9.5L27 11L22.5 12.5L21 17L19.5 12.5L15 11L19.5 9.5L21 5Z"
+            fill={primaryColor}
+            fillOpacity="0.85"
+          />
+          <path
+            d="M34 3L36.4 9.6L43 12L36.4 14.4L34 21L31.6 14.4L25 12L31.6 9.6L34 3Z"
+            stroke={primaryColor}
+            strokeWidth="1.2"
+            fill={secondaryColor}
+            fillOpacity="0.25"
+          />
+          <path
+            d="M47 6L48.5 10.5L53 12L48.5 13.5L47 18L45.5 13.5L41 12L45.5 10.5L47 6Z"
+            fill={primaryColor}
+            fillOpacity="0.85"
+          />
+          <circle cx="58" cy="10" r="2.2" fill={secondaryColor} fillOpacity="0.75" />
+        </svg>
+        <span className="h-px w-10 sm:w-16 opacity-35" style={{ backgroundColor: primaryColor }} />
+      </div>
+    );
+  }
+
   // floral-gold & rose-botanical
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`}>
@@ -244,6 +274,39 @@ export function CornerFloral({
           fillOpacity="0.16"
         />
         <circle cx="18" cy="18" r="2.5" fill={primaryColor} />
+      </svg>
+    );
+  }
+
+  if (variant === 'birthday-festive') {
+    return (
+      <svg
+        width="84"
+        height="84"
+        viewBox="0 0 84 84"
+        fill="none"
+        aria-hidden="true"
+        className={`pointer-events-none absolute ${posClassMap[position]} opacity-55`}
+        style={{ transform: transformMap[position] }}
+      >
+        <path
+          d="M18 10L20 16L26 18L20 20L18 26L16 20L10 18L16 16L18 10Z"
+          fill={primaryColor}
+          fillOpacity="0.5"
+        />
+        <path
+          d="M42 12L43.5 16L47.5 17.5L43.5 19L42 23L40.5 19L36.5 17.5L40.5 16L42 12Z"
+          fill={secondaryColor}
+          fillOpacity="0.65"
+        />
+        <path
+          d="M16 38L17.5 42L21.5 43.5L17.5 45L16 49L14.5 45L10.5 43.5L14.5 42L16 38Z"
+          fill={secondaryColor}
+          fillOpacity="0.65"
+        />
+        <circle cx="31" cy="29" r="2.5" fill={primaryColor} fillOpacity="0.5" />
+        <circle cx="58" cy="14" r="2" fill={primaryColor} fillOpacity="0.45" />
+        <circle cx="14" cy="58" r="2" fill={primaryColor} fillOpacity="0.45" />
       </svg>
     );
   }

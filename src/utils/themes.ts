@@ -2,6 +2,7 @@ import type {
   BackgroundEffect,
   ButtonStyle,
   DecorativeElement,
+  EventType,
   FontCombination,
   TemplateKey,
   ThemeSettings,
@@ -9,6 +10,7 @@ import type {
 
 export interface ThemePresetDefinition {
   key: TemplateKey;
+  category: EventType;
   name: string;
   tagline: string;
   description: string;
@@ -19,6 +21,7 @@ export interface ThemePresetDefinition {
 export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   'classic-royal': {
     key: 'classic-royal',
+    category: 'wedding',
     name: 'Classic Royal Wedding',
     tagline: 'Cream, brushed gold & heirloom elegance',
     description:
@@ -38,6 +41,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'modern-minimalist': {
     key: 'modern-minimalist',
+    category: 'wedding',
     name: 'Modern Minimalist',
     tagline: 'Warm alabaster, clean lines & editorial poise',
     description:
@@ -57,6 +61,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'romantic-floral': {
     key: 'romantic-floral',
+    category: 'wedding',
     name: 'Romantic Floral',
     tagline: 'Blush rose, ivory & botanical grace',
     description:
@@ -76,6 +81,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'luxury-dark': {
     key: 'luxury-dark',
+    category: 'wedding',
     name: 'Luxury Dark',
     tagline: 'Deep burgundy, obsidian & champagne gold',
     description:
@@ -95,6 +101,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'habesha-gold': {
     key: 'habesha-gold',
+    category: 'wedding',
     name: 'Habesha Heritage',
     tagline: 'Woven ivory, ceremonial crimson & burnished gold',
     description:
@@ -114,6 +121,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'emerald-garden': {
     key: 'emerald-garden',
+    category: 'wedding',
     name: 'Emerald Botanical',
     tagline: 'Forest emerald, misty sage & antique brass',
     description:
@@ -133,6 +141,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'midnight-sapphire': {
     key: 'midnight-sapphire',
+    category: 'wedding',
     name: 'Midnight Sapphire',
     tagline: 'Royal navy, sapphire mist & moonlight gold',
     description:
@@ -152,6 +161,7 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
   },
   'terracotta-sunset': {
     key: 'terracotta-sunset',
+    category: 'wedding',
     name: 'Terracotta & Champagne',
     tagline: 'Sunlit clay, warm linen & amber sand',
     description:
@@ -169,7 +179,95 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       backgroundEffect: 'falling-gold-flakes',
     },
   },
+  'birthday-confetti': {
+    key: 'birthday-confetti',
+    category: 'birthday',
+    name: 'Golden Confetti Bash',
+    tagline: 'Festive gold, warm coral & sparkling joy',
+    description:
+      'Warm champagne ivory with festive gold and coral accents, celebratory confetti ornaments, and lively shimmer.',
+    previewGradient: 'linear-gradient(135deg, #fffaf3 0%, #fde4c8 60%, #fcd5dc 100%)',
+    defaults: {
+      primaryColor: '#d97706',
+      secondaryColor: '#e11d48',
+      backgroundColor: '#fffaf3',
+      surfaceColor: '#ffffff',
+      textColor: '#291d14',
+      fontCombination: 'editorial-sans',
+      buttonStyle: 'pill-gold',
+      decorativeElements: 'birthday-festive',
+      backgroundEffect: 'falling-gold-flakes',
+    },
+  },
+  'birthday-pastel': {
+    key: 'birthday-pastel',
+    category: 'birthday',
+    name: 'Dreamy Pastel Celebration',
+    tagline: 'Lavender mist, blush rose & soft petals',
+    description:
+      'Soft blush-lavender and rose hues paired with playful flourishes and drifting silk petals.',
+    previewGradient: 'linear-gradient(135deg, #fdf7ff 0%, #f3e1fc 60%, #fce1ee 100%)',
+    defaults: {
+      primaryColor: '#9333ea',
+      secondaryColor: '#ec4899',
+      backgroundColor: '#fdf7ff',
+      surfaceColor: '#ffffff',
+      textColor: '#2e1a3b',
+      fontCombination: 'romantic-script',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'birthday-festive',
+      backgroundEffect: 'floating-petals',
+    },
+  },
+  'birthday-midnight': {
+    key: 'birthday-midnight',
+    category: 'birthday',
+    name: 'Midnight VIP Milestone',
+    tagline: 'Obsidian night, rose-gold & champagne sparkle',
+    description:
+      'Sleek obsidian backdrop with champagne gold and rose-gold highlights crafted for milestone birthdays.',
+    previewGradient: 'linear-gradient(135deg, #111119 0%, #2b192c 100%)',
+    defaults: {
+      primaryColor: '#eab308',
+      secondaryColor: '#f43f5e',
+      backgroundColor: '#111119',
+      surfaceColor: '#1b1b29',
+      textColor: '#f8fafc',
+      fontCombination: 'cinematic-serif',
+      buttonStyle: 'outlined-gold',
+      decorativeElements: 'celestial-gold',
+      backgroundEffect: 'champagne-shimmer',
+    },
+  },
+  'birthday-garden': {
+    key: 'birthday-garden',
+    category: 'birthday',
+    name: 'Sunlit Garden Party',
+    tagline: 'Fresh emerald teal, citrus gold & sunlit linen',
+    description:
+      'Fresh botanical sage, warm citrus amber, and natural linen crafted for daytime birthday gatherings.',
+    previewGradient: 'linear-gradient(135deg, #f4fbf8 0%, #d3f2e6 65%, #fef0d3 100%)',
+    defaults: {
+      primaryColor: '#0f766e',
+      secondaryColor: '#f59e0b',
+      backgroundColor: '#f4fbf8',
+      surfaceColor: '#ffffff',
+      textColor: '#132a24',
+      fontCombination: 'royal-serif',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'olive-wreath',
+      backgroundEffect: 'celestial-twinkle',
+    },
+  },
 };
+
+export function getTemplatesForEventType(eventType: EventType): ThemePresetDefinition[] {
+  return Object.values(THEME_PRESETS).filter((preset) => preset.category === eventType);
+}
+
+export function getDefaultTemplateForEventType(eventType: EventType): TemplateKey {
+  return eventType === 'birthday' ? 'birthday-confetti' : 'classic-royal';
+}
 
 export const FONT_COMBINATIONS: Record<
   FontCombination,
@@ -228,6 +326,7 @@ export const DECORATIVE_ELEMENT_OPTIONS: {
   { value: 'celestial-gold', label: 'Celestial Crest' },
   { value: 'habesha-tilet', label: 'Habesha Tilet Geometric' },
   { value: 'olive-wreath', label: 'Olive & Botanical Wreath' },
+  { value: 'birthday-festive', label: 'Festive Stars & Confetti' },
   { value: 'none', label: 'None (Clean)' },
 ];
 
@@ -255,7 +354,13 @@ export function resolveThemeSettings(
 }
 
 export function isDarkTheme(theme: ThemeSettings, templateKey: TemplateKey): boolean {
-  if (templateKey === 'luxury-dark' || templateKey === 'midnight-sapphire') return true;
+  if (
+    templateKey === 'luxury-dark' ||
+    templateKey === 'midnight-sapphire' ||
+    templateKey === 'birthday-midnight'
+  ) {
+    return true;
+  }
   const hex = theme.backgroundColor.replace('#', '');
   if (hex.length !== 6) return false;
   const r = parseInt(hex.slice(0, 2), 16);

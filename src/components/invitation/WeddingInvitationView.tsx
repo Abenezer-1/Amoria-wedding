@@ -34,6 +34,8 @@ export function WeddingInvitationView({
 }: WeddingInvitationViewProps) {
   const { wedding, photos, events, music } = data;
   const { locale, t } = useLanguage();
+  const eventType = wedding.event_type === 'birthday' ? 'birthday' : 'wedding';
+  const isBirthday = eventType === 'birthday';
   const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const [isOpened, setIsOpened] = useState(startOpened);
   const [musicGestureTriggered, setMusicGestureTriggered] = useState(startOpened);
@@ -176,6 +178,8 @@ export function WeddingInvitationView({
       <AnimatePresence>
         {!isOpened && (
           <OpeningEnvelopeScreen
+            eventType={eventType}
+            celebrantAge={wedding.celebrant_age}
             groomName={groomName}
             brideName={brideName}
             weddingTitle={wedding.wedding_title}
@@ -255,15 +259,36 @@ export function WeddingInvitationView({
               <h1
                 className={`${fonts.displayClass} mt-5 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight drop-shadow-sm`}
               >
-                <span className="block sm:inline">{groomName}</span>
-                <span
-                  className={`${fonts.scriptClass} mx-3 sm:mx-5 block sm:inline text-4xl sm:text-6xl font-normal`}
-                  style={{ color: heroImage ? '#e8c476' : theme.primaryColor }}
-                >
-                  &amp;
-                </span>
-                <span className="block sm:inline">{brideName}</span>
+                {isBirthday ? (
+                  <span className="block">{groomName}</span>
+                ) : (
+                  <>
+                    <span className="block sm:inline">{groomName}</span>
+                    <span
+                      className={`${fonts.scriptClass} mx-3 sm:mx-5 block sm:inline text-4xl sm:text-6xl font-normal`}
+                      style={{ color: heroImage ? '#e8c476' : theme.primaryColor }}
+                    >
+                      &amp;
+                    </span>
+                    <span className="block sm:inline">{brideName}</span>
+                  </>
+                )}
               </h1>
+
+              {isBirthday && wedding.celebrant_age && wedding.celebrant_age > 0 && (
+                <div className="mt-4">
+                  <span
+                    className="inline-flex items-center rounded-full border px-4 py-1 text-xs uppercase tracking-[0.2em] font-semibold backdrop-blur-xs"
+                    style={{
+                      borderColor: heroImage ? 'rgba(255,255,255,0.45)' : `${theme.primaryColor}55`,
+                      backgroundColor: heroImage ? 'rgba(0,0,0,0.3)' : `${theme.primaryColor}14`,
+                      color: heroImage ? '#f5e4bc' : theme.primaryColor,
+                    }}
+                  >
+                    {t.invitation.birthdayTurningAge(wedding.celebrant_age)}
+                  </span>
+                </div>
+              )}
 
               <DecorativeDivider
                 variant={theme.decorativeElements}
@@ -355,7 +380,7 @@ export function WeddingInvitationView({
                 {t.invitation.withJoyBlessings}
               </p>
               <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
-                {t.invitation.ourInvitation}
+                {isBirthday ? t.invitation.birthdayInvitationTitle : t.invitation.ourInvitation}
               </h2>
               <DecorativeDivider
                 variant={theme.decorativeElements}
@@ -370,66 +395,101 @@ export function WeddingInvitationView({
                 {wedding.invitation_message}
               </p>
 
-              {(wedding.groom_description || wedding.bride_description) && (
-                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
-                  <div
-                    className="rounded-2xl border p-6"
-                    style={{ borderColor: `${theme.primaryColor}25` }}
-                  >
-                    {groomPhoto && (
-                      <img
-                        src={groomPhoto}
-                        alt={groomName}
-                        loading="lazy"
-                        className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
-                        style={{ borderColor: theme.primaryColor }}
-                      />
-                    )}
-                    <p
-                      className="text-[11px] uppercase tracking-[0.18em]"
-                      style={{ color: theme.primaryColor }}
+              {isBirthday ? (
+                (wedding.groom_description || groomPhoto) && (
+                  <div className="mt-10 mx-auto max-w-md text-center">
+                    <div
+                      className="rounded-2xl border p-6"
+                      style={{ borderColor: `${theme.primaryColor}25` }}
                     >
-                      {t.invitation.theGroom}
-                    </p>
-                    <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
-                      {groomName}
-                    </h3>
-                    {wedding.groom_description && (
-                      <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
-                        {wedding.groom_description}
+                      {groomPhoto && (
+                        <img
+                          src={groomPhoto}
+                          alt={groomName}
+                          loading="lazy"
+                          className="mx-auto mb-4 h-28 w-28 rounded-full object-cover border-2"
+                          style={{ borderColor: theme.primaryColor }}
+                        />
+                      )}
+                      <p
+                        className="text-[11px] uppercase tracking-[0.18em]"
+                        style={{ color: theme.primaryColor }}
+                      >
+                        {t.invitation.birthdayCelebrant}
                       </p>
-                    )}
+                      <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
+                        {groomName}
+                      </h3>
+                      {wedding.groom_description && (
+                        <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
+                          {wedding.groom_description}
+                        </p>
+                      )}
+                    </div>
                   </div>
+                )
+              ) : (
+                (wedding.groom_description || wedding.bride_description) && (
+                  <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+                    <div
+                      className="rounded-2xl border p-6"
+                      style={{ borderColor: `${theme.primaryColor}25` }}
+                    >
+                      {groomPhoto && (
+                        <img
+                          src={groomPhoto}
+                          alt={groomName}
+                          loading="lazy"
+                          className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
+                          style={{ borderColor: theme.primaryColor }}
+                        />
+                      )}
+                      <p
+                        className="text-[11px] uppercase tracking-[0.18em]"
+                        style={{ color: theme.primaryColor }}
+                      >
+                        {t.invitation.theGroom}
+                      </p>
+                      <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
+                        {groomName}
+                      </h3>
+                      {wedding.groom_description && (
+                        <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
+                          {wedding.groom_description}
+                        </p>
+                      )}
+                    </div>
 
-                  <div
-                    className="rounded-2xl border p-6"
-                    style={{ borderColor: `${theme.primaryColor}25` }}
-                  >
-                    {bridePhoto && (
-                      <img
-                        src={bridePhoto}
-                        alt={brideName}
-                        loading="lazy"
-                        className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
-                        style={{ borderColor: theme.primaryColor }}
-                      />
-                    )}
-                    <p
-                      className="text-[11px] uppercase tracking-[0.18em]"
-                      style={{ color: theme.primaryColor }}
+                    <div
+                      className="rounded-2xl border p-6"
+                      style={{ borderColor: `${theme.primaryColor}25` }}
                     >
-                      {t.invitation.theBride}
-                    </p>
-                    <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
-                      {brideName}
-                    </h3>
-                    {wedding.bride_description && (
-                      <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
-                        {wedding.bride_description}
+                      {bridePhoto && (
+                        <img
+                          src={bridePhoto}
+                          alt={brideName}
+                          loading="lazy"
+                          className="mx-auto mb-4 h-24 w-24 rounded-full object-cover border-2"
+                          style={{ borderColor: theme.primaryColor }}
+                        />
+                      )}
+                      <p
+                        className="text-[11px] uppercase tracking-[0.18em]"
+                        style={{ color: theme.primaryColor }}
+                      >
+                        {t.invitation.theBride}
                       </p>
-                    )}
+                      <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
+                        {brideName}
+                      </h3>
+                      {wedding.bride_description && (
+                        <p className={`${fonts.bodyClass} mt-2 text-sm opacity-75 leading-relaxed`}>
+                          {wedding.bride_description}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )
               )}
 
               {wedding.love_story && (
@@ -441,7 +501,7 @@ export function WeddingInvitationView({
                     className="text-xs uppercase tracking-[0.2em] font-medium"
                     style={{ color: theme.primaryColor }}
                   >
-                    {t.invitation.ourLoveStory}
+                    {isBirthday ? t.invitation.birthdayStory : t.invitation.ourLoveStory}
                   </p>
                   <p
                     className={`${fonts.bodyClass} mt-4 text-sm sm:text-base leading-relaxed opacity-85 whitespace-pre-line`}
@@ -482,6 +542,7 @@ export function WeddingInvitationView({
           {/* Section 5: Wedding Countdown */}
           {wedding.countdown_enabled && (
             <CountdownSection
+              eventType={eventType}
               weddingDate={wedding.wedding_date}
               weddingStartTime={wedding.wedding_start_time}
               timezone={wedding.timezone}
@@ -503,6 +564,7 @@ export function WeddingInvitationView({
 
           {/* Section 6 & 7: Schedule & Map */}
           <ScheduleAndMapSection
+            eventType={eventType}
             events={events}
             timezone={wedding.timezone}
             dateFormat={wedding.date_format}
@@ -514,6 +576,7 @@ export function WeddingInvitationView({
           {/* Section 9: RSVP */}
           {wedding.rsvp_enabled && (
             <RsvpSection
+              eventType={eventType}
               weddingId={wedding.id}
               groomName={groomName}
               brideName={brideName}
@@ -550,14 +613,20 @@ export function WeddingInvitationView({
               )}
 
               <h2 className={`${fonts.displayClass} text-3xl sm:text-5xl font-semibold pt-2`}>
-                {groomName}{' '}
-                <span
-                  className={`${fonts.scriptClass} font-normal mx-1`}
-                  style={{ color: theme.primaryColor }}
-                >
-                  &amp;
-                </span>{' '}
-                {brideName}
+                {isBirthday ? (
+                  groomName
+                ) : (
+                  <>
+                    {groomName}{' '}
+                    <span
+                      className={`${fonts.scriptClass} font-normal mx-1`}
+                      style={{ color: theme.primaryColor }}
+                    >
+                      &amp;
+                    </span>{' '}
+                    {brideName}
+                  </>
+                )}
               </h2>
 
               <p className="text-sm uppercase tracking-[0.2em] opacity-75">{formattedDate}</p>

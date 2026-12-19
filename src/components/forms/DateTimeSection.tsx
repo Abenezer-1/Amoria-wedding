@@ -24,6 +24,8 @@ export function DateTimeSection({ form }: Props) {
     formState: { errors },
   } = form;
 
+  const eventType = watch('event_type');
+  const isBirthday = eventType === 'birthday';
   const weddingDate = watch('wedding_date');
   const weddingStartTime = watch('wedding_start_time');
   const receptionTime = watch('reception_time');
@@ -34,13 +36,19 @@ export function DateTimeSection({ form }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-stone-900">{t.wizard.dateTimeSectionTitle}</h3>
-        <p className="text-sm text-stone-500">{t.wizard.dateTimeSectionDesc}</p>
+        <h3 className="text-lg font-semibold text-stone-900">
+          {isBirthday ? t.wizard.birthdayDateTimeTitle : t.wizard.dateTimeSectionTitle}
+        </h3>
+        <p className="text-sm text-stone-500">
+          {isBirthday ? t.wizard.birthdayDateTimeDesc : t.wizard.dateTimeSectionDesc}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label className={labelCls}>{t.wizard.weddingDate}</label>
+          <label className={labelCls}>
+            {isBirthday ? t.wizard.birthdayDate : t.wizard.weddingDate}
+          </label>
           <input type="date" {...register('wedding_date')} className={inputCls} />
           {errors.wedding_date && (
             <p className="mt-1 text-xs text-rose-600">{errors.wedding_date.message}</p>
@@ -48,7 +56,9 @@ export function DateTimeSection({ form }: Props) {
         </div>
 
         <div>
-          <label className={labelCls}>{t.wizard.ceremonyStartTime}</label>
+          <label className={labelCls}>
+            {isBirthday ? t.wizard.partyStartTime : t.wizard.ceremonyStartTime}
+          </label>
           <input type="time" {...register('wedding_start_time')} className={inputCls} />
           {weddingStartTime && (
             <p className="mt-1 text-xs text-amber-800 font-medium">
@@ -64,7 +74,9 @@ export function DateTimeSection({ form }: Props) {
         </div>
 
         <div>
-          <label className={labelCls}>{t.wizard.receptionTime}</label>
+          <label className={labelCls}>
+            {isBirthday ? t.wizard.partyReceptionTime : t.wizard.receptionTime}
+          </label>
           <input type="time" {...register('reception_time')} className={inputCls} />
           {receptionTime && (
             <p className="mt-1 text-xs text-amber-800 font-medium">
@@ -107,8 +119,12 @@ export function DateTimeSection({ form }: Props) {
 
       <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-stone-900">{t.wizard.enableCountdown}</p>
-          <p className="text-xs text-stone-500">{t.wizard.enableCountdownDesc}</p>
+          <p className="text-sm font-semibold text-stone-900">
+            {isBirthday ? t.wizard.enableBirthdayCountdown : t.wizard.enableCountdown}
+          </p>
+          <p className="text-xs text-stone-500">
+            {isBirthday ? t.wizard.enableBirthdayCountdownDesc : t.wizard.enableCountdownDesc}
+          </p>
         </div>
         <label className="relative inline-flex items-center cursor-pointer">
           <input

@@ -64,6 +64,7 @@ export const themeSettingsSchema = z.object({
     'celestial-gold',
     'habesha-tilet',
     'olive-wreath',
+    'birthday-festive',
     'none',
   ]),
   backgroundEffect: z
@@ -78,12 +79,20 @@ export const themeSettingsSchema = z.object({
     .default('champagne-shimmer'),
 });
 
-export const weddingFormSchema = z.object({
-  // Section 1: Couple Information
-  groom_name: z.string().trim().min(1, "Groom's English name is required").max(120),
-  bride_name: z.string().trim().min(1, "Bride's English name is required").max(120),
-  groom_name_am: z.string().trim().min(1, "Groom's Amharic name is required").max(120),
-  bride_name_am: z.string().trim().min(1, "Bride's Amharic name is required").max(120),
+export const weddingFormSchema = z
+  .object({
+    // Event type
+    event_type: z.enum(['wedding', 'birthday']).default('wedding'),
+    celebrant_age: z
+      .union([z.number().int().min(1).max(150), z.nan(), z.null()])
+      .optional()
+      .transform((v) => (typeof v === 'number' && !Number.isNaN(v) ? v : null)),
+
+    // Section 1: Couple / Celebrant Information
+    groom_name: z.string().trim().min(1, 'Name (English) is required').max(120),
+    bride_name: z.string().trim().max(120).optional().or(z.literal('')),
+    groom_name_am: z.string().trim().min(1, 'Name (Amharic) is required').max(120),
+    bride_name_am: z.string().trim().max(120).optional().or(z.literal('')),
   groom_description: z.string().max(400).optional().or(z.literal('')),
   bride_description: z.string().max(400).optional().or(z.literal('')),
   wedding_title: z.string().trim().min(1, 'Wedding title is required').max(160),
@@ -141,6 +150,10 @@ export const weddingFormSchema = z.object({
       'emerald-garden',
       'midnight-sapphire',
       'terracotta-sunset',
+      'birthday-confetti',
+      'birthday-pastel',
+      'birthday-midnight',
+      'birthday-garden',
     ])
     .default('classic-royal'),
   theme_settings: themeSettingsSchema,
@@ -164,6 +177,23 @@ export const weddingFormSchema = z.object({
   seo_title: z.string().max(160).optional().or(z.literal('')),
   seo_description: z.string().max(320).optional().or(z.literal('')),
   social_image_url: z.string().optional().or(z.literal('')),
+}).superRefine((val, ctx) => {
+  if (val.event_type === 'wedding') {
+    if (!val.bride_name || val.bride_name.trim().length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['bride_name'],
+        message: "Bride's English name is required",
+      });
+    }
+    if (!val.bride_name_am || val.bride_name_am.trim().length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['bride_name_am'],
+        message: "Bride's Amharic name is required",
+      });
+    }
+  }
 });
 
 export type WeddingFormValues = z.infer<typeof weddingFormSchema>;

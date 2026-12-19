@@ -12,14 +12,15 @@ import {
   MapPin,
   Music,
   Palette,
+  PartyPopper,
   Save,
   Send,
   Settings,
   X,
 } from 'lucide-react';
 import { weddingFormSchema, type WeddingFormValues } from '@/schemas/weddingSchema';
-import type { FullWeddingInvitation, WeddingStatus } from '@/types/wedding';
-import { THEME_PRESETS } from '@/utils/themes';
+import type { EventType, FullWeddingInvitation, WeddingStatus } from '@/types/wedding';
+import { getDefaultTemplateForEventType, THEME_PRESETS } from '@/utils/themes';
 import { generateWeddingSlug } from '@/utils/slug';
 import { useLanguage } from '@/context/LanguageContext';
 import { CoupleInfoSection } from './CoupleInfoSection';
@@ -78,10 +79,14 @@ export function WeddingWizardForm({
   const defaultValues: WeddingFormValues = useMemo(() => {
     if (initialData) {
       const w = initialData.wedding;
-      const preset = THEME_PRESETS[w.template_key] ?? THEME_PRESETS['classic-royal'];
+      const eventType: EventType = w.event_type === 'birthday' ? 'birthday' : 'wedding';
+      const fallbackTemplate = getDefaultTemplateForEventType(eventType);
+      const preset = THEME_PRESETS[w.template_key] ?? THEME_PRESETS[fallbackTemplate];
       return {
+        event_type: eventType,
+        celebrant_age: w.celebrant_age ?? null,
         groom_name: w.groom_name,
-        bride_name: w.bride_name,
+        bride_name: w.bride_name ?? '',
         groom_name_am: w.groom_name_am ?? '',
         bride_name_am: w.bride_name_am ?? '',
         groom_description: w.groom_description ?? '',
@@ -147,6 +152,8 @@ export function WeddingWizardForm({
     }
 
     return {
+      event_type: 'wedding',
+      celebrant_age: null,
       groom_name: '',
       bride_name: '',
       groom_name_am: '',
@@ -200,6 +207,43 @@ export function WeddingWizardForm({
   });
 
   const currentValues = form.watch();
+  const isBirthday = currentValues.event_type === 'birthday';
+
+  const handleEventTypeChange = (nextType: EventType) => {
+    if (nextType === currentValues.event_type) return;
+    form.setValue('event_type', nextType, { shouldDirty: true });
+
+    const nextTemplateKey = getDefaultTemplateForEventType(nextType);
+    const nextPreset = THEME_PRESETS[nextTemplateKey];
+    form.setValue('template_key', nextTemplateKey, { shouldDirty: true });
+    form.setValue('theme_settings', { ...nextPreset.defaults }, { shouldDirty: true });
+
+    if (mode === 'create' && !form.formState.dirtyFields.wedding_title) {
+      if (nextType === 'birthday') {
+        form.setValue('wedding_title', 'የልደት በዓል ጥሪ');
+        form.setValue(
+          'intro_message',
+          'የልደት በዓላችንን ከቤተሰቦቻችንና ከወዳጆቻችን ጋር በደስታ እንዲያከብሩ ተጋብዘዋል።'
+        );
+        form.setValue(
+          'invitation_message',
+          'በዚህ ልዩ የልደት በዓል ቀን አብረውን ሆነው ደስታችንን እንዲጋሩ በአክብሮት ጋብዘንዎታል።'
+        );
+        form.setValue('closing_message', 'በዚህ አስደሳች ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።');
+      } else {
+        form.setValue('wedding_title', 'የሰርግ ጥሪ');
+        form.setValue(
+          'intro_message',
+          'የአዲስ ሕይወታችንን ጅማሬ ከቤተሰቦቻችን ጋር በመሆን አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።'
+        );
+        form.setValue(
+          'invitation_message',
+          'በዚህ የተቀደሰ የሰርጋችን ቀን መገኘትዎ ለእኛ ታላቅ ክብር እና ደስታ ነው።'
+        );
+        form.setValue('closing_message', 'በዚህ ታላቅ ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።');
+      }
+    }
+  };
 
   const buildLivePreviewData = (): FullWeddingInvitation => {
     const v = currentValues;
@@ -207,12 +251,22 @@ export function WeddingWizardForm({
       wedding: {
         id: weddingId,
         admin_id: initialData?.wedding.admin_id ?? '',
-        slug: v.slug || generateWeddingSlug(v.groom_name || 'groom', v.bride_name || 'bride'),
+        slug:
+          v.slug ||
+          generateWeddingSlug(
+            v.groom_name || (v.event_type === 'birthday' ? 'celebrant' : 'groom'),
+            v.bride_name || 'bride',
+            v.event_type,
+            v.celebrant_age
+          ),
         host_dashboard_token: initialData?.wedding.host_dashboard_token ?? '',
-        groom_name: v.groom_name || 'Groom Name',
-        bride_name: v.bride_name || 'Bride Name',
-        groom_name_am: v.groom_name_am || 'የሙሽራው ስም',
-        bride_name_am: v.bride_name_am || 'የሙሽሪት ስም',
+        event_type: v.event_type,
+        celebrant_age: v.event_type === 'birthday' ? v.celebrant_age ?? null : null,
+        groom_name: v.groom_name || (v.event_type === 'birthday' ? 'Celebrant Name' : 'Groom Name'),
+        bride_name: v.event_type === 'birthday' ? '' : v.bride_name || 'Bride Name',
+        groom_name_am:
+          v.groom_name_am || (v.event_type === 'birthday' ? 'የልደቱ ባለቤት ስም' : 'የሙሽራው ስም'),
+        bride_name_am: v.event_type === 'birthday' ? null : v.bride_name_am || 'የሙሽሪት ስም',
         groom_description: v.groom_description || null,
         bride_description: v.bride_description || null,
         wedding_title: v.wedding_title || t.invitation.ourInvitation,
@@ -295,7 +349,9 @@ export function WeddingWizardForm({
     if (!currentSlug) {
       const auto = generateWeddingSlug(
         form.getValues('groom_name'),
-        form.getValues('bride_name')
+        form.getValues('bride_name') ?? '',
+        form.getValues('event_type'),
+        form.getValues('celebrant_age')
       );
       if (auto.length >= 3) {
         form.setValue('slug', auto);
@@ -340,6 +396,41 @@ export function WeddingWizardForm({
 
   return (
     <div className="space-y-6">
+      {/* Event Type Switcher (Wedding vs Birthday) */}
+      <div className="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+            {t.wizard.eventTypeLabel}
+          </p>
+        </div>
+        <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+          <button
+            type="button"
+            onClick={() => handleEventTypeChange('wedding')}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              !isBirthday
+                ? 'bg-amber-700 text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Heart className="h-3.5 w-3.5" />
+            <span>{t.wizard.eventTypeWedding}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleEventTypeChange('birthday')}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              isBirthday
+                ? 'bg-amber-700 text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <PartyPopper className="h-3.5 w-3.5" />
+            <span>{t.wizard.eventTypeBirthday}</span>
+          </button>
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-stone-200/80 bg-white p-3 shadow-2xs overflow-x-auto">
         <div className="flex items-center gap-1.5 min-w-max">
           {steps.map((step, index) => {
@@ -358,7 +449,10 @@ export function WeddingWizardForm({
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span>
-                  {index + 1}. {step.label}
+                  {index + 1}.{' '}
+                  {index === 0 && isBirthday
+                    ? t.wizard.birthdaySectionTitle
+                    : step.label}
                 </span>
               </button>
             );

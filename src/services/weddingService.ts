@@ -280,10 +280,18 @@ function buildWeddingRowPayload(values: WeddingFormValues, adminId: string) {
   return {
     admin_id: adminId,
     slug: values.slug.trim().toLowerCase(),
+    event_type: values.event_type,
+    celebrant_age: values.event_type === 'birthday' ? values.celebrant_age ?? null : null,
     groom_name: values.groom_name.trim(),
-    bride_name: values.bride_name.trim(),
+    bride_name:
+      values.event_type === 'birthday'
+        ? (values.bride_name?.trim() ?? '')
+        : (values.bride_name?.trim() ?? ''),
     groom_name_am: values.groom_name_am.trim(),
-    bride_name_am: values.bride_name_am.trim(),
+    bride_name_am:
+      values.event_type === 'birthday'
+        ? values.bride_name_am?.trim() || null
+        : values.bride_name_am?.trim() || null,
     groom_description: values.groom_description?.trim() || null,
     bride_description: values.bride_description?.trim() || null,
     wedding_title: values.wedding_title.trim(),
@@ -459,8 +467,10 @@ export async function duplicateWedding(sourceWeddingId: string): Promise<Wedding
     .insert({
       admin_id: userData.user.id,
       slug: uniqueSlug,
+      event_type: original.wedding.event_type ?? 'wedding',
+      celebrant_age: original.wedding.celebrant_age ?? null,
       groom_name: original.wedding.groom_name,
-      bride_name: original.wedding.bride_name,
+      bride_name: original.wedding.bride_name ?? '',
       groom_name_am: original.wedding.groom_name_am,
       bride_name_am: original.wedding.bride_name_am,
       groom_description: original.wedding.groom_description,

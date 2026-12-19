@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { CalendarHeart, Clock } from 'lucide-react';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useLanguage } from '@/context/LanguageContext';
-import type { TemplateKey, ThemeSettings } from '@/types/wedding';
+import type { EventType, TemplateKey, ThemeSettings } from '@/types/wedding';
 import { FONT_COMBINATIONS, isDarkTheme } from '@/utils/themes';
 import { DecorativeDivider } from './DecorativeOrnament';
 
 interface CountdownSectionProps {
+  eventType?: EventType;
   weddingDate: string;
   weddingStartTime: string;
   timezone: string;
@@ -17,6 +18,7 @@ interface CountdownSectionProps {
 }
 
 export function CountdownSection({
+  eventType = 'wedding',
   weddingDate,
   weddingStartTime,
   timezone,
@@ -26,6 +28,7 @@ export function CountdownSection({
   theme,
 }: CountdownSectionProps) {
   const { t } = useLanguage();
+  const isBirthday = eventType === 'birthday';
   const countdown = useCountdown(weddingDate, weddingStartTime, timezone, true);
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
   const dark = isDarkTheme(theme, templateKey);
@@ -54,7 +57,7 @@ export function CountdownSection({
           {t.invitation.saveTheDate}
         </p>
         <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
-          {t.invitation.countingDown}
+          {isBirthday ? t.invitation.birthdayCountingDown : t.invitation.countingDown}
         </h2>
         <DecorativeDivider
           variant={theme.decorativeElements}
@@ -81,7 +84,9 @@ export function CountdownSection({
               {t.invitation.celebrationArrived}
             </h3>
             <p className={`${fonts.bodyClass} mt-2 text-sm sm:text-base opacity-80`}>
-              {t.invitation.celebrationArrivedDesc(groomName, brideName)}
+              {isBirthday
+                ? t.invitation.birthdayArrivedDesc(groomName)
+                : t.invitation.celebrationArrivedDesc(groomName, brideName)}
             </p>
           </motion.div>
         ) : (
