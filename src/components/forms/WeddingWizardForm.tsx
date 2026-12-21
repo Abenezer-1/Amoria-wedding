@@ -400,40 +400,42 @@ export function WeddingWizardForm({
 
   return (
     <div className="space-y-6">
-      {/* Event Type Switcher (Wedding vs Birthday) */}
-      <div className="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-            {t.wizard.eventTypeLabel}
-          </p>
+      {/* Event Type Switcher (Wedding vs Birthday) — Admin only */}
+      {!hostMode && (
+        <div className="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              {t.wizard.eventTypeLabel}
+            </p>
+          </div>
+          <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+            <button
+              type="button"
+              onClick={() => handleEventTypeChange('wedding')}
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                !isBirthday
+                  ? 'bg-amber-700 text-white shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <Heart className="h-3.5 w-3.5" />
+              <span>{t.wizard.eventTypeWedding}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleEventTypeChange('birthday')}
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                isBirthday
+                  ? 'bg-amber-700 text-white shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <PartyPopper className="h-3.5 w-3.5" />
+              <span>{t.wizard.eventTypeBirthday}</span>
+            </button>
+          </div>
         </div>
-        <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
-          <button
-            type="button"
-            onClick={() => handleEventTypeChange('wedding')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-              !isBirthday
-                ? 'bg-amber-700 text-white shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
-            }`}
-          >
-            <Heart className="h-3.5 w-3.5" />
-            <span>{t.wizard.eventTypeWedding}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleEventTypeChange('birthday')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-              isBirthday
-                ? 'bg-amber-700 text-white shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
-            }`}
-          >
-            <PartyPopper className="h-3.5 w-3.5" />
-            <span>{t.wizard.eventTypeBirthday}</span>
-          </button>
-        </div>
-      </div>
+      )}
 
       <div className="rounded-2xl border border-stone-200/80 bg-white p-3 shadow-2xs overflow-x-auto">
         <div className="flex items-center gap-1.5 min-w-max">
