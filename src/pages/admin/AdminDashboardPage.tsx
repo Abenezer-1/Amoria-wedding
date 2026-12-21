@@ -284,6 +284,10 @@ export function AdminDashboardPage() {
             <option value="birthday">{t.admin.eventTypeBirthday}</option>
           </select>
 
+
+
+          
+
           <select
             value={statusFilter}
             onChange={(e) => {

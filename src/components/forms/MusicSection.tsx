@@ -3,7 +3,7 @@ import type { UseFormReturn } from 'react-hook-form';
 import { Disc3, Music, Upload, Volume2 } from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
 import { PREDEFINED_MUSIC_TRACKS } from '@/utils/musicPresets';
-import { uploadWeddingAudio } from '@/services/musicService';
+import { uploadHostWeddingAudio, uploadWeddingAudio } from '@/services/musicService';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -11,13 +11,15 @@ import { useLanguage } from '@/context/LanguageContext';
 interface Props {
   form: UseFormReturn<WeddingFormValues>;
   weddingId: string;
+  hostDashboardToken?: string;
+  hostMode?: boolean;
 }
 
 const inputCls =
   'w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/15 transition-all';
 const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5';
 
-export function MusicSection({ form, weddingId }: Props) {
+export function MusicSection({ form, weddingId, hostDashboardToken, hostMode = false }: Props) {
   const { user } = useAuth();
   const { showToast } = useToast();
   const { t } = useLanguage();
@@ -38,14 +40,16 @@ export function MusicSection({ form, weddingId }: Props) {
   const handleAudioUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!user) {
+    if (!hostDashboardToken && !user) {
       showToast('Please sign in to upload audio.', 'error');
       return;
     }
 
     setUploading(true);
     try {
-      const uploaded = await uploadWeddingAudio(user.id, weddingId, file);
+      const uploaded = hostDashboardToken
+        ? await uploadHostWeddingAudio(hostDashboardToken, file)
+        : await uploadWeddingAudio(user!.id, weddingId, file);
       setValue('music_url', uploaded.audio_url, { shouldDirty: true });
       setValue('music_storage_path', uploaded.storage_path, { shouldDirty: true });
       setValue('music_title', file.name.replace(/\.[^.]+$/, ''), { shouldDirty: true });
@@ -99,23 +103,25 @@ export function MusicSection({ form, weddingId }: Props) {
           </label>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div className={`grid grid-cols-1 ${hostMode ? '' : 'md:grid-cols-2'} gap-4 pt-2`}>
           <div>
             <label className={labelCls}>{t.wizard.trackTitle}</label>
             <input type="text" {...register('music_title')} className={inputCls} />
           </div>
-          <div>
-            <label className={labelCls}>{t.wizard.audioUrl}</label>
-            <input
-              type="url"
-              placeholder="https://..."
-              {...register('music_url')}
-              className={inputCls}
-            />
-            {errors.music_url && (
-              <p className="mt-1 text-xs text-rose-600">{errors.music_url.message}</p>
-            )}
-          </div>
+          {!hostMode && (
+            <div>
+              <label className={labelCls}>{t.wizard.audioUrl}</label>
+              <input
+                type="url"
+                placeholder="https://..."
+                {...register('music_url')}
+                className={inputCls}
+              />
+              {errors.music_url && (
+                <p className="mt-1 text-xs text-rose-600">{errors.music_url.message}</p>
+              )}
+            </div>
+          )}
         </div>
 
         {musicUrl && (
@@ -129,46 +135,48 @@ export function MusicSection({ form, weddingId }: Props) {
         )}
       </div>
 
-      <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-          {t.wizard.predefinedTracksTitle}
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {PREDEFINED_MUSIC_TRACKS.map((track) => {
-            const isSelected = musicUrl === track.audioUrl;
-            return (
-              <button
-                key={track.id}
-                type="button"
-                onClick={() => {
-                  setValue('music_url', track.audioUrl, { shouldDirty: true });
-                  setValue('music_title', track.title, { shouldDirty: true });
-                  setValue('music_storage_path', null, { shouldDirty: true });
-                  setValue('music_enabled', true, { shouldDirty: true });
-                }}
-                className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
-                  isSelected
-                    ? 'border-amber-600 bg-amber-50/70 ring-2 ring-amber-500/15'
-                    : 'border-stone-200 bg-white hover:border-stone-300'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Disc3
-                    className={`h-4 w-4 ${
-                      isSelected ? 'text-amber-700' : 'text-stone-400'
-                    }`}
-                  />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-                    {track.mood}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm font-semibold text-stone-900">{track.title}</p>
-                <p className="text-xs text-stone-500">{track.composer}</p>
-              </button>
-            );
-          })}
+      {!hostMode && (
+        <div className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+            {t.wizard.predefinedTracksTitle}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {PREDEFINED_MUSIC_TRACKS.map((track) => {
+              const isSelected = musicUrl === track.audioUrl;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => {
+                    setValue('music_url', track.audioUrl, { shouldDirty: true });
+                    setValue('music_title', track.title, { shouldDirty: true });
+                    setValue('music_storage_path', null, { shouldDirty: true });
+                    setValue('music_enabled', true, { shouldDirty: true });
+                  }}
+                  className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                    isSelected
+                      ? 'border-amber-600 bg-amber-50/70 ring-2 ring-amber-500/15'
+                      : 'border-stone-200 bg-white hover:border-stone-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <Disc3
+                      className={`h-4 w-4 ${
+                        isSelected ? 'text-amber-700' : 'text-stone-400'
+                      }`}
+                    />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                      {track.mood}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-stone-900">{track.title}</p>
+                  <p className="text-xs text-stone-500">{track.composer}</p>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-stone-200 bg-white p-4">

@@ -1,5 +1,5 @@
 import { supabase, assertSupabaseConfigured } from '@/services/supabase/client';
-import type { RsvpSubmissionValues } from '@/schemas/weddingSchema';
+import type { RsvpSubmissionValues, WeddingFormValues } from '@/schemas/weddingSchema';
 import type {
   HostDashboardData,
   HostInvitationSettingsInput,
@@ -166,6 +166,86 @@ export async function updateHostInvitationSettings(
 
   if (error || !data) {
     throw new Error(error?.message || 'Failed to update invitation settings.');
+  }
+
+  return data as HostDashboardData;
+}
+
+export async function updateHostInvitationContent(
+  token: string,
+  values: WeddingFormValues
+): Promise<HostDashboardData> {
+  assertSupabaseConfigured();
+
+  const cleaned = token.trim();
+  if (!UUID_REGEX.test(cleaned)) {
+    throw new Error('Invalid host dashboard token.');
+  }
+
+  const payload = {
+    event_type: values.event_type,
+    celebrant_age: values.celebrant_age ?? null,
+    groom_name: values.groom_name,
+    bride_name: values.bride_name ?? '',
+    groom_name_am: values.groom_name_am ?? '',
+    bride_name_am: values.bride_name_am ?? '',
+    groom_description: values.groom_description ?? '',
+    bride_description: values.bride_description ?? '',
+    wedding_title: values.wedding_title,
+    intro_message: values.intro_message ?? '',
+    family_names: values.family_names ?? '',
+    love_story: values.love_story ?? '',
+    invitation_message: values.invitation_message,
+    quote_text: values.quote_text ?? '',
+    quote_author: values.quote_author ?? '',
+    closing_message: values.closing_message ?? '',
+    thank_you_message: values.thank_you_message ?? '',
+    wedding_date: values.wedding_date,
+    wedding_start_time: values.wedding_start_time,
+    reception_time: values.reception_time || null,
+    timezone: values.timezone,
+    date_format: values.date_format,
+    cover_image_url: values.cover_image_url || null,
+    music_url: values.music_url || '',
+    music_title: values.music_title || '',
+    music_storage_path: values.music_storage_path || null,
+    music_enabled: values.music_enabled,
+    music_volume: values.music_volume,
+    music_loop: values.music_loop,
+    countdown_enabled: values.countdown_enabled,
+    gallery_enabled: values.gallery_enabled,
+    rsvp_enabled: values.rsvp_enabled,
+    map_enabled: values.map_enabled,
+    template_key: values.template_key,
+    theme_settings: values.theme_settings,
+    events: values.events.map((ev, index) => ({
+      event_name: ev.event_name,
+      venue_name: ev.venue_name,
+      address: ev.address,
+      google_maps_url: ev.google_maps_url || null,
+      latitude: ev.latitude ?? null,
+      longitude: ev.longitude ?? null,
+      event_date: ev.event_date,
+      event_time: ev.event_time,
+      display_order: ev.display_order ?? index,
+    })),
+    photos: values.photos.map((ph, index) => ({
+      image_url: ph.image_url,
+      storage_path: ph.storage_path || null,
+      caption: ph.caption || null,
+      category: ph.category,
+      display_order: ph.display_order ?? index,
+      is_featured: ph.is_featured ?? false,
+    })),
+  };
+
+  const { data, error } = await supabase.rpc('update_host_invitation_content', {
+    p_token: cleaned,
+    p_payload: payload,
+  });
+
+  if (error || !data) {
+    throw new Error(error?.message || 'Failed to save invitation changes.');
   }
 
   return data as HostDashboardData;

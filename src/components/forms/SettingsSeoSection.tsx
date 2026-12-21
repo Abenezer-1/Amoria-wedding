@@ -24,13 +24,14 @@ interface Props {
   form: UseFormReturn<WeddingFormValues>;
   weddingId?: string;
   hostDashboardToken?: string;
+  hostMode?: boolean;
 }
 
 const inputCls =
   'w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/15 transition-all';
 const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5';
 
-export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Props) {
+export function SettingsSeoSection({ form, weddingId, hostDashboardToken, hostMode = false }: Props) {
   const { t } = useLanguage();
   const [copiedUrl, setCopiedUrl] = useState<'public' | 'host' | null>(null);
   const {
@@ -75,7 +76,8 @@ export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Prop
         <p className="text-sm text-stone-500">{t.wizard.settingsSectionDesc}</p>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
+      {!hostMode && (
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label className={labelCls}>{t.wizard.slugLabel}</label>
           <button
@@ -203,6 +205,7 @@ export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Prop
           </div>
         )}
       </div>
+      )}
 
       <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
         <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
@@ -233,42 +236,46 @@ export function SettingsSeoSection({ form, weddingId, hostDashboardToken }: Prop
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className={labelCls}>{t.wizard.invitationStatus}</label>
-          <select {...register('status')} className={inputCls}>
-            <option value="draft">{t.wizard.statusOptions.draft}</option>
-            <option value="published">{t.wizard.statusOptions.published}</option>
-            <option value="archived">{t.wizard.statusOptions.archived}</option>
-          </select>
-        </div>
+      {!hostMode && (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className={labelCls}>{t.wizard.invitationStatus}</label>
+              <select {...register('status')} className={inputCls}>
+                <option value="draft">{t.wizard.statusOptions.draft}</option>
+                <option value="published">{t.wizard.statusOptions.published}</option>
+                <option value="archived">{t.wizard.statusOptions.archived}</option>
+              </select>
+            </div>
 
-        <div>
-          <label className={labelCls}>{t.wizard.expirationDate}</label>
-          <input type="datetime-local" {...register('expires_at')} className={inputCls} />
-          <p className="mt-1 text-xs text-stone-500">{t.wizard.expirationHint}</p>
-        </div>
-      </div>
+            <div>
+              <label className={labelCls}>{t.wizard.expirationDate}</label>
+              <input type="datetime-local" {...register('expires_at')} className={inputCls} />
+              <p className="mt-1 text-xs text-stone-500">{t.wizard.expirationHint}</p>
+            </div>
+          </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-          {t.wizard.seoSectionTitle}
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className={labelCls}>{t.wizard.seoTitle}</label>
-            <input type="text" {...register('seo_title')} className={inputCls} />
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+              {t.wizard.seoSectionTitle}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className={labelCls}>{t.wizard.seoTitle}</label>
+                <input type="text" {...register('seo_title')} className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>{t.wizard.socialImageUrl}</label>
+                <input type="url" {...register('social_image_url')} className={inputCls} />
+              </div>
+            </div>
+            <div>
+              <label className={labelCls}>{t.wizard.seoDescription}</label>
+              <textarea rows={2} {...register('seo_description')} className={inputCls} />
+            </div>
           </div>
-          <div>
-            <label className={labelCls}>{t.wizard.socialImageUrl}</label>
-            <input type="url" {...register('social_image_url')} className={inputCls} />
-          </div>
-        </div>
-        <div>
-          <label className={labelCls}>{t.wizard.seoDescription}</label>
-          <textarea rows={2} {...register('seo_description')} className={inputCls} />
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }
