@@ -213,7 +213,17 @@ export interface HostDashboardWedding {
   bride_name: string;
   groom_name_am: string | null;
   bride_name_am: string | null;
+  groom_description?: string | null;
+  bride_description?: string | null;
   wedding_title: string;
+  intro_message?: string | null;
+  family_names?: string | null;
+  love_story?: string | null;
+  invitation_message?: string;
+  quote_text?: string | null;
+  quote_author?: string | null;
+  closing_message?: string | null;
+  thank_you_message?: string | null;
   wedding_date: string;
   wedding_start_time: string;
   reception_time: string | null;
@@ -249,5 +259,8 @@ export interface HostInvitationSettingsInput {
 
 export interface HostDashboardData {
   wedding: HostDashboardWedding;
+  photos?: WeddingPhoto[];
+  events?: WeddingEvent[];
+  music?: WeddingMusic | null;
   rsvps: WeddingRsvp[];
 }

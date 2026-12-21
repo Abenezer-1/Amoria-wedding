@@ -37,6 +37,8 @@ interface WeddingWizardFormProps {
   weddingId: string;
   initialData?: FullWeddingInvitation;
   onSave: (values: WeddingFormValues, targetStatus?: WeddingStatus) => Promise<void>;
+  hostMode?: boolean;
+  hostDashboardToken?: string;
 }
 
 function toDatetimeLocalValue(iso: string | null | undefined): string {
@@ -57,6 +59,8 @@ export function WeddingWizardForm({
   weddingId,
   initialData,
   onSave,
+  hostMode = false,
+  hostDashboardToken,
 }: WeddingWizardFormProps) {
   const { t } = useLanguage();
   const [activeStep, setActiveStep] = useState(0);
@@ -464,14 +468,28 @@ export function WeddingWizardForm({
         {activeStep === 0 && <CoupleInfoSection form={form} />}
         {activeStep === 1 && <DateTimeSection form={form} />}
         {activeStep === 2 && <LocationsSection form={form} />}
-        {activeStep === 3 && <PhotosSection form={form} weddingId={weddingId} />}
-        {activeStep === 4 && <MusicSection form={form} weddingId={weddingId} />}
+        {activeStep === 3 && (
+          <PhotosSection
+            form={form}
+            weddingId={weddingId}
+            hostDashboardToken={hostDashboardToken}
+          />
+        )}
+        {activeStep === 4 && (
+          <MusicSection
+            form={form}
+            weddingId={weddingId}
+            hostDashboardToken={hostDashboardToken}
+            hostMode={hostMode}
+          />
+        )}
         {activeStep === 5 && <ThemeDesignSection form={form} />}
         {activeStep === 6 && (
           <SettingsSeoSection
             form={form}
             weddingId={mode === 'edit' ? weddingId : undefined}
             hostDashboardToken={initialData?.wedding.host_dashboard_token}
+            hostMode={hostMode}
           />
         )}
       </div>
@@ -508,35 +526,51 @@ export function WeddingWizardForm({
             {t.wizard.livePreview}
           </button>
 
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => handleAction('draft')}
-            className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-50 transition-colors cursor-pointer"
-          >
-            <Save className="h-4 w-4" />
-            {submitting ? t.wizard.saving : t.wizard.saveAsDraft}
-          </button>
+          {hostMode ? (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => handleAction(currentValues.status)}
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-700 px-5 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 transition-colors cursor-pointer shadow-xs"
+            >
+              <Save className="h-4 w-4" />
+              <span>
+                {submitting ? t.hostDashboard.savingSettings : t.hostDashboard.saveSettings}
+              </span>
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => handleAction('draft')}
+                className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                {submitting ? t.wizard.saving : t.wizard.saveAsDraft}
+              </button>
 
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => handleAction('published')}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-700 px-5 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 transition-colors cursor-pointer shadow-xs"
-          >
-            {currentValues.status === 'published' ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <Send className="h-4 w-4" />
-            )}
-            <span>
-              {submitting
-                ? t.wizard.publishing
-                : mode === 'edit' && currentValues.status === 'published'
-                  ? t.wizard.saveKeepPublished
-                  : t.wizard.publishInvitation}
-            </span>
-          </button>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => handleAction('published')}
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-700 px-5 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 transition-colors cursor-pointer shadow-xs"
+              >
+                {currentValues.status === 'published' ? (
+                  <Check className="h-4 w-4" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+                <span>
+                  {submitting
+                    ? t.wizard.publishing
+                    : mode === 'edit' && currentValues.status === 'published'
+                      ? t.wizard.saveKeepPublished
+                      : t.wizard.publishInvitation}
+                </span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 

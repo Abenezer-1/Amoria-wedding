@@ -9,9 +9,8 @@ export interface UploadedPhotoResult {
   storage_path: string;
 }
 
-export async function uploadWeddingPhoto(
-  adminId: string,
-  weddingId: string,
+async function uploadPhotoToPath(
+  storagePath: string,
   file: File
 ): Promise<UploadedPhotoResult> {
   assertSupabaseConfigured();
@@ -26,11 +25,11 @@ export async function uploadWeddingPhoto(
   const optimized = await optimizeImageForUpload(file);
   const ext = optimized.name.split('.').pop()?.toLowerCase() || 'jpg';
   const uniqueName = `${crypto.randomUUID()}.${ext}`;
-  const storagePath = `${adminId}/${weddingId}/photos/${uniqueName}`;
+  const fullPath = `${storagePath}/${uniqueName}`;
 
   const { error } = await supabase.storage
     .from(MEDIA_BUCKET)
-    .upload(storagePath, optimized, {
+    .upload(fullPath, optimized, {
       cacheControl: '31536000',
       upsert: false,
       contentType: optimized.type,
@@ -40,12 +39,27 @@ export async function uploadWeddingPhoto(
     throw new Error(`Photo upload failed: ${error.message}`);
   }
 
-  const { data: urlData } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(storagePath);
+  const { data: urlData } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(fullPath);
 
   return {
     image_url: urlData.publicUrl,
-    storage_path: storagePath,
+    storage_path: fullPath,
   };
+}
+
+export async function uploadWeddingPhoto(
+  adminId: string,
+  weddingId: string,
+  file: File
+): Promise<UploadedPhotoResult> {
+  return uploadPhotoToPath(`${adminId}/${weddingId}/photos`, file);
+}
+
+export async function uploadHostWeddingPhoto(
+  hostDashboardToken: string,
+  file: File
+): Promise<UploadedPhotoResult> {
+  return uploadPhotoToPath(`host-photos/${hostDashboardToken}`, file);
 }
 
 export async function deleteStorageObject(storagePath: string): Promise<void> {

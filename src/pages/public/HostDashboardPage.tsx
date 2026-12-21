@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   Calendar,
@@ -11,26 +11,23 @@ import {
   Heart,
   Lock,
   MessageSquareText,
-  Music,
   RefreshCw,
-  RotateCcw,
   Search,
   Settings,
   Share2,
-  Upload,
   UserCheck,
   Users,
-  Volume2,
   X,
   XCircle,
 } from 'lucide-react';
-import { uploadHostWeddingAudio } from '@/services/musicService';
 import {
   computeRsvpSummary,
   getHostDashboardByToken,
-  updateHostInvitationSettings,
+  updateHostInvitationContent,
 } from '@/services/rsvpService';
-import type { HostDashboardData, HostInvitationSettingsInput } from '@/types/wedding';
+import type { WeddingFormValues } from '@/schemas/weddingSchema';
+import type { FullWeddingInvitation, HostDashboardData } from '@/types/wedding';
+import { WeddingWizardForm } from '@/components/forms/WeddingWizardForm';
 import { StatCard } from '@/components/admin/StatCard';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { AdminTableSkeleton } from '@/components/common/LoadingSkeleton';
@@ -64,89 +61,16 @@ export function HostDashboardPage() {
   const [search, setSearch] = useState('');
   const [copiedInvite, setCopiedInvite] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [savingSettings, setSavingSettings] = useState(false);
-  const [uploadingMusic, setUploadingMusic] = useState(false);
-  const musicInputRef = useRef<HTMLInputElement | null>(null);
-  const [settingsForm, setSettingsForm] = useState<HostInvitationSettingsInput>({
-    countdown_enabled: true,
-    gallery_enabled: true,
-    map_enabled: true,
-    rsvp_enabled: true,
-    music_enabled: true,
-    music_url: '',
-    music_title: '',
-    music_volume: 0.6,
-    music_loop: true,
-  });
-
-  const handleMusicUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !token) return;
-    setUploadingMusic(true);
-    try {
-      const uploaded = await uploadHostWeddingAudio(token, file);
-      const baseTitle = file.name.replace(/\.[^/.]+$/, '');
-      setSettingsForm((prev) => ({
-        ...prev,
-        music_enabled: true,
-        music_url: uploaded.audio_url,
-        music_title: prev.music_title.trim() || baseTitle,
-      }));
-      showToast(t.hostDashboard.uploadMusicSuccess, 'success');
-    } catch (err) {
-      showToast(
-        err instanceof Error ? err.message : t.hostDashboard.settingsSaveError,
-        'error'
-      );
-    } finally {
-      setUploadingMusic(false);
-      if (musicInputRef.current) {
-        musicInputRef.current.value = '';
-      }
-    }
-  };
-
-  const handleResetSettings = () => {
-    setSettingsForm({
-      countdown_enabled: true,
-      gallery_enabled: true,
-      map_enabled: true,
-      rsvp_enabled: true,
-      music_enabled: true,
-      music_url: '',
-      music_title: '',
-      music_volume: 0.6,
-      music_loop: true,
-    });
-    if (musicInputRef.current) {
-      musicInputRef.current.value = '';
-    }
-    showToast(t.hostDashboard.settingsResetNotice, 'info');
-  };
 
   const openSettingsModal = () => {
     if (!data) return;
-    const w = data.wedding;
-    setSettingsForm({
-      countdown_enabled: w.countdown_enabled ?? true,
-      gallery_enabled: w.gallery_enabled ?? true,
-      map_enabled: w.map_enabled ?? true,
-      rsvp_enabled: w.rsvp_enabled ?? true,
-      music_enabled: w.music_enabled ?? true,
-      music_url: w.music_url ?? '',
-      music_title: w.music_title ?? '',
-      music_volume: typeof w.music_volume === 'number' ? w.music_volume : 0.6,
-      music_loop: w.music_loop ?? true,
-    });
     setSettingsOpen(true);
   };
 
-  const handleSaveSettings = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveHostContent = async (values: WeddingFormValues) => {
     if (!token) return;
-    setSavingSettings(true);
     try {
-      const updated = await updateHostInvitationSettings(token, settingsForm);
+      const updated = await updateHostInvitationContent(token, values);
       setData(updated);
       setSettingsOpen(false);
       showToast(t.hostDashboard.settingsSaved, 'success');
@@ -155,10 +79,66 @@ export function HostDashboardPage() {
         err instanceof Error ? err.message : t.hostDashboard.settingsSaveError,
         'error'
       );
-    } finally {
-      setSavingSettings(false);
+      throw err;
     }
   };
+
+  const wizardInitialData: FullWeddingInvitation | undefined = useMemo(() => {
+    if (!data) return undefined;
+    const w = data.wedding;
+    return {
+      wedding: {
+        id: w.id,
+        admin_id: '',
+        slug: w.slug,
+        host_dashboard_token: token ?? '',
+        event_type: w.event_type ?? 'wedding',
+        celebrant_age: w.celebrant_age ?? null,
+        groom_name: w.groom_name,
+        bride_name: w.bride_name ?? '',
+        groom_name_am: w.groom_name_am ?? null,
+        bride_name_am: w.bride_name_am ?? null,
+        groom_description: w.groom_description ?? null,
+        bride_description: w.bride_description ?? null,
+        wedding_title: w.wedding_title,
+        intro_message: w.intro_message ?? null,
+        family_names: w.family_names ?? null,
+        love_story: w.love_story ?? null,
+        invitation_message: w.invitation_message ?? '',
+        quote_text: w.quote_text ?? null,
+        quote_author: w.quote_author ?? null,
+        closing_message: w.closing_message ?? null,
+        thank_you_message: w.thank_you_message ?? null,
+        wedding_date: w.wedding_date,
+        wedding_start_time: w.wedding_start_time,
+        reception_time: w.reception_time ?? null,
+        timezone: w.timezone,
+        date_format: w.date_format,
+        cover_image_url: w.cover_image_url ?? null,
+        music_url: w.music_url ?? null,
+        music_enabled: w.music_enabled ?? true,
+        music_volume: typeof w.music_volume === 'number' ? w.music_volume : 0.6,
+        music_loop: w.music_loop ?? true,
+        countdown_enabled: w.countdown_enabled ?? true,
+        gallery_enabled: w.gallery_enabled ?? true,
+        rsvp_enabled: w.rsvp_enabled,
+        map_enabled: w.map_enabled ?? true,
+        template_id: null,
+        template_key: w.template_key,
+        theme_settings: w.theme_settings,
+        seo_title: null,
+        seo_description: null,
+        social_image_url: null,
+        expires_at: null,
+        status: w.status,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      photos: data.photos ?? [],
+      events: data.events ?? [],
+      music: data.music ?? null,
+    };
+  }, [data, token]);
 
   const loadDashboard = useCallback(
     async (isRefresh = false) => {
@@ -626,15 +606,15 @@ export function HostDashboardPage() {
         </footer>
       </main>
 
-      {settingsOpen && (
+      {settingsOpen && wizardInitialData && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-5 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="host-settings-title"
         >
-          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl border border-stone-200">
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-stone-200 bg-white px-5 py-4">
+          <div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#f6f4ef] shadow-2xl border border-stone-200">
+            <div className="sticky top-0 z-30 flex items-start justify-between gap-4 border-b border-stone-200 bg-white px-5 py-4">
               <div className="flex items-start gap-2.5">
                 <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
                   <Settings className="h-4 w-4" />
@@ -661,207 +641,16 @@ export function HostDashboardPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSaveSettings} className="p-5 space-y-6">
-              {/* Section 1: Show / Hide Invitation Content */}
-              <div className="space-y-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  {t.hostDashboard.visibilitySectionTitle}
-                </h3>
-                <div className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-stone-50/40">
-                  {(
-                    [
-                      ['music_enabled', t.hostDashboard.toggleMusic],
-                      ['countdown_enabled', t.hostDashboard.toggleCountdown],
-                      ['gallery_enabled', t.hostDashboard.toggleGallery],
-                      ['map_enabled', t.hostDashboard.toggleMap],
-                      ['rsvp_enabled', t.hostDashboard.toggleRsvp],
-                    ] as const
-                  ).map(([field, label]) => {
-                    const checked = settingsForm[field];
-                    return (
-                      <label
-                        key={field}
-                        className="flex items-center justify-between gap-4 px-4 py-3 cursor-pointer hover:bg-stone-50"
-                      >
-                        <span className="text-sm font-medium text-stone-800">{label}</span>
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={(e) =>
-                            setSettingsForm((prev) => ({
-                              ...prev,
-                              [field]: e.target.checked,
-                            }))
-                          }
-                          className="h-4 w-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600 cursor-pointer"
-                        />
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Section 2: Background Song */}
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <Music className="h-4 w-4 text-amber-700" />
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                    {t.hostDashboard.musicSectionTitle}
-                  </h3>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="block text-xs font-medium text-stone-700">
-                    {t.hostDashboard.uploadMusicLabel}
-                  </label>
-                  <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50/70 px-4 py-3">
-                    <input
-                      ref={musicInputRef}
-                      type="file"
-                      accept="audio/mpeg,audio/mp3,audio/mp4,audio/wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
-                      onChange={handleMusicUpload}
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      disabled={uploadingMusic}
-                      onClick={() => musicInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>
-                        {uploadingMusic
-                          ? t.hostDashboard.uploadingMusic
-                          : t.hostDashboard.uploadMusicButton}
-                      </span>
-                    </button>
-                    <span className="text-xs text-stone-500">
-                      {t.hostDashboard.uploadMusicHint}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-stone-700 mb-1">
-                      {t.hostDashboard.musicTitleLabel}
-                    </label>
-                    <input
-                      type="text"
-                      value={settingsForm.music_title}
-                      onChange={(e) =>
-                        setSettingsForm((prev) => ({
-                          ...prev,
-                          music_title: e.target.value,
-                        }))
-                      }
-                      placeholder={t.hostDashboard.musicTitlePlaceholder}
-                      className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-amber-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-stone-700 mb-1">
-                      {t.hostDashboard.musicUrlLabel}
-                    </label>
-                    <input
-                      type="url"
-                      value={settingsForm.music_url}
-                      onChange={(e) =>
-                        setSettingsForm((prev) => ({
-                          ...prev,
-                          music_url: e.target.value,
-                        }))
-                      }
-                      placeholder={t.hostDashboard.musicUrlPlaceholder}
-                      className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-amber-600 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                {settingsForm.music_url.trim() && (
-                  <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2">
-                    <p className="text-xs font-medium text-stone-600">
-                      {t.hostDashboard.musicPreviewLabel}
-                    </p>
-                    <audio
-                      controls
-                      src={settingsForm.music_url.trim()}
-                      className="w-full h-9"
-                    />
-                  </div>
-                )}
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/50 px-4 py-3">
-                  <div className="flex items-center gap-3 flex-1">
-                    <Volume2 className="h-4 w-4 text-stone-500 shrink-0" />
-                    <label className="text-xs font-medium text-stone-700 whitespace-nowrap">
-                      {t.hostDashboard.musicVolumeLabel}:{' '}
-                      {Math.round(settingsForm.music_volume * 100)}%
-                    </label>
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      value={settingsForm.music_volume}
-                      onChange={(e) =>
-                        setSettingsForm((prev) => ({
-                          ...prev,
-                          music_volume: Number(e.target.value),
-                        }))
-                      }
-                      className="w-full accent-amber-700 cursor-pointer"
-                    />
-                  </div>
-                  <label className="inline-flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={settingsForm.music_loop}
-                      onChange={(e) =>
-                        setSettingsForm((prev) => ({
-                          ...prev,
-                          music_loop: e.target.checked,
-                        }))
-                      }
-                      className="h-4 w-4 rounded border-stone-300 text-amber-700 focus:ring-amber-600 cursor-pointer"
-                    />
-                    <span>{t.hostDashboard.musicLoopLabel}</span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-stone-200 pt-4">
-                <button
-                  type="button"
-                  onClick={handleResetSettings}
-                  disabled={savingSettings || uploadingMusic}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-50 cursor-pointer"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  <span>{t.hostDashboard.resetSettings}</span>
-                </button>
-
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setSettingsOpen(false)}
-                    disabled={savingSettings}
-                    className="rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
-                  >
-                    {t.common.cancel}
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={savingSettings || uploadingMusic}
-                    className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 cursor-pointer"
-                  >
-                    {savingSettings
-                      ? t.hostDashboard.savingSettings
-                      : t.hostDashboard.saveSettings}
-                  </button>
-                </div>
-              </div>
-            </form>
+            <div className="p-4 sm:p-6">
+              <WeddingWizardForm
+                mode="edit"
+                weddingId={wedding.id}
+                initialData={wizardInitialData}
+                onSave={handleSaveHostContent}
+                hostMode={true}
+                hostDashboardToken={token}
+              />
+            </div>
           </div>
         </div>
       )}

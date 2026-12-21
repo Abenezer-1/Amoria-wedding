@@ -11,7 +11,11 @@ import {
 } from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
 import type { PhotoCategory } from '@/types/wedding';
-import { deleteStorageObject, uploadWeddingPhoto } from '@/services/photoService';
+import {
+  deleteStorageObject,
+  uploadHostWeddingPhoto,
+  uploadWeddingPhoto,
+} from '@/services/photoService';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -19,11 +23,12 @@ import { useLanguage } from '@/context/LanguageContext';
 interface Props {
   form: UseFormReturn<WeddingFormValues>;
   weddingId: string;
+  hostDashboardToken?: string;
 }
 
 const CATEGORY_KEYS: PhotoCategory[] = ['cover', 'couple', 'groom', 'bride', 'gallery'];
 
-export function PhotosSection({ form, weddingId }: Props) {
+export function PhotosSection({ form, weddingId, hostDashboardToken }: Props) {
   const { user } = useAuth();
   const { showToast } = useToast();
   const { t } = useLanguage();
@@ -49,7 +54,7 @@ export function PhotosSection({ form, weddingId }: Props) {
     const fileList = e.target.files;
     if (!fileList || fileList.length === 0) return;
 
-    if (!user) {
+    if (!hostDashboardToken && !user) {
       showToast('Please sign in to upload photos.', 'error');
       return;
     }
@@ -58,7 +63,9 @@ export function PhotosSection({ form, weddingId }: Props) {
     try {
       const files = Array.from(fileList);
       for (const file of files) {
-        const uploaded = await uploadWeddingPhoto(user.id, weddingId, file);
+        const uploaded = hostDashboardToken
+          ? await uploadHostWeddingPhoto(hostDashboardToken, file)
+          : await uploadWeddingPhoto(user!.id, weddingId, file);
         const isFirst = photos.length === 0;
         append({
           image_url: uploaded.image_url,
