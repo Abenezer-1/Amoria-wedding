@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, ChevronDown, Heart, Quote, Sparkles } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import type { FullWeddingInvitation } from '@/types/wedding';
 import {
   FONT_COMBINATIONS,
@@ -647,6 +648,25 @@ export function WeddingInvitationView({
               <p className={`${fonts.scriptClass} text-3xl`} style={{ color: theme.primaryColor }}>
                 {wedding.thank_you_message || t.invitation.defaultThankYou}
               </p>
+
+              <div className="pt-4 flex flex-col items-center">
+                <div
+                  className="inline-flex flex-col items-center gap-2.5 rounded-2xl border bg-white p-4 shadow-sm"
+                  style={{ borderColor: `${theme.primaryColor}35` }}
+                >
+                  <QRCodeSVG
+                    value={`${pairLabel}\n${formattedDate}`}
+                    size={128}
+                    level="M"
+                    bgColor="#ffffff"
+                    fgColor="#1c1917"
+                  />
+                  <div className="text-center leading-tight">
+                    <p className="text-xs font-semibold text-stone-800">{pairLabel}</p>
+                    <p className="text-[11px] text-stone-500 mt-0.5">{formattedDate}</p>
+                  </div>
+                </div>
+              </div>
 
               {isPreview && (
                 <button
